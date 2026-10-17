@@ -1,0 +1,711 @@
+COMPUTED VALUES:
+ccManager:
+  defaultMode: "on"
+  enabled: true
+  hostNetwork: false
+  image: k8s-cc-manager
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  repository: nvcr.io/nvidia/cloud-native
+  resources: {}
+  version: v0.4.4
+cdi:
+  enabled: true
+  nriPluginEnabled: false
+clusterPolicy:
+  deployCR: true
+daemonsets:
+  annotations: {}
+  labels: {}
+  priorityClassName: system-node-critical
+  rollingUpdate:
+    maxUnavailable: "1"
+  tolerations:
+  - effect: NoSchedule
+    key: nvidia.com/gpu
+    operator: Exists
+  updateStrategy: RollingUpdate
+dcgm:
+  args: []
+  enabled: false
+  env: []
+  hostNetwork: false
+  image: dcgm
+  imagePullPolicy: IfNotPresent
+  repository: nvcr.io/nvidia/cloud-native
+  resources: {}
+  version: 4.6.1-1-ubuntu24.04
+dcgmExporter:
+  annotations: {}
+  enablePodLabels: false
+  enablePodUID: false
+  enabled: true
+  env: []
+  hostNetwork: false
+  hostPID: false
+  image: dcgm-exporter
+  imagePullPolicy: IfNotPresent
+  repository: nvcr.io/nvidia/k8s
+  resources: {}
+  service:
+    internalTrafficPolicy: Cluster
+  serviceMonitor:
+    additionalLabels: {}
+    enabled: true
+    honorLabels: false
+    interval: 15s
+    relabelings: []
+    scrapeTimeout: 10s
+  version: 4.6.1-4.8.4-distroless
+devicePlugin:
+  args: []
+  config:
+    create: false
+    data: {}
+    default: default
+    name: gro-device-plugin-configs
+  enabled: true
+  env: []
+  hostNetwork: false
+  image: k8s-device-plugin
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  mps:
+    root: /run/nvidia/mps
+  repository: nvcr.io/nvidia
+  resources: {}
+  version: v0.20.1
+draDriver:
+  computeDomains:
+    controller: {}
+    enabled: true
+    kubeletPlugin: {}
+  featureGates: {}
+  gpus:
+    kubeletPlugin: {}
+  image: dra-driver-nvidia-gpu
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  repository: nvcr.io/nvidia
+  version: v0.5.0
+driver:
+  certConfig:
+    name: ""
+  enabled: false
+  env: []
+  hostNetwork: false
+  image: driver
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  kernelModuleConfig:
+    name: ""
+  kernelModuleType: auto
+  licensingConfig:
+    nlsEnabled: true
+    secretName: ""
+  manager:
+    env: []
+    image: k8s-driver-manager
+    imagePullPolicy: IfNotPresent
+    repository: nvcr.io/nvidia/cloud-native
+    version: v0.12.1
+  nvidiaDriverCRD:
+    deployDefaultCR: true
+    driverType: gpu
+    enabled: false
+    nodeSelector: {}
+  rdma:
+    enabled: false
+    useHostMofed: false
+  repoConfig:
+    configMapName: ""
+  repository: nvcr.io/nvidia
+  resources: {}
+  secretEnv: ""
+  startupProbe:
+    failureThreshold: 120
+    initialDelaySeconds: 60
+    periodSeconds: 10
+    timeoutSeconds: 60
+  upgradePolicy:
+    autoUpgrade: true
+    drain:
+      deleteEmptyDir: false
+      enable: false
+      force: false
+      podSelector: ""
+      timeoutSeconds: 300
+    gpuPodDeletion:
+      deleteEmptyDir: false
+      force: false
+      timeoutSeconds: 300
+    maxParallelUpgrades: 1
+    maxUnavailable: 25%
+    waitForCompletion:
+      podSelector: ""
+      timeoutSeconds: 0
+  usePrecompiled: false
+  version: 595.91.07
+  virtualTopology:
+    config: ""
+extraObjects: []
+gdrcopy:
+  args: []
+  enabled: false
+  env: []
+  image: gdrdrv
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  repository: nvcr.io/nvidia/cloud-native
+  version: v2.6
+gds:
+  args: []
+  enabled: false
+  env: []
+  image: nvidia-fs
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  repository: nvcr.io/nvidia/cloud-native
+  version: 2.29.4
+gfd:
+  enabled: true
+  env: []
+  hostNetwork: false
+  image: k8s-device-plugin
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  repository: nvcr.io/nvidia
+  resources: {}
+  version: v0.20.1
+gpuCluster:
+  deployCR: false
+hostPaths:
+  driverInstallDir: /run/nvidia/driver
+  rootFS: /
+kataManager:
+  config: {}
+  enabled: false
+  env: []
+  hostNetwork: false
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  resources: {}
+kataSandboxDevicePlugin:
+  args: []
+  enabled: true
+  env: []
+  hostNetwork: false
+  image: nvidia-sandbox-device-plugin
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  repository: nvcr.io/nvidia/cloud-native
+  resources: {}
+  version: v0.0.5
+mig:
+  strategy: single
+migManager:
+  config:
+    create: false
+    data: {}
+    default: all-disabled
+    name: ""
+  enabled: true
+  env: []
+  gpuClientsConfig:
+    name: ""
+  hostNetwork: false
+  image: k8s-mig-manager
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  repository: nvcr.io/nvidia/cloud-native
+  resources: {}
+  version: v0.15.1
+nfd:
+  enabled: true
+  nodefeaturerules: false
+node-feature-discovery:
+  checksumValuesOnly: false
+  featureGates: {}
+  fullnameOverride: ""
+  gc:
+    affinity: {}
+    annotations: {}
+    deploymentAnnotations: {}
+    dnsPolicy: ClusterFirstWithHostNet
+    enable: true
+    extraArgs: []
+    extraEnvs: []
+    hostNetwork: false
+    hostUsers: null
+    initContainers: []
+    interval: 1h
+    labels: {}
+    livenessProbe:
+      failureThreshold: null
+      initialDelaySeconds: 10
+      periodSeconds: null
+      timeoutSeconds: null
+    networkPolicy:
+      egress:
+      - ports:
+        - port: 80
+          protocol: TCP
+        - port: 443
+          protocol: TCP
+        - port: 53
+          protocol: TCP
+        - port: 53
+          protocol: UDP
+        - port: 6443
+          protocol: TCP
+      enabled: false
+      ingress:
+      - ports:
+        - port: http
+          protocol: TCP
+    nodeSelector: {}
+    podDisruptionBudget:
+      enable: false
+      minAvailable: 1
+      unhealthyPodEvictionPolicy: AlwaysAllow
+    podSecurityContext: {}
+    port: 8080
+    rbac:
+      create: true
+    readinessProbe:
+      failureThreshold: null
+      initialDelaySeconds: 5
+      periodSeconds: null
+      successThreshold: null
+      timeoutSeconds: null
+    replicaCount: 1
+    resources:
+      limits:
+        memory: 1Gi
+      requests:
+        cpu: 10m
+        memory: 128Mi
+    revisionHistoryLimit: null
+    serviceAccount:
+      annotations: {}
+      create: false
+      name: node-feature-discovery
+    tolerations: []
+  global:
+    imagePullSecrets: []
+  image:
+    pullPolicy: IfNotPresent
+    repository: registry.k8s.io/nfd/node-feature-discovery
+    tag: null
+  imagePullSecrets: []
+  master:
+    affinity:
+      nodeAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+        - preference:
+            matchExpressions:
+            - key: node-role.kubernetes.io/control-plane
+              operator: In
+              values:
+              - ""
+          weight: 1
+    annotations: {}
+    config:
+      extraLabelNs:
+      - nvidia.com
+    denyLabelNs: []
+    deploymentAnnotations: {}
+    dnsPolicy: ClusterFirstWithHostNet
+    enable: true
+    enableTaints: false
+    extraArgs: []
+    extraEnvs: []
+    extraLabelNs: []
+    hostNetwork: false
+    hostUsers: null
+    initContainers: []
+    instance: null
+    labels: {}
+    livenessProbe:
+      failureThreshold: null
+      initialDelaySeconds: null
+      periodSeconds: null
+      timeoutSeconds: null
+    networkPolicy:
+      egress:
+      - ports:
+        - port: 80
+          protocol: TCP
+        - port: 443
+          protocol: TCP
+        - port: 53
+          protocol: TCP
+        - port: 53
+          protocol: UDP
+        - port: 6443
+          protocol: TCP
+      enabled: false
+      ingress:
+      - ports:
+        - port: http
+          protocol: TCP
+    nfdApiParallelism: null
+    nodeSelector: {}
+    podDisruptionBudget:
+      enable: false
+      minAvailable: 1
+      unhealthyPodEvictionPolicy: AlwaysAllow
+    podSecurityContext: {}
+    port: 8080
+    rbac:
+      create: true
+    readinessProbe:
+      failureThreshold: 10
+      initialDelaySeconds: null
+      periodSeconds: null
+      successThreshold: null
+      timeoutSeconds: null
+    replicaCount: 1
+    resources:
+      limits:
+        memory: 4Gi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    resyncPeriod: null
+    revisionHistoryLimit: null
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+    serviceAccount:
+      annotations: {}
+      create: true
+      name: node-feature-discovery
+    startupProbe:
+      failureThreshold: 30
+      initialDelaySeconds: null
+      periodSeconds: null
+      timeoutSeconds: null
+    tolerations:
+    - effect: NoSchedule
+      key: node-role.kubernetes.io/control-plane
+      operator: Equal
+      value: ""
+  nameOverride: ""
+  namespaceOverride: ""
+  postDeleteCleanup: true
+  priorityClassName: system-node-critical
+  prometheus:
+    enable: false
+    labels: {}
+    scrapeInterval: 10s
+  topologyUpdater:
+    affinity: {}
+    annotations: {}
+    config: null
+    createCRDs: false
+    daemonsetAnnotations: {}
+    dnsPolicy: ClusterFirstWithHostNet
+    enable: false
+    extraArgs: []
+    extraEnvs: []
+    hostNetwork: false
+    hostUsers: null
+    initContainers: []
+    kubeletConfigPath: null
+    kubeletPodResourcesSockPath: null
+    kubeletStateDir: /var/lib/kubelet
+    labels: {}
+    livenessProbe:
+      failureThreshold: null
+      initialDelaySeconds: 10
+      periodSeconds: null
+      timeoutSeconds: null
+    networkPolicy:
+      egress:
+      - ports:
+        - port: 80
+          protocol: TCP
+        - port: 443
+          protocol: TCP
+        - port: 53
+          protocol: TCP
+        - port: 53
+          protocol: UDP
+        - port: 6443
+          protocol: TCP
+      enabled: false
+      ingress:
+      - ports:
+        - port: http
+          protocol: TCP
+    nodeSelector: {}
+    podSecurityContext: {}
+    podSetFingerprint: true
+    port: 8080
+    rbac:
+      create: true
+    readinessProbe:
+      failureThreshold: 10
+      initialDelaySeconds: 5
+      periodSeconds: null
+      successThreshold: null
+      timeoutSeconds: null
+    resources:
+      limits:
+        memory: 60Mi
+      requests:
+        cpu: 50m
+        memory: 40Mi
+    revisionHistoryLimit: null
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsUser: 0
+    serviceAccount:
+      annotations: {}
+      create: true
+      name: null
+    tolerations: []
+    updateInterval: 60s
+    watchNamespace: '*'
+  worker:
+    affinity: {}
+    annotations: {}
+    config:
+      sources:
+        pci:
+          deviceClassWhitelist:
+          - "02"
+          - "0200"
+          - "0207"
+          - "0300"
+          - "0302"
+          deviceLabelFields:
+          - vendor
+    daemonsetAnnotations: {}
+    dnsPolicy: ClusterFirstWithHostNet
+    enable: true
+    extraArgs: []
+    extraEnvs: []
+    hostNetwork: false
+    hostUsers: null
+    initContainers: []
+    labels: {}
+    livenessProbe:
+      failureThreshold: null
+      initialDelaySeconds: 10
+      periodSeconds: null
+      timeoutSeconds: null
+    mountUsrSrc: false
+    networkPolicy:
+      egress:
+      - ports:
+        - port: 80
+          protocol: TCP
+        - port: 443
+          protocol: TCP
+        - port: 53
+          protocol: TCP
+        - port: 53
+          protocol: UDP
+        - port: 6443
+          protocol: TCP
+      enabled: false
+      ingress:
+      - ports:
+        - port: http
+          protocol: TCP
+    nodeSelector: {}
+    ownerRefs:
+    - pod
+    - ds
+    podSecurityContext: {}
+    port: 8080
+    priorityClassName: null
+    rbac:
+      create: true
+    readinessProbe:
+      failureThreshold: 10
+      initialDelaySeconds: 5
+      periodSeconds: null
+      successThreshold: null
+      timeoutSeconds: null
+    resources:
+      limits:
+        memory: 512Mi
+      requests:
+        cpu: 5m
+        memory: 64Mi
+    revisionHistoryLimit: null
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+    serviceAccount:
+      annotations: {}
+      create: false
+      name: node-feature-discovery
+    tolerations:
+    - effect: NoSchedule
+      key: node-role.kubernetes.io/control-plane
+      operator: Equal
+      value: ""
+    - effect: NoSchedule
+      key: nvidia.com/gpu
+      operator: Exists
+    updateStrategy:
+      rollingUpdate:
+        maxUnavailable: 10%
+nodeStatusExporter:
+  enabled: false
+  hostNetwork: false
+  image: gpu-operator
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  repository: nvcr.io/nvidia
+  resources: {}
+operator:
+  affinity:
+    nodeAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+      - preference:
+          matchExpressions:
+          - key: node-role.kubernetes.io/control-plane
+            operator: In
+            values:
+            - ""
+        weight: 1
+  annotations:
+    openshift.io/scc: restricted-readonly
+  cleanupCRD: false
+  env: []
+  image: gpu-operator
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  logging:
+    develMode: false
+    level: info
+    timeEncoding: epoch
+  nodeSelector:
+    kubernetes.io/os: linux
+  priorityClassName: system-node-critical
+  repository: nvcr.io/nvidia
+  resources:
+    limits:
+      cpu: 500m
+      memory: 350Mi
+    requests:
+      cpu: 200m
+      memory: 100Mi
+  runtimeClass: nvidia
+  tolerations:
+  - effect: NoSchedule
+    key: node-role.kubernetes.io/control-plane
+    operator: Equal
+    value: ""
+  upgradeCRD: true
+  use_ocp_driver_toolkit: false
+platform:
+  openshift: false
+psa:
+  enabled: false
+sandboxDevicePlugin:
+  args: []
+  enabled: true
+  env: []
+  hostNetwork: false
+  image: kubevirt-gpu-device-plugin
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  repository: nvcr.io/nvidia
+  resources: {}
+  version: v1.6.0
+sandboxWorkloads:
+  defaultWorkload: container
+  enabled: false
+  mode: kubevirt
+toolkit:
+  enabled: true
+  env:
+  - name: CONTAINERD_CONFIG
+    value: /var/lib/rancher/k3s/agent/etc/containerd/config.toml
+  - name: CONTAINERD_SOCKET
+    value: /run/k3s/containerd/containerd.sock
+  - name: RUNTIME_CONFIG_SOURCE
+    value: file=/var/lib/rancher/k3s/agent/etc/containerd/config.toml
+  hostNetwork: false
+  image: container-toolkit
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  installDir: /usr/local/nvidia
+  repository: nvcr.io/nvidia/k8s
+  resources: {}
+  version: v1.20.1
+validator:
+  args: []
+  env: []
+  hostNetwork: false
+  image: gpu-operator
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  plugin:
+    env: []
+  repository: nvcr.io/nvidia
+  resources: {}
+vfioManager:
+  driverManager:
+    env: []
+    image: k8s-driver-manager
+    imagePullPolicy: IfNotPresent
+    repository: nvcr.io/nvidia/cloud-native
+    version: v0.12.1
+  enabled: true
+  env: []
+  hostNetwork: false
+  image: k8s-driver-manager
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  repository: nvcr.io/nvidia/cloud-native
+  resources: {}
+  version: v0.12.1
+vgpuDeviceManager:
+  config:
+    default: default
+    name: ""
+  enabled: true
+  env: []
+  hostNetwork: false
+  image: vgpu-device-manager
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  repository: nvcr.io/nvidia/cloud-native
+  version: v0.5.1
+vgpuManager:
+  driverManager:
+    env: []
+    image: k8s-driver-manager
+    imagePullPolicy: IfNotPresent
+    repository: nvcr.io/nvidia/cloud-native
+    version: v0.12.1
+  enabled: false
+  env: []
+  hostNetwork: false
+  image: vgpu-manager
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  kernelModuleConfig:
+    name: ""
+  repository: ""
+  resources: {}
+  version: ""

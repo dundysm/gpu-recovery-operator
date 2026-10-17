@@ -1,0 +1,45 @@
+{
+ "started": "2026-10-17T19:57:22.956Z",
+ "identity": {
+  "pod_uids": [
+   "bcbce251-2212-4cfa-97c2-bda83a9e6266",
+   "3afe52d0-5666-44c4-9d4d-cc06f8bb2e34"
+  ],
+  "world_size": 2,
+  "nodes": [
+   "brev-750aawr7y",
+   "brev-750aawr7y"
+  ],
+  "batch_size": 8,
+  "device_type": "cuda"
+ },
+ "tests": {
+  "clean_live_check": {
+   "pass": true,
+   "checks": {
+    "gpu_execution": true,
+    "numeric_correctness": true,
+    "all_ranks_progress": true,
+    "work_definition_preserved": true,
+    "throughput_floor": true,
+    "stable_window": true
+   },
+   "work_rate": 208.31717991476967,
+   "notes": []
+  },
+  "fresh_nonce_exact": {
+   "pass": true,
+   "nonce": 246749034354330,
+   "checksum": 65663,
+   "expected": 65663,
+   "device": "cuda:0"
+  },
+  "replayed_witness_rejected": {
+   "pass": true
+  },
+  "forged_checksum_rejected": {
+   "pass": true
+  }
+ },
+ "pass": true
+}

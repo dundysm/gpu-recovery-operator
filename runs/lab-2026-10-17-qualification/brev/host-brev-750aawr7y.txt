@@ -1,0 +1,41 @@
+Sat Oct 17 19:37:50 UTC 2026
+Linux brev-750aawr7y 6.8.0-90-generic #91~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Nov 20 15:20:45 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+Sat Oct 17 19:37:50 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.195.03             Driver Version: 570.195.03     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A6000               On  |   00000000:00:07.0 Off |                  Off |
+| 30%   31C    P8             13W /  300W |       1MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA RTX A6000               On  |   00000000:00:08.0 Off |                  Off |
+| 30%   30C    P8              6W /  300W |       1MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+name, memory.total [MiB], driver_version
+NVIDIA RTX A6000, 49140 MiB, 570.195.03
+NVIDIA RTX A6000, 49140 MiB, 570.195.03
+Docker version 29.1.3, build f52814d
+NVIDIA Container Toolkit CLI version 1.20.1
+commit: dffc40b4f820ce5c512633bac9e0418d0e05a2ee
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda1        97G   20G   78G  20% /
+               total        used        free      shared  buff/cache   available
+Mem:             114           1         106           0           5         111
+Swap:              0           0           0
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens3             UP             10.0.1.169/24 metric 100 fe80::f816:3eff:fe60:2820/64 
+docker0          DOWN           172.17.0.1/16 
+wt0              UNKNOWN        100.73.140.221/16 fdd1:eccf:8581:6581:96a9:70de:5bf0:4c4a/64 

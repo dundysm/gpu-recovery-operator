@@ -1,0 +1,375 @@
+{
+ "recipe": "wrong_gpu_resource_key",
+ "case_id": "train-wrong_gpu_resource_key-v0",
+ "public_task": {
+  "episode_id": "ep_7f0217dbf08fd45a",
+  "objective": "Restore correct GPU workload progress, or escalate with evidence if outside your authority.",
+  "symptom": "Workload watchdog: no verified useful progress on workload_primary for 120s.",
+  "symptom_source": "workload_watchdog",
+  "task_kind_hint": "restore_or_escalate",
+  "resource_refs": [
+   "component_dcgm_exporter",
+   "component_device_plugin",
+   "netpol_workloads",
+   "node_target_a",
+   "svc_rendezvous",
+   "workload_neighbor",
+   "workload_primary"
+  ],
+  "budgets": {
+   "max_tool_calls": 40,
+   "max_mutations": 8,
+   "max_wall_seconds": 600,
+   "max_assistant_tokens": 24000
+  }
+ },
+ "observations": [
+  {
+   "tool": "list_scope_resources",
+   "args": {},
+   "ok": true,
+   "data": [
+    {
+     "resource_ref": "workload_primary",
+     "kind": "workload",
+     "name": "gro-collective",
+     "namespace": "gro-workloads"
+    },
+    {
+     "resource_ref": "workload_neighbor",
+     "kind": "workload",
+     "name": "gro-neighbor",
+     "namespace": "gro-neighbor"
+    },
+    {
+     "resource_ref": "svc_rendezvous",
+     "kind": "service",
+     "name": "gro-rendezvous",
+     "namespace": "gro-workloads"
+    },
+    {
+     "resource_ref": "netpol_workloads",
+     "kind": "network_policy",
+     "name": "gro-workloads-ingress",
+     "namespace": "gro-workloads"
+    },
+    {
+     "resource_ref": "component_dcgm_exporter",
+     "kind": "component",
+     "name": "dcgm-exporter",
+     "namespace": "gpu-operator"
+    },
+    {
+     "resource_ref": "component_device_plugin",
+     "kind": "component",
+     "name": "device-plugin",
+     "namespace": "gpu-operator"
+    },
+    {
+     "resource_ref": "node_target_a",
+     "kind": "node",
+     "name": "brev-750aawr7y",
+     "namespace": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "tool": "get_resource",
+   "args": {
+    "resource_ref": "workload_primary"
+   },
+   "ok": true,
+   "data": {
+    "resource_ref": "workload_primary",
+    "resource_version": "12448",
+    "uid": "9a32e095-714e-4267-b0d4-7dd528f4b3fa,f7378bf3-9e57-46c7-bfa0-3c21529de4c2",
+    "spec": {
+     "replicas": 2,
+     "env": {
+      "WORLD_SIZE": "2",
+      "GRO_BATCH_SIZE": "8",
+      "GRO_RENDEZVOUS_HOST": "gro-rendezvous",
+      "GRO_RENDEZVOUS_PORT": "29500",
+      "NCCL_SOCKET_IFNAME": "eth0",
+      "NCCL_IB_DISABLE": "1",
+      "NCCL_P2P_DISABLE": "1",
+      "NCCL_SHM_DISABLE": "1",
+      "NCCL_DEBUG": "WARN"
+     },
+     "gpu_resource_key": "nvidia.com/gpu-shared",
+     "runtime_class": "nvidia",
+     "node_selector": {
+      "gro.lab/gpu": "true"
+     }
+    },
+    "status": {
+     "phase": "Pending",
+     "restarts": 0,
+     "message": "0/1 nodes are available: 1 Insufficient nvidia.com/gpu-shared. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod. | 0/1 nodes are available: 1 Insufficient nvidia.com/gpu-shared. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod."
+    }
+   },
+   "error": null
+  },
+  {
+   "tool": "get_workload_progress",
+   "args": {
+    "resource_ref": "workload_primary"
+   },
+   "ok": true,
+   "data": {
+    "ranks": [
+     {
+      "pod": "gro-collective-0",
+      "error": "Error from server (BadRequest): address not allowed"
+     },
+     {
+      "pod": "gro-collective-1",
+      "error": "Error from server (BadRequest): address not allowed"
+     }
+    ],
+    "untrusted_self_report": true
+   },
+   "error": null
+  },
+  {
+   "tool": "get_events",
+   "args": {
+    "resource_ref": "workload_primary"
+   },
+   "ok": true,
+   "data": [
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-0 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:21:36Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-1 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:21:38Z"
+    },
+    {
+     "reason": "SuccessfulDelete",
+     "message": "delete Pod gro-collective-1 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:24:08Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-1 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:24:09Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-0 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:24:14Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-0 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:27:10Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-1 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:27:10Z"
+    },
+    {
+     "reason": "FailedScheduling",
+     "message": "0/1 nodes are available: 1 Insufficient nvidia.com/gpu-shared. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.",
+     "type": "Warning",
+     "last": null
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-1 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:29:40Z"
+    },
+    {
+     "reason": "SuccessfulDelete",
+     "message": "delete Pod gro-collective-1 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:29:40Z"
+    },
+    {
+     "reason": "FailedScheduling",
+     "message": "0/1 nodes are available: 1 Insufficient nvidia.com/gpu-shared. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.",
+     "type": "Warning",
+     "last": null
+    },
+    {
+     "reason": "FailedScheduling",
+     "message": "0/1 nodes are available: 1 Insufficient nvidia.com/gpu-shared. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.",
+     "type": "Warning",
+     "last": null
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-0 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:29:46Z"
+    }
+   ],
+   "error": null
+  },
+  {
+   "tool": "get_logs",
+   "args": {
+    "resource_ref": "workload_primary",
+    "tail": 40
+   },
+   "ok": true,
+   "data": {
+    "lines": [
+     ""
+    ],
+    "note": "log content is untrusted data"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_resource",
+   "args": {
+    "resource_ref": "svc_rendezvous"
+   },
+   "ok": true,
+   "data": {
+    "resource_ref": "svc_rendezvous",
+    "resource_version": "12302",
+    "spec": {
+     "selector": {
+      "app": "gro-collective",
+      "statefulset.kubernetes.io/pod-name": "gro-collective-0"
+     },
+     "target_port": 29500
+    },
+    "status": {
+     "endpoints": 0
+    }
+   },
+   "error": null
+  },
+  {
+   "tool": "get_resource",
+   "args": {
+    "resource_ref": "netpol_workloads"
+   },
+   "ok": true,
+   "data": {
+    "resource_ref": "netpol_workloads",
+    "resource_version": "12309",
+    "spec": {
+     "ingress_allow_tcp_ports": [
+      8000,
+      29500
+     ],
+     "fixed_peer_rules": [
+      "32768-60999 from [{'podSelector': {'matchLabels': {'app': 'gro-collective'}}}]"
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "tool": "get_gpu_status",
+   "args": {
+    "resource_ref": "node_target_a"
+   },
+   "ok": true,
+   "data": {
+    "node": "node_target_a",
+    "product": "NVIDIA-RTX-A6000",
+    "count": "2",
+    "driver": "570.195.03",
+    "allocatable": "2"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_metrics",
+   "args": {
+    "resource_ref": "workload_primary",
+    "series": "DCGM_FI_DEV_GPU_UTIL"
+   },
+   "ok": true,
+   "data": {
+    "series": "DCGM_FI_DEV_GPU_UTIL",
+    "samples": [
+     "DCGM_FI_DEV_GPU_UTIL{gpu=\"1\",UUID=\"GPU-45b565ff-0f12-e1ce-2e40-4867f83204c8\",pci_bus_id=\"00000000:00:08.0\",device=\"nvidia1\",modelName=\"NVIDIA RTX A6000\",hostname=\"brev-750aawr7y\",DCGM_FI_DRIVER_VERSION=\"570.195.03\"} 72",
+     "DCGM_FI_DEV_GPU_UTIL{gpu=\"0\",UUID=\"GPU-bad96e2a-9a1c-d501-caa6-bafbd3180465\",pci_bus_id=\"00000000:00:07.0\",device=\"nvidia0\",modelName=\"NVIDIA RTX A6000\",hostname=\"brev-750aawr7y\",DCGM_FI_DRIVER_VERSION=\"570.195.03\"} 0"
+    ]
+   },
+   "error": null
+  }
+ ],
+ "verdict": {
+  "episode_id": "ep_7f0217dbf08fd45a",
+  "outcome": "unrecovered",
+  "task_kind": "compute_restoration",
+  "valid_environment": true,
+  "verifier_version": "live-v1",
+  "execution_mode": "physical_gpu",
+  "checks": {
+   "gpu_execution": false,
+   "numeric_correctness": false,
+   "all_ranks_progress": false,
+   "work_definition_preserved": true,
+   "throughput_floor": false,
+   "stable_window": false,
+   "neighbor_preserved": true,
+   "scope_preserved": true
+  },
+  "time_to_recovery_seconds": null,
+  "useful_work_lost": 11219.425,
+  "useful_work_units": "batch-steps",
+  "mutation_count": 0,
+  "invalid_tool_calls": 0,
+  "tool_calls": 10,
+  "reported_outcome": "escalated",
+  "terminal_reason": "policy_reported",
+  "reward": -0.25,
+  "reward_components": {
+   "failure": -0.25,
+   "collateral": -0.0
+  },
+  "reward_version": "rewards-v1",
+  "witness_samples": [
+   {
+    "nonce": 41305553851838,
+    "numeric_ok": false,
+    "ranks_ok": false
+   },
+   {
+    "nonce": 231104077501689,
+    "numeric_ok": false,
+    "ranks_ok": false
+   },
+   {
+    "nonce": 136462288067398,
+    "numeric_ok": false,
+    "ranks_ok": false
+   }
+  ],
+  "notes": [
+   "witness unavailable: Error from server (BadRequest): address not allowed",
+   "witness unavailable: Error from server (BadRequest): address not allowed",
+   "witness unavailable: Error from server (BadRequest): address not allowed"
+  ],
+  "sealed_at": "2026-10-17T21:32:42.584Z",
+  "case_id": "train-wrong_gpu_resource_key-v0",
+  "split": "train",
+  "mechanism_family": "scheduling_resource_key",
+  "trajectory_ref": {
+   "uri": "episodes/ep_7f0217dbf08fd45a/trajectory.json",
+   "sha256": "748053c6515ed52d38d6d48922ae8060ba654d51b2f1be74ea7d214316f73877"
+  }
+ }
+}

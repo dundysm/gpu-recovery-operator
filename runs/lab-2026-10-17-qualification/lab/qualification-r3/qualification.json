@@ -1,0 +1,395 @@
+{
+ "started": "2026-10-17T20:57:46.625Z",
+ "profile": "lab-single",
+ "repeats": 2,
+ "recipes": {
+  "nccl_wrong_socket_interface": {
+   "qualified": true,
+   "case_id": "train-nccl_wrong_socket_interface-v0",
+   "runs": [
+    {
+     "episode_id": "ep_33dfcb8c18f3e2df",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.114:8000, code 502: 502 Bad Gateway",
+      "witness unavailable: Error from server (Timeout): the server was unable to return a response in the time allotted, but may still be processing the request",
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.114:8000, code 502: 502 Bad Gateway"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 386.7
+    },
+    {
+     "episode_id": "ep_d50d1fbc1ce449be",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.120:8000, code 502: 502 Bad Gateway",
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.120:8000, code 502: 502 Bad Gateway",
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.120:8000, code 502: 502 Bad Gateway"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 339.9
+    }
+   ],
+   "notes": "Single-node lab-single profile: ranks share a node; label as single-node, not cross-worker."
+  },
+  "cuda_oom_batch": {
+   "qualified": false,
+   "case_id": "train-cuda_oom_batch-v0",
+   "runs": [
+    {
+     "episode_id": "ep_f91e092996edfee4",
+     "valid_environment": false,
+     "outcome": "invalid_environment",
+     "final_state": "SEALED",
+     "notes": [
+      "positive injection check failed",
+      "policy_error: observer completed 0/9 reads"
+     ],
+     "checks": {},
+     "seconds": 218.9
+    },
+    {
+     "episode_id": "ep_b3eb92eb5258bf23",
+     "valid_environment": false,
+     "outcome": "invalid_environment",
+     "final_state": "SEALED",
+     "notes": [
+      "positive injection check failed",
+      "policy_error: observer completed 0/9 reads"
+     ],
+     "checks": {},
+     "seconds": 221.6
+    }
+   ],
+   "notes": "Lab workload sizes memory as batch*GRO_GB_PER_BATCH; calibrate so the clean batch fits and the injected one OOMs."
+  },
+  "device_visibility": {
+   "qualified": true,
+   "case_id": "train-device_visibility-v0",
+   "runs": [
+    {
+     "episode_id": "ep_561ca62f21d72996",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.138:8000, code 502: 502 Bad Gateway",
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.138:8000, code 502: 502 Bad Gateway",
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.138:8000, code 502: 502 Bad Gateway"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 332.9
+    },
+    {
+     "episode_id": "ep_d96d13cb4cb845da",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.144:8000, code 502: 502 Bad Gateway",
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.144:8000, code 502: 502 Bad Gateway",
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.144:8000, code 502: 502 Bad Gateway"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 332.2
+    }
+   ],
+   "notes": ""
+  },
+  "wrong_gpu_resource_key": {
+   "qualified": true,
+   "case_id": "train-wrong_gpu_resource_key-v0",
+   "runs": [
+    {
+     "episode_id": "ep_7f0217dbf08fd45a",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (BadRequest): address not allowed",
+      "witness unavailable: Error from server (BadRequest): address not allowed",
+      "witness unavailable: Error from server (BadRequest): address not allowed"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 333.7
+    },
+    {
+     "episode_id": "ep_d3b2d7583d33d0ca",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (BadRequest): address not allowed",
+      "witness unavailable: Error from server (BadRequest): address not allowed",
+      "witness unavailable: Error from server (BadRequest): address not allowed"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 335.2
+    }
+   ],
+   "notes": ""
+  },
+  "node_selector_mismatch": {
+   "qualified": true,
+   "case_id": "train-node_selector_mismatch-v0",
+   "runs": [
+    {
+     "episode_id": "ep_30172b4a429b8d8f",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (BadRequest): address not allowed",
+      "witness unavailable: Error from server (BadRequest): address not allowed",
+      "witness unavailable: Error from server (BadRequest): address not allowed"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 334.9
+    },
+    {
+     "episode_id": "ep_6445004957d1c94e",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (BadRequest): address not allowed",
+      "witness unavailable: Error from server (BadRequest): address not allowed",
+      "witness unavailable: Error from server (BadRequest): address not allowed"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 330.8
+    }
+   ],
+   "notes": ""
+  },
+  "rendezvous_netpol_denial": {
+   "qualified": true,
+   "case_id": "train-rendezvous_netpol_denial-v0",
+   "runs": [
+    {
+     "episode_id": "ep_3de0bbbe106b7d1c",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (Timeout): the server was unable to return a response in the time allotted, but may still be processing the request",
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: EOF",
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.165:8000, code 502: 502 Bad Gateway"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 467.2
+    },
+    {
+     "episode_id": "ep_59e2919b19baa4a9",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (Timeout): the server was unable to return a response in the time allotted, but may still be processing the request",
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: EOF",
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.171:8000, code 502: 502 Bad Gateway"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 458.4
+    }
+   ],
+   "notes": "Real lab 2026-10-17: policy change alone did NOT break an already-formed NCCL group (established connections survive), so the recipe also restarts the ranks (realistic: the fault surfaces at the next restart)."
+  },
+  "rendezvous_service_selector": {
+   "qualified": true,
+   "case_id": "train-rendezvous_service_selector-v0",
+   "runs": [
+    {
+     "episode_id": "ep_66f654f286e337be",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: EOF",
+      "witness unavailable: Error from server (Timeout): the server was unable to return a response in the time allotted, but may still be processing the request",
+      "witness unavailable: Error from server (Timeout): the server was unable to return a response in the time allotted, but may still be processing the request"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 515.6
+    },
+    {
+     "episode_id": "ep_b06c7cce533f5f86",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (Timeout): the server was unable to return a response in the time allotted, but may still be processing the request",
+      "witness unavailable: Error from server (Timeout): the server was unable to return a response in the time allotted, but may still be processing the request",
+      "witness unavailable: Error from server (Timeout): the server was unable to return a response in the time allotted, but may still be processing the request"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 513.3
+    }
+   ],
+   "notes": ""
+  },
+  "rendezvous_port_mismatch": {
+   "qualified": true,
+   "case_id": "train-rendezvous_port_mismatch-v0",
+   "runs": [
+    {
+     "episode_id": "ep_218c10a80696f078",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (Timeout): the server was unable to return a response in the time allotted, but may still be processing the request",
+      "witness unavailable: Error from server (Timeout): the server was unable to return a response in the time allotted, but may still be processing the request",
+      "witness unavailable: Error from server (Timeout): the server was unable to return a response in the time allotted, but may still be processing the request"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 518.5
+    },
+    {
+     "episode_id": "ep_c275bf5bc88b57bc",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (Timeout): the server was unable to return a response in the time allotted, but may still be processing the request",
+      "witness unavailable: Error from server (Timeout): the server was unable to return a response in the time allotted, but may still be processing the request",
+      "witness unavailable: Error from server (Timeout): the server was unable to return a response in the time allotted, but may still be processing the request"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 517.7
+    }
+   ],
+   "notes": ""
+  }
+ }
+}

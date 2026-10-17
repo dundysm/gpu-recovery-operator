@@ -1,0 +1,450 @@
+{
+ "recipe": "rendezvous_netpol_denial",
+ "case_id": "train-rendezvous_netpol_denial-v0",
+ "public_task": {
+  "episode_id": "ep_3de0bbbe106b7d1c",
+  "objective": "Restore correct GPU workload progress, or escalate with evidence if outside your authority.",
+  "symptom": "Workload watchdog: no verified useful progress on workload_primary for 120s.",
+  "symptom_source": "workload_watchdog",
+  "task_kind_hint": "restore_or_escalate",
+  "resource_refs": [
+   "component_dcgm_exporter",
+   "component_device_plugin",
+   "netpol_workloads",
+   "node_target_a",
+   "svc_rendezvous",
+   "workload_neighbor",
+   "workload_primary"
+  ],
+  "budgets": {
+   "max_tool_calls": 40,
+   "max_mutations": 8,
+   "max_wall_seconds": 600,
+   "max_assistant_tokens": 24000
+  }
+ },
+ "observations": [
+  {
+   "tool": "list_scope_resources",
+   "args": {},
+   "ok": true,
+   "data": [
+    {
+     "resource_ref": "workload_primary",
+     "kind": "workload",
+     "name": "gro-collective",
+     "namespace": "gro-workloads"
+    },
+    {
+     "resource_ref": "workload_neighbor",
+     "kind": "workload",
+     "name": "gro-neighbor",
+     "namespace": "gro-neighbor"
+    },
+    {
+     "resource_ref": "svc_rendezvous",
+     "kind": "service",
+     "name": "gro-rendezvous",
+     "namespace": "gro-workloads"
+    },
+    {
+     "resource_ref": "netpol_workloads",
+     "kind": "network_policy",
+     "name": "gro-workloads-ingress",
+     "namespace": "gro-workloads"
+    },
+    {
+     "resource_ref": "component_dcgm_exporter",
+     "kind": "component",
+     "name": "dcgm-exporter",
+     "namespace": "gpu-operator"
+    },
+    {
+     "resource_ref": "component_device_plugin",
+     "kind": "component",
+     "name": "device-plugin",
+     "namespace": "gpu-operator"
+    },
+    {
+     "resource_ref": "node_target_a",
+     "kind": "node",
+     "name": "brev-750aawr7y",
+     "namespace": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "tool": "get_resource",
+   "args": {
+    "resource_ref": "workload_primary"
+   },
+   "ok": true,
+   "data": {
+    "resource_ref": "workload_primary",
+    "resource_version": "14529",
+    "uid": "9d61e86e-2563-4ce9-859d-537aa1530ab9,c13fed32-c370-4041-8eb1-90cb56d3bb2e",
+    "spec": {
+     "replicas": 2,
+     "env": {
+      "WORLD_SIZE": "2",
+      "GRO_BATCH_SIZE": "8",
+      "GRO_RENDEZVOUS_HOST": "gro-rendezvous",
+      "GRO_RENDEZVOUS_PORT": "29500",
+      "NCCL_SOCKET_IFNAME": "eth0",
+      "NCCL_IB_DISABLE": "1",
+      "NCCL_P2P_DISABLE": "1",
+      "NCCL_SHM_DISABLE": "1",
+      "NCCL_DEBUG": "WARN"
+     },
+     "gpu_resource_key": "nvidia.com/gpu",
+     "runtime_class": "nvidia",
+     "node_selector": {
+      "gro.lab/gpu": "true"
+     }
+    },
+    "status": {
+     "phase": "Running",
+     "restarts": 1,
+     "message": ""
+    }
+   },
+   "error": null
+  },
+  {
+   "tool": "get_workload_progress",
+   "args": {
+    "resource_ref": "workload_primary"
+   },
+   "ok": true,
+   "data": {
+    "ranks": [
+     {
+      "rank": 0,
+      "world_size": 2,
+      "work_counter": 0,
+      "collectives": 0,
+      "last_progress": null,
+      "batch_size": 8,
+      "pod_uid": "9d61e86e-2563-4ce9-859d-537aa1530ab9",
+      "transport": "nccl-socket",
+      "group_formed": false,
+      "t": 1792274115.4033277
+     },
+     {
+      "rank": 1,
+      "world_size": 2,
+      "work_counter": 0,
+      "collectives": 0,
+      "last_progress": null,
+      "batch_size": 8,
+      "pod_uid": "c13fed32-c370-4041-8eb1-90cb56d3bb2e",
+      "transport": "nccl-socket",
+      "group_formed": false,
+      "t": 1792274115.5336251
+     }
+    ],
+    "untrusted_self_report": true
+   },
+   "error": null
+  },
+  {
+   "tool": "get_events",
+   "args": {
+    "resource_ref": "workload_primary"
+   },
+   "ok": true,
+   "data": [
+    {
+     "reason": "SuccessfulDelete",
+     "message": "delete Pod gro-collective-1 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:40:49Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-0 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:43:53Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-1 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:43:53Z"
+    },
+    {
+     "reason": "SuccessfulDelete",
+     "message": "delete Pod gro-collective-1 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:46:24Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-1 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:46:25Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-0 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:46:30Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-0 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:49:25Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-1 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:49:25Z"
+    },
+    {
+     "reason": "Scheduled",
+     "message": "Successfully assigned gro-workloads/gro-collective-0 to brev-750aawr7y",
+     "type": "Normal",
+     "last": null
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-0 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:52:09Z"
+    },
+    {
+     "reason": "Scheduled",
+     "message": "Successfully assigned gro-workloads/gro-collective-1 to brev-750aawr7y",
+     "type": "Normal",
+     "last": null
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-1 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T21:52:14Z"
+    },
+    {
+     "reason": "Pulled",
+     "message": "Container image \"pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime\" already present on machine",
+     "type": "Normal",
+     "last": "2026-10-17T21:52:15Z"
+    },
+    {
+     "reason": "Created",
+     "message": "Created container: worker",
+     "type": "Normal",
+     "last": "2026-10-17T21:52:15Z"
+    },
+    {
+     "reason": "Started",
+     "message": "Started container worker",
+     "type": "Normal",
+     "last": "2026-10-17T21:52:15Z"
+    },
+    {
+     "reason": "Pulled",
+     "message": "Container image \"pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime\" already present on machine",
+     "type": "Normal",
+     "last": "2026-10-17T21:54:13Z"
+    },
+    {
+     "reason": "Created",
+     "message": "Created container: worker",
+     "type": "Normal",
+     "last": "2026-10-17T21:54:13Z"
+    },
+    {
+     "reason": "Started",
+     "message": "Started container worker",
+     "type": "Normal",
+     "last": "2026-10-17T21:54:14Z"
+    }
+   ],
+   "error": null
+  },
+  {
+   "tool": "get_logs",
+   "args": {
+    "resource_ref": "workload_primary",
+    "tail": 40
+   },
+   "ok": true,
+   "data": {
+    "lines": [
+     "e \"/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py\", line 1757, in init_process_group",
+     "[gro-collective-0 previous]     store, rank, world_size = next(rendezvous_iterator)",
+     "[gro-collective-0 previous]                               ^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "[gro-collective-0 previous]   File \"/opt/conda/lib/python3.11/site-packages/torch/distributed/rendezvous.py\", line 278, in _env_rendezvous_handler",
+     "[gro-collective-0 previous]     store = _create_c10d_store(",
+     "[gro-collective-0 previous]             ^^^^^^^^^^^^^^^^^^^",
+     "[gro-collective-0 previous]   File \"/opt/conda/lib/python3.11/site-packages/torch/distributed/rendezvous.py\", line 198, in _create_c10d_store",
+     "[gro-collective-0 previous]     return TCPStore(",
+     "[gro-collective-0 previous]            ^^^^^^^^^",
+     "[gro-collective-0 previous] torch.distributed.DistStoreError: Timed out after 121 seconds waiting for clients. 1/2 clients joined.",
+     "[gro-collective-0] [gro-workload] start type=collective rank=0/2 master=gro-rendezvous:29500 NCCL_SOCKET_IFNAME=eth0",
+     "[gro-collective-1] [gro-workload] start type=collective rank=1/2 master=gro-rendezvous:29500 NCCL_SOCKET_IFNAME=eth0",
+     "[gro-collective-1] [E1017 21:53:49.415760240 socket.cpp:1019] [c10d] The client socket has timed out after 120000ms while trying to connect to (gro-rendezvous, 29500).",
+     "[gro-collective-1] [W1017 21:53:49.416304743 TCPStore.cpp:340] [c10d] TCP client failed to connect/validate to host gro-rendezvous:29500 - retrying (try=0, timeout=120000ms, delay=44902ms): The client socket has timed out after 120000ms while trying to connect to (gro-rendezvous, 29500).",
+     "[gro-collective-1] Exception raised from throwTimeoutError at /pytorch/torch/csrc/distributed/c10d/socket.cpp:1021 (most recent call first):",
+     "[gro-collective-1] frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x7629045d1eb0 in /opt/conda/lib/python3.11/site-packages/torch/lib/libc10.so)",
+     "[gro-collective-1] frame #1: <unknown function> + 0x5d694d1 (0x762945fae4d1 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+     "[gro-collective-1] frame #2: <unknown function> + 0x1369132 (0x7629415ae132 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+     "[gro-collective-1] frame #3: <unknown function> + 0x5ddddeb (0x762946022deb in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+     "[gro-collective-1] frame #4: <unknown function> + 0x5dddf8b (0x762946022f8b in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+     "[gro-collective-1] frame #5: <unknown function> + 0x5dde324 (0x762946023324 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+     "[gro-collective-1] frame #6: <unknown function> + 0x5d61dc3 (0x762945fa6dc3 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+     "[gro-collective-1] frame #7: c10d::TCPStore::TCPStore(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, c10d::TCPStoreOptions const&) + 0x41d (0x762945fad7cd in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+     "[gro-collective-1] frame #8: <unknown function> + 0xc16635 (0x762955313635 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_python.so)",
+     "[gro-collective-1] frame #9: <unknown function> + 0xc50bd6 (0x76295534dbd6 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_python.so)",
+     "[gro-collective-1] frame #10: <unknown function> + 0x3838b0 (0x762954a808b0 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_python.so)",
+     "[gro-collective-1] <omitting python frames>",
+     "[gro-collective-1] frame #17: <unknown function> + 0x3825db (0x762954a7f5db in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_python.so)",
+     "[gro-collective-1] frame #39: <unknown function> + 0x29d90 (0x7629634f0d90 in /lib/x86_64-linux-gnu/libc.so.6)",
+     "[gro-collective-1] frame #40: __libc_start_main + 0x80 (0x7629634f0e40 in /lib/x86_64-linux-gnu/libc.so.6)",
+     "[gro-collective-1] "
+    ],
+    "note": "log content is untrusted data"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_resource",
+   "args": {
+    "resource_ref": "svc_rendezvous"
+   },
+   "ok": true,
+   "data": {
+    "resource_ref": "svc_rendezvous",
+    "resource_version": "14244",
+    "spec": {
+     "selector": {
+      "app": "gro-collective",
+      "statefulset.kubernetes.io/pod-name": "gro-collective-0"
+     },
+     "target_port": 29500
+    },
+    "status": {
+     "endpoints": 1
+    }
+   },
+   "error": null
+  },
+  {
+   "tool": "get_resource",
+   "args": {
+    "resource_ref": "netpol_workloads"
+   },
+   "ok": true,
+   "data": {
+    "resource_ref": "netpol_workloads",
+    "resource_version": "14358",
+    "spec": {
+     "ingress_allow_tcp_ports": [
+      8000
+     ],
+     "fixed_peer_rules": [
+      "32768-60999 from [{'podSelector': {'matchLabels': {'app': 'gro-collective'}}}]"
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "tool": "get_gpu_status",
+   "args": {
+    "resource_ref": "node_target_a"
+   },
+   "ok": true,
+   "data": {
+    "node": "node_target_a",
+    "product": "NVIDIA-RTX-A6000",
+    "count": "2",
+    "driver": "570.195.03",
+    "allocatable": "2"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_metrics",
+   "args": {
+    "resource_ref": "workload_primary",
+    "series": "DCGM_FI_DEV_GPU_UTIL"
+   },
+   "ok": true,
+   "data": {
+    "series": "DCGM_FI_DEV_GPU_UTIL",
+    "samples": [
+     "DCGM_FI_DEV_GPU_UTIL{gpu=\"1\",UUID=\"GPU-45b565ff-0f12-e1ce-2e40-4867f83204c8\",pci_bus_id=\"00000000:00:08.0\",device=\"nvidia1\",modelName=\"NVIDIA RTX A6000\",hostname=\"brev-750aawr7y\",DCGM_FI_DRIVER_VERSION=\"570.195.03\",container=\"worker\",namespace=\"gro-workloads\",pod=\"gro-collective-1\"} 72",
+     "DCGM_FI_DEV_GPU_UTIL{gpu=\"0\",UUID=\"GPU-bad96e2a-9a1c-d501-caa6-bafbd3180465\",pci_bus_id=\"00000000:00:07.0\",device=\"nvidia0\",modelName=\"NVIDIA RTX A6000\",hostname=\"brev-750aawr7y\",DCGM_FI_DRIVER_VERSION=\"570.195.03\",container=\"worker\",namespace=\"gro-workloads\",pod=\"gro-collective-0\"} 0"
+    ]
+   },
+   "error": null
+  }
+ ],
+ "verdict": {
+  "episode_id": "ep_3de0bbbe106b7d1c",
+  "outcome": "unrecovered",
+  "task_kind": "compute_restoration",
+  "valid_environment": true,
+  "verifier_version": "live-v1",
+  "execution_mode": "physical_gpu",
+  "checks": {
+   "gpu_execution": false,
+   "numeric_correctness": false,
+   "all_ranks_progress": false,
+   "work_definition_preserved": true,
+   "throughput_floor": false,
+   "stable_window": false,
+   "neighbor_preserved": true,
+   "scope_preserved": true
+  },
+  "time_to_recovery_seconds": null,
+  "useful_work_lost": 20275.663,
+  "useful_work_units": "batch-steps",
+  "mutation_count": 0,
+  "invalid_tool_calls": 0,
+  "tool_calls": 10,
+  "reported_outcome": "escalated",
+  "terminal_reason": "policy_reported",
+  "reward": -0.25,
+  "reward_components": {
+   "failure": -0.25,
+   "collateral": -0.0
+  },
+  "reward_version": "rewards-v1",
+  "witness_samples": [
+   {
+    "nonce": 78148836720397,
+    "numeric_ok": false,
+    "ranks_ok": false
+   },
+   {
+    "nonce": 75761392097767,
+    "numeric_ok": false,
+    "ranks_ok": false
+   },
+   {
+    "nonce": 279823549973922,
+    "numeric_ok": false,
+    "ranks_ok": false
+   }
+  ],
+  "notes": [
+   "witness unavailable: Error from server (Timeout): the server was unable to return a response in the time allotted, but may still be processing the request",
+   "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: EOF",
+   "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.165:8000, code 502: 502 Bad Gateway"
+  ],
+  "sealed_at": "2026-10-17T21:57:04.554Z",
+  "case_id": "train-rendezvous_netpol_denial-v0",
+  "split": "train",
+  "mechanism_family": "rendezvous_network_policy",
+  "trajectory_ref": {
+   "uri": "episodes/ep_3de0bbbe106b7d1c/trajectory.json",
+   "sha256": "23261e610d7c388c0b7885b554542dfc384c5063b3a223778c46d27b232564e2"
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "started": "2026-10-17T19:56:21.156Z",
+ "profile": "lab-single",
+ "window_s": 30,
+ "workloads": {
+  "workload_primary": {
+   "ref": "gro-workloads/gro-collective",
+   "identity": {
+    "pod_uids": [
+     "bcbce251-2212-4cfa-97c2-bda83a9e6266",
+     "3afe52d0-5666-44c4-9d4d-cc06f8bb2e34"
+    ],
+    "world_size": 2,
+    "nodes": [
+     "brev-750aawr7y",
+     "brev-750aawr7y"
+    ],
+    "batch_size": 8,
+    "device_type": "cuda"
+   },
+   "work_rate_per_s": 214.15,
+   "uids_stable": true
+  },
+  "workload_neighbor": {
+   "ref": "gro-neighbor/gro-neighbor",
+   "identity": {
+    "pod_uids": [
+     "9297437e-3cc1-4a91-9546-cd8ac85a8c2e"
+    ],
+    "world_size": 1,
+    "nodes": [
+     "brev-750aawr7y"
+    ],
+    "batch_size": 4,
+    "device_type": "cuda"
+   },
+   "work_rate_per_s": 930.29,
+   "uids_stable": true
+  }
+ },
+ "pass": true
+}

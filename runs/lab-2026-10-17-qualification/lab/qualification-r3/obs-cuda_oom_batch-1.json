@@ -1,0 +1,26 @@
+{
+ "recipe": "cuda_oom_batch",
+ "case_id": "train-cuda_oom_batch-v0",
+ "public_task": null,
+ "observations": [],
+ "verdict": {
+  "episode_id": "ep_b3eb92eb5258bf23",
+  "outcome": "invalid_environment",
+  "task_kind": "compute_restoration",
+  "valid_environment": false,
+  "verifier_version": "live-v1",
+  "execution_mode": "physical_gpu",
+  "checks": {},
+  "reward": 0.0,
+  "reward_components": {},
+  "reward_version": "rewards-v1",
+  "notes": [
+   "positive injection check failed",
+   "policy_error: observer completed 0/9 reads"
+  ],
+  "sealed_at": "2026-10-17T21:16:50.429Z",
+  "case_id": "train-cuda_oom_batch-v0",
+  "split": "train",
+  "mechanism_family": "gpu_memory_pressure"
+ }
+}

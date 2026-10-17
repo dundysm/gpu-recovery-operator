@@ -1,0 +1,35 @@
+{
+  "started": "2026-10-17T19:55:33.175Z",
+  "checks": {
+    "cluster_reachable": true,
+    "gpu_allocatable": true,
+    "lab_node_labeled": true,
+    "runtimeclass_nvidia": true,
+    "dcgm_exporter_running": true,
+    "device_plugin_running": true,
+    "networkpolicy_enforced": true
+  },
+  "nodes": [
+    {
+      "name": "brev-750aawr7y",
+      "allocatable_gpu": "2",
+      "kubelet": "v1.33.4+k3s1",
+      "runtime": "containerd://2.0.5-k3s2",
+      "gpu_product": "NVIDIA-RTX-A6000",
+      "lab_label": "true"
+    }
+  ],
+  "gpu_operator_pods": {
+    "gpu-feature-discovery-6tc9h": "Running",
+    "gpu-operator-6897c5c754-wk775": "Running",
+    "gpu-operator-node-feature-discovery-gc-6c6f5b5bcb-gl6fg": "Running",
+    "gpu-operator-node-feature-discovery-master-77c767f9c4-47p4k": "Running",
+    "gpu-operator-node-feature-discovery-worker-jr2kf": "Running",
+    "nvidia-container-toolkit-daemonset-hdvkh": "Running",
+    "nvidia-cuda-validator-6v49b": "Succeeded",
+    "nvidia-dcgm-exporter-lth6r": "Running",
+    "nvidia-device-plugin-daemonset-5xdgl": "Running",
+    "nvidia-operator-validator-5d6s8": "Running"
+  },
+  "pass": true
+}
