@@ -1,0 +1,18 @@
+# Registered device-plugin configs (k8s-device-plugin v0.20.1 config file format). Apply BEFORE 20_*.sh:
+#   kubectl create ns gpu-operator; kubectl apply -f 15_device_plugin_configs.yaml
+# 'default' = plain whole-GPU allocation. 'broken-zero' is the G03 FAULT CANDIDATE: it renames the advertised
+# resource so new requests for nvidia.com/gpu cannot be satisfied. It must pass `gro lab qualify` (spec 9.2).
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: gro-device-plugin-configs, namespace: gpu-operator}
+data:
+  default: |-
+    version: v1
+    flags: {migStrategy: none}
+  broken-zero: |-
+    version: v1
+    flags: {migStrategy: none}
+    resources:
+      gpus:
+        - pattern: "*"
+          name: gro-quarantined-gpu

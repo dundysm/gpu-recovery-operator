@@ -1,0 +1,65 @@
+# Separate identities (spec 11.7). Kubeconfigs for each are minted by deploy/provision/brev/30_identities.sh.
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: gro-broker, namespace: gro-system}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: gro-verifier, namespace: gro-system}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: gro-broker-repair, namespace: gro-workloads}
+rules:
+  - {apiGroups: [""], resources: [pods, pods/log, events, services, endpoints], verbs: [get, list, watch]}
+  - {apiGroups: [""], resources: [pods/proxy], verbs: [get]}
+  - {apiGroups: [""], resources: [pods/exec], verbs: [create]}
+  - {apiGroups: [""], resources: [pods], verbs: [delete]}
+  - {apiGroups: [""], resources: [services], verbs: [patch]}
+  - {apiGroups: [apps], resources: [statefulsets, deployments], verbs: [get, list, patch]}
+  - {apiGroups: [networking.k8s.io], resources: [networkpolicies], verbs: [get, list, patch]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: gro-broker-repair, namespace: gro-workloads}
+subjects: [{kind: ServiceAccount, name: gro-broker, namespace: gro-system}]
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: gro-broker-repair}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: gro-broker-gpuop, namespace: gpu-operator}
+rules:
+  - {apiGroups: [""], resources: [pods, pods/log, events], verbs: [get, list]}
+  - {apiGroups: [""], resources: [pods/proxy], verbs: [get]}
+  - {apiGroups: [apps], resources: [daemonsets], verbs: [get, list, patch]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: gro-broker-gpuop, namespace: gpu-operator}
+subjects: [{kind: ServiceAccount, name: gro-broker, namespace: gro-system}]
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: gro-broker-gpuop}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: gro-broker-nodes}
+rules:
+  - {apiGroups: [""], resources: [nodes], verbs: [get, list, patch]}   # labels (plugin config / dcgm deploy) + cordon; broker enforces node allowlist
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: gro-broker-nodes}
+subjects: [{kind: ServiceAccount, name: gro-broker, namespace: gro-system}]
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: gro-broker-nodes}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: gro-verifier-read}
+rules:
+  - {apiGroups: ["", apps], resources: [pods, nodes, services, endpoints, statefulsets, deployments], verbs: [get, list]}
+  - {apiGroups: [""], resources: [pods/proxy], verbs: [get]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: gro-verifier-read}
+subjects: [{kind: ServiceAccount, name: gro-verifier, namespace: gro-system}]
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: gro-verifier-read}

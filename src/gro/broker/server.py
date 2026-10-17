@@ -241,7 +241,7 @@ class Broker:
         elif tool == "patch_service":
             sc.resolve(a["resource_ref"], ("service",))
             sel = a["changes"].get("selector")
-            if sel is not None and sel not in ({"app": "gro-collective"},):
+            if sel is not None and sel not in sc.registered_service_selectors:
                 raise BackendError("FORBIDDEN", "selector must target a registered workload label set")
         elif tool == "patch_network_policy":
             sc.resolve(a["resource_ref"], ("network_policy",))

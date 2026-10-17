@@ -32,6 +32,7 @@ class Scope:
     spare_nodes: list[str] = field(default_factory=list)
     assigned_devices: dict[str, list[str]] = field(default_factory=dict)  # workload ref -> permitted CUDA_VISIBLE_DEVICES values
     registered_plugin_configs: list[str] = field(default_factory=lambda: ["default"])
+    registered_service_selectors: list[dict] = field(default_factory=lambda: [{"app": "gro-collective"}])
     min_batch_size: int = 1
     max_batch_size: int = 64
 

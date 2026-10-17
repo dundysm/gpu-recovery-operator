@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: gro-workloads, labels: {gro.managed: "true"}}
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: gro-neighbor, labels: {gro.managed: "true"}}
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: gro-system, labels: {gro.managed: "true"}}

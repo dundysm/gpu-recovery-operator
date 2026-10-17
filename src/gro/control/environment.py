@@ -19,7 +19,7 @@ class Environment:
     names: dict
 
 
-def _scope_factory(nodes: dict, ns_work: str, ns_neighbor: str, names: dict) -> Callable[[str], Scope]:
+def _scope_factory(nodes: dict, ns_work: str, ns_neighbor: str, names: dict, selectors=None) -> Callable[[str], Scope]:
     def make(episode_id: str) -> Scope:
         refs = {
             "workload_primary": ResourceRef("workload_primary", "workload", ns_work, names["primary"]),
@@ -34,7 +34,8 @@ def _scope_factory(nodes: dict, ns_work: str, ns_neighbor: str, names: dict) -> 
         return Scope(episode_id=episode_id, refs=refs, allowed_nodes=list(nodes.values()),
                      spare_nodes=[nodes["spare"]] if "spare" in nodes else [],
                      assigned_devices={"workload_primary": ["0", "all"]}, min_batch_size=4, max_batch_size=64,
-                     registered_plugin_configs=["default"])
+                     registered_plugin_configs=["default"],
+                     registered_service_selectors=selectors or [{"app": "gro-collective"}])
     return make
 
 
@@ -53,5 +54,6 @@ def build_environment(profile: Profile) -> Environment:
     import time
     be = KubeBackend(profile)
     return Environment("physical_gpu", be, KubeVerifierChannel(profile), KubeAdmin(profile),
-                       _scope_factory(profile.cluster.registered_nodes, "gro-workloads", "gro-neighbor", LAB_NAMES),
+                       _scope_factory(profile.cluster.registered_nodes, "gro-workloads", "gro-neighbor", LAB_NAMES,
+                                      [{"app": "gro-collective", "statefulset.kubernetes.io/pod-name": "gro-collective-0"}]),
                        lambda s: None, LAB_NAMES)

@@ -1,0 +1,9 @@
+# Registered lab policy: admits rendezvous (29500) and witness/progress (8000) only from gro namespaces/apiserver proxy.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: gro-workloads-ingress, namespace: gro-workloads, labels: {gro.managed: "true"}}
+spec:
+  podSelector: {matchLabels: {app: gro-collective}}
+  policyTypes: [Ingress]
+  ingress:
+    - ports: [{protocol: TCP, port: 29500}, {protocol: TCP, port: 8000}]
