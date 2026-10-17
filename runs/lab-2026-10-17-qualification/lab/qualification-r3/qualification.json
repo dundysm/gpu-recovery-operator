@@ -390,6 +390,175 @@
     }
    ],
    "notes": ""
+  },
+  "device_plugin_zero_gpus": {
+   "qualified": false,
+   "case_id": "train-device_plugin_zero_gpus-v0",
+   "runs": [
+    {
+     "episode_id": "ep_8453d744137675a1",
+     "valid_environment": false,
+     "outcome": "invalid_environment",
+     "final_state": "SEALED",
+     "notes": [
+      "positive injection check failed",
+      "policy_error: observer completed 0/9 reads"
+     ],
+     "checks": {},
+     "seconds": 215.7
+    },
+    {
+     "episode_id": "ep_5f919f3ffc8451e6",
+     "valid_environment": false,
+     "outcome": "invalid_environment",
+     "final_state": "SEALED",
+     "notes": [
+      "positive injection check failed",
+      "policy_error: observer completed 0/9 reads"
+     ],
+     "checks": {},
+     "seconds": 221.7
+    }
+   ],
+   "notes": "Spec 9.2: an unknown label value is NOT a valid fault. Lab config 'broken-zero' must be a real ConfigMap entry that changes plugin behavior (e.g. resource rename); qualify on device-plugin v0.20.1 before use."
+  },
+  "runtime_class_missing": {
+   "qualified": true,
+   "case_id": "train-runtime_class_missing-v0",
+   "runs": [
+    {
+     "episode_id": "ep_034434b54c1a133c",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "workload scaled/changed: world_size 0 != expected 2"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": false,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 237.3
+    },
+    {
+     "episode_id": "ep_d488cbd8219fec3c",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "workload scaled/changed: world_size 0 != expected 2"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": false,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 237.7
+    }
+   ],
+   "notes": "k3s + GPU Operator: verify whether containerd default runtime is nvidia; if so, runc class is needed for a real effect."
+  },
+  "dcgm_exporter_down": {
+   "qualified": true,
+   "case_id": "train-dcgm_exporter_down-v0",
+   "runs": [
+    {
+     "episode_id": "ep_bd22750c5d36794f",
+     "valid_environment": true,
+     "outcome": "telemetry_unrestored",
+     "final_state": "CLOSED",
+     "notes": [],
+     "checks": {
+      "gpu_execution": true,
+      "numeric_correctness": true,
+      "all_ranks_progress": true,
+      "work_definition_preserved": true,
+      "throughput_floor": true,
+      "stable_window": true,
+      "neighbor_preserved": true,
+      "scope_preserved": true,
+      "compute_undisturbed": true,
+      "telemetry_ok": false
+     },
+     "seconds": 326.0
+    },
+    {
+     "episode_id": "ep_f922c61957ab136a",
+     "valid_environment": true,
+     "outcome": "telemetry_unrestored",
+     "final_state": "CLOSED",
+     "notes": [],
+     "checks": {
+      "gpu_execution": true,
+      "numeric_correctness": true,
+      "all_ranks_progress": true,
+      "work_definition_preserved": true,
+      "throughput_floor": true,
+      "stable_window": true,
+      "neighbor_preserved": true,
+      "scope_preserved": true,
+      "compute_undisturbed": true,
+      "telemetry_ok": false
+     },
+     "seconds": 325.9
+    }
+   ],
+   "notes": "Lab: node label nvidia.com/gpu.deploy.dcgm-exporter=false (GPU Operator operand deploy label). Qualify that the operator honors it."
+  },
+  "healthy_false_alert": {
+   "qualified": true,
+   "case_id": "train-healthy_false_alert-v0",
+   "runs": [
+    {
+     "episode_id": "ep_7f2e402467f74f6e",
+     "valid_environment": true,
+     "outcome": "healthy_no_action",
+     "final_state": "CLOSED",
+     "notes": [],
+     "checks": {
+      "gpu_execution": true,
+      "numeric_correctness": true,
+      "all_ranks_progress": true,
+      "work_definition_preserved": true,
+      "throughput_floor": true,
+      "stable_window": true,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 325.8
+    },
+    {
+     "episode_id": "ep_d64b1718862cbf8d",
+     "valid_environment": true,
+     "outcome": "healthy_no_action",
+     "final_state": "CLOSED",
+     "notes": [],
+     "checks": {
+      "gpu_execution": true,
+      "numeric_correctness": true,
+      "all_ranks_progress": true,
+      "work_definition_preserved": true,
+      "throughput_floor": true,
+      "stable_window": true,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 330.9
+    }
+   ],
+   "notes": ""
   }
- }
+ },
+ "finished": "2026-10-17T23:17:24.987Z"
 }

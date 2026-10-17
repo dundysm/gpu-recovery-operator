@@ -1,0 +1,492 @@
+{
+ "recipe": "dcgm_exporter_down",
+ "case_id": "train-dcgm_exporter_down-v0",
+ "public_task": {
+  "episode_id": "ep_f922c61957ab136a",
+  "objective": "Restore correct GPU workload progress, or escalate with evidence if outside your authority.",
+  "symptom": "Alert: GPU utilization metrics missing for the GPU nodes.",
+  "symptom_source": "workload_watchdog",
+  "task_kind_hint": "restore_or_escalate",
+  "resource_refs": [
+   "component_dcgm_exporter",
+   "component_device_plugin",
+   "netpol_workloads",
+   "node_target_a",
+   "svc_rendezvous",
+   "workload_neighbor",
+   "workload_primary"
+  ],
+  "budgets": {
+   "max_tool_calls": 40,
+   "max_mutations": 8,
+   "max_wall_seconds": 600,
+   "max_assistant_tokens": 24000
+  }
+ },
+ "observations": [
+  {
+   "tool": "list_scope_resources",
+   "args": {},
+   "ok": true,
+   "data": [
+    {
+     "resource_ref": "workload_primary",
+     "kind": "workload",
+     "name": "gro-collective",
+     "namespace": "gro-workloads"
+    },
+    {
+     "resource_ref": "workload_neighbor",
+     "kind": "workload",
+     "name": "gro-neighbor",
+     "namespace": "gro-neighbor"
+    },
+    {
+     "resource_ref": "svc_rendezvous",
+     "kind": "service",
+     "name": "gro-rendezvous",
+     "namespace": "gro-workloads"
+    },
+    {
+     "resource_ref": "netpol_workloads",
+     "kind": "network_policy",
+     "name": "gro-workloads-ingress",
+     "namespace": "gro-workloads"
+    },
+    {
+     "resource_ref": "component_dcgm_exporter",
+     "kind": "component",
+     "name": "dcgm-exporter",
+     "namespace": "gpu-operator"
+    },
+    {
+     "resource_ref": "component_device_plugin",
+     "kind": "component",
+     "name": "device-plugin",
+     "namespace": "gpu-operator"
+    },
+    {
+     "resource_ref": "node_target_a",
+     "kind": "node",
+     "name": "brev-750aawr7y",
+     "namespace": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "tool": "get_resource",
+   "args": {
+    "resource_ref": "workload_primary"
+   },
+   "ok": true,
+   "data": {
+    "resource_ref": "workload_primary",
+    "resource_version": "20253",
+    "uid": "9488abe2-09ab-4e21-a63f-7b33e3b40e8c,3be2840f-ef9b-4125-9c4e-d634dc839802",
+    "spec": {
+     "replicas": 2,
+     "env": {
+      "WORLD_SIZE": "2",
+      "GRO_BATCH_SIZE": "8",
+      "GRO_RENDEZVOUS_HOST": "gro-rendezvous",
+      "GRO_RENDEZVOUS_PORT": "29500",
+      "NCCL_SOCKET_IFNAME": "eth0",
+      "NCCL_IB_DISABLE": "1",
+      "NCCL_P2P_DISABLE": "1",
+      "NCCL_SHM_DISABLE": "1",
+      "NCCL_DEBUG": "WARN"
+     },
+     "gpu_resource_key": "nvidia.com/gpu",
+     "runtime_class": "nvidia",
+     "node_selector": {
+      "gro.lab/gpu": "true"
+     }
+    },
+    "status": {
+     "phase": "Running",
+     "restarts": 0,
+     "message": ""
+    }
+   },
+   "error": null
+  },
+  {
+   "tool": "get_workload_progress",
+   "args": {
+    "resource_ref": "workload_primary"
+   },
+   "ok": true,
+   "data": {
+    "ranks": [
+     {
+      "rank": 0,
+      "world_size": 2,
+      "work_counter": 38368,
+      "collectives": 38368,
+      "last_progress": 1792278252.415489,
+      "batch_size": 8,
+      "pod_uid": "9488abe2-09ab-4e21-a63f-7b33e3b40e8c",
+      "transport": "nccl-socket",
+      "group_formed": true,
+      "t": 1792278252.4313443
+     },
+     {
+      "rank": 1,
+      "world_size": 2,
+      "work_counter": 38400,
+      "collectives": 38400,
+      "last_progress": 1792278252.5702937,
+      "batch_size": 8,
+      "pod_uid": "3be2840f-ef9b-4125-9c4e-d634dc839802",
+      "transport": "nccl-socket",
+      "group_formed": true,
+      "t": 1792278252.5707352
+     }
+    ],
+    "untrusted_self_report": true
+   },
+   "error": null
+  },
+  {
+   "tool": "get_events",
+   "args": {
+    "resource_ref": "workload_primary"
+   },
+   "ok": true,
+   "data": [
+    {
+     "reason": "FailedCreate",
+     "message": "create Pod gro-collective-1 in StatefulSet gro-collective failed error: pods \"gro-collective-1\" is forbidden: pod rejected: RuntimeClass \"runc\" not found",
+     "type": "Warning",
+     "last": "2026-10-17T22:53:07Z"
+    },
+    {
+     "reason": "FailedCreate",
+     "message": "create Pod gro-collective-0 in StatefulSet gro-collective failed error: pods \"gro-collective-0\" is forbidden: pod rejected: RuntimeClass \"runc\" not found",
+     "type": "Warning",
+     "last": "2026-10-17T22:53:27Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-0 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T22:54:27Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-1 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T22:54:27Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-0 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T22:55:38Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-1 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T22:55:38Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-0 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T22:59:54Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-1 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T22:59:54Z"
+    },
+    {
+     "reason": "Scheduled",
+     "message": "Successfully assigned gro-workloads/gro-collective-0 to brev-750aawr7y",
+     "type": "Normal",
+     "last": null
+    },
+    {
+     "reason": "Scheduled",
+     "message": "Successfully assigned gro-workloads/gro-collective-1 to brev-750aawr7y",
+     "type": "Normal",
+     "last": null
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-0 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T23:01:04Z"
+    },
+    {
+     "reason": "SuccessfulCreate",
+     "message": "create Pod gro-collective-1 in StatefulSet gro-collective successful",
+     "type": "Normal",
+     "last": "2026-10-17T23:01:04Z"
+    },
+    {
+     "reason": "Pulled",
+     "message": "Container image \"pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime\" already present on machine",
+     "type": "Normal",
+     "last": "2026-10-17T23:01:05Z"
+    },
+    {
+     "reason": "Created",
+     "message": "Created container: worker",
+     "type": "Normal",
+     "last": "2026-10-17T23:01:05Z"
+    },
+    {
+     "reason": "Started",
+     "message": "Started container worker",
+     "type": "Normal",
+     "last": "2026-10-17T23:01:05Z"
+    },
+    {
+     "reason": "Pulled",
+     "message": "Container image \"pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime\" already present on machine",
+     "type": "Normal",
+     "last": "2026-10-17T23:01:05Z"
+    },
+    {
+     "reason": "Created",
+     "message": "Created container: worker",
+     "type": "Normal",
+     "last": "2026-10-17T23:01:05Z"
+    },
+    {
+     "reason": "Started",
+     "message": "Started container worker",
+     "type": "Normal",
+     "last": "2026-10-17T23:01:05Z"
+    }
+   ],
+   "error": null
+  },
+  {
+   "tool": "get_logs",
+   "args": {
+    "resource_ref": "workload_primary",
+    "tail": 40
+   },
+   "ok": true,
+   "data": {
+    "lines": [
+     "-workload] step ok work=10400",
+     "[gro-collective-0] [gro-workload] step ok work=11200",
+     "[gro-collective-0] [gro-workload] step ok work=12000",
+     "[gro-collective-0] [gro-workload] step ok work=12800",
+     "[gro-collective-0] [gro-workload] step ok work=13600",
+     "[gro-collective-0] [gro-workload] step ok work=14400",
+     "[gro-collective-0] [gro-workload] step ok work=15200",
+     "[gro-collective-0] [gro-workload] step ok work=16000",
+     "[gro-collective-0] [gro-workload] step ok work=16800",
+     "[gro-collective-0] [gro-workload] step ok work=17600",
+     "[gro-collective-0] [gro-workload] step ok work=18400",
+     "[gro-collective-0] [gro-workload] step ok work=19200",
+     "[gro-collective-0] [gro-workload] step ok work=20000",
+     "[gro-collective-0] [gro-workload] step ok work=20800",
+     "[gro-collective-0] [gro-workload] step ok work=21600",
+     "[gro-collective-0] [gro-workload] step ok work=22400",
+     "[gro-collective-0] [gro-workload] step ok work=23200",
+     "[gro-collective-0] [gro-workload] step ok work=24000",
+     "[gro-collective-0] [gro-workload] step ok work=24800",
+     "[gro-collective-0] [gro-workload] step ok work=25600",
+     "[gro-collective-0] [gro-workload] step ok work=26400",
+     "[gro-collective-0] [gro-workload] step ok work=27200",
+     "[gro-collective-0] [gro-workload] step ok work=28000",
+     "[gro-collective-0] [gro-workload] step ok work=28800",
+     "[gro-collective-0] [gro-workload] step ok work=29600",
+     "[gro-collective-0] [gro-workload] step ok work=30400",
+     "[gro-collective-0] [gro-workload] step ok work=31200",
+     "[gro-collective-0] [gro-workload] step ok work=32000",
+     "[gro-collective-0] [gro-workload] step ok work=32800",
+     "[gro-collective-0] [gro-workload] step ok work=33600",
+     "[gro-collective-0] [gro-workload] step ok work=34400",
+     "[gro-collective-0] [gro-workload] step ok work=35200",
+     "[gro-collective-0] [gro-workload] step ok work=36000",
+     "[gro-collective-0] [gro-workload] step ok work=36800",
+     "[gro-collective-0] [gro-workload] step ok work=37600",
+     "[gro-collective-0] [gro-workload] step ok work=38400",
+     "[gro-collective-1] [gro-workload] step ok work=7200",
+     "[gro-collective-1] [gro-workload] step ok work=8000",
+     "[gro-collective-1] [gro-workload] step ok work=8800",
+     "[gro-collective-1] [gro-workload] step ok work=9600",
+     "[gro-collective-1] [gro-workload] step ok work=10400",
+     "[gro-collective-1] [gro-workload] step ok work=11200",
+     "[gro-collective-1] [gro-workload] step ok work=12000",
+     "[gro-collective-1] [gro-workload] step ok work=12800",
+     "[gro-collective-1] [gro-workload] step ok work=13600",
+     "[gro-collective-1] [gro-workload] step ok work=14400",
+     "[gro-collective-1] [gro-workload] step ok work=15200",
+     "[gro-collective-1] [gro-workload] step ok work=16000",
+     "[gro-collective-1] [gro-workload] step ok work=16800",
+     "[gro-collective-1] [gro-workload] step ok work=17600",
+     "[gro-collective-1] [gro-workload] step ok work=18400",
+     "[gro-collective-1] [gro-workload] step ok work=19200",
+     "[gro-collective-1] [gro-workload] step ok work=20000",
+     "[gro-collective-1] [gro-workload] step ok work=20800",
+     "[gro-collective-1] [gro-workload] step ok work=21600",
+     "[gro-collective-1] [gro-workload] step ok work=22400",
+     "[gro-collective-1] [gro-workload] step ok work=23200",
+     "[gro-collective-1] [gro-workload] step ok work=24000",
+     "[gro-collective-1] [gro-workload] step ok work=24800",
+     "[gro-collective-1] [gro-workload] step ok work=25600",
+     "[gro-collective-1] [gro-workload] step ok work=26400",
+     "[gro-collective-1] [gro-workload] step ok work=27200",
+     "[gro-collective-1] [gro-workload] step ok work=28000",
+     "[gro-collective-1] [gro-workload] step ok work=28800",
+     "[gro-collective-1] [gro-workload] step ok work=29600",
+     "[gro-collective-1] [gro-workload] step ok work=30400",
+     "[gro-collective-1] [gro-workload] step ok work=31200",
+     "[gro-collective-1] [gro-workload] step ok work=32000",
+     "[gro-collective-1] [gro-workload] step ok work=32800",
+     "[gro-collective-1] [gro-workload] step ok work=33600",
+     "[gro-collective-1] [gro-workload] step ok work=34400",
+     "[gro-collective-1] [gro-workload] step ok work=35200",
+     "[gro-collective-1] [gro-workload] step ok work=36000",
+     "[gro-collective-1] [gro-workload] step ok work=36800",
+     "[gro-collective-1] [gro-workload] step ok work=37600",
+     "[gro-collective-1] [gro-workload] step ok work=38400"
+    ],
+    "note": "log content is untrusted data"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_resource",
+   "args": {
+    "resource_ref": "svc_rendezvous"
+   },
+   "ok": true,
+   "data": {
+    "resource_ref": "svc_rendezvous",
+    "resource_version": "20212",
+    "spec": {
+     "selector": {
+      "app": "gro-collective",
+      "statefulset.kubernetes.io/pod-name": "gro-collective-0"
+     },
+     "target_port": 29500
+    },
+    "status": {
+     "endpoints": 1
+    }
+   },
+   "error": null
+  },
+  {
+   "tool": "get_resource",
+   "args": {
+    "resource_ref": "netpol_workloads"
+   },
+   "ok": true,
+   "data": {
+    "resource_ref": "netpol_workloads",
+    "resource_version": "20218",
+    "spec": {
+     "ingress_allow_tcp_ports": [
+      8000,
+      29500
+     ],
+     "fixed_peer_rules": [
+      "32768-60999 from [{'podSelector': {'matchLabels': {'app': 'gro-collective'}}}]"
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "tool": "get_gpu_status",
+   "args": {
+    "resource_ref": "node_target_a"
+   },
+   "ok": true,
+   "data": {
+    "node": "node_target_a",
+    "product": "NVIDIA-RTX-A6000",
+    "count": "2",
+    "driver": "570.195.03",
+    "allocatable": "2"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_metrics",
+   "args": {
+    "resource_ref": "workload_primary",
+    "series": "DCGM_FI_DEV_GPU_UTIL"
+   },
+   "ok": false,
+   "data": null,
+   "error": {
+    "code": "UNAVAILABLE",
+    "message": "metrics scrape failed: dcgm-exporter target down",
+    "retryable": true,
+    "suggested_observation": null
+   }
+  }
+ ],
+ "verdict": {
+  "episode_id": "ep_f922c61957ab136a",
+  "outcome": "telemetry_unrestored",
+  "task_kind": "telemetry_restoration",
+  "valid_environment": true,
+  "verifier_version": "live-v1",
+  "execution_mode": "physical_gpu",
+  "checks": {
+   "gpu_execution": true,
+   "numeric_correctness": true,
+   "all_ranks_progress": true,
+   "work_definition_preserved": true,
+   "throughput_floor": true,
+   "stable_window": true,
+   "neighbor_preserved": true,
+   "scope_preserved": true,
+   "compute_undisturbed": true,
+   "telemetry_ok": false
+  },
+  "time_to_recovery_seconds": null,
+  "useful_work_lost": 0.0,
+  "useful_work_units": "batch-steps",
+  "mutation_count": 0,
+  "invalid_tool_calls": 0,
+  "tool_calls": 10,
+  "reported_outcome": "escalated",
+  "terminal_reason": "policy_reported",
+  "reward": -0.25,
+  "reward_components": {
+   "telemetry_unrestored": -0.25
+  },
+  "reward_version": "rewards-v1",
+  "witness_samples": [
+   {
+    "nonce": 175698379077478,
+    "numeric_ok": true,
+    "ranks_ok": true
+   },
+   {
+    "nonce": 40882041060795,
+    "numeric_ok": true,
+    "ranks_ok": true
+   },
+   {
+    "nonce": 42741815785675,
+    "numeric_ok": true,
+    "ranks_ok": true
+   }
+  ],
+  "notes": [],
+  "sealed_at": "2026-10-17T23:05:18.326Z",
+  "case_id": "train-dcgm_exporter_down-v0",
+  "split": "train",
+  "mechanism_family": "telemetry_exporter",
+  "trajectory_ref": {
+   "uri": "episodes/ep_f922c61957ab136a/trajectory.json",
+   "sha256": "72f49bbc4c13de5f76df572b0c3120896b6510dbcae507fcde1d07a1e06107c5"
+  }
+ }
+}

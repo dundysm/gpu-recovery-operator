@@ -62,15 +62,22 @@ The simulation shows only that the pipeline works. Any model-vs-runbook headroom
   - N01 nccl_wrong_socket_interface: **QUALIFIED** (2/2 real effects, clean reset).
   - N02 netpol denial, N03 selector and N03 port: **FAILED round 1**. The change does not break an already-formed NCCL group, because established connections survive. The recipes now also restart the ranks; round 2 is pending.
 
-#### Qualification round 3 (in progress, 2026-10-17 ~22:20 UTC), with the settle-after-injection fix
-Round 2 was invalid: the positive-effect check ran 0.4 s after injection on terminating pods. Round 3 waits for the pods to finish terminating, then lets the fault develop for 60 s before measuring.
+#### Qualification rounds 3–4 (2026-10-17), with the settle-after-injection fix
+Round 2 was invalid: the positive-effect check ran 0.4 s after injection on terminating pods. Round 3 waits for the pods to finish terminating, then lets the fault develop for 60 s before measuring. Raw output: `runs/lab-2026-10-17-qualification/lab/qualification-r3/`.
 
 | Recipe | Result | Notes |
 |---|---|---|
-| N01 nccl_wrong_socket_interface | QUALIFIED 2/2 | ranks crash-loop on `Bootstrap : no socket interface found` |
-| G01 cuda_oom_batch | FAILED 2/2 | batch 32 did not OOM on a 48 GB A6000, because the collective worker had no per-batch memory. Fixed (GRO_GB_PER_BATCH=4), round 4 pending |
-| G02 device_visibility | QUALIFIED 2/2 | |
-| W01 wrong_gpu_resource_key | QUALIFIED 2/2 | pods Pending |
-| W02 node_selector_mismatch | QUALIFIED 2/2 | pods Pending |
-| N02 rendezvous_netpol_denial | QUALIFIED 2/2 | needs a rank restart after the policy change |
-| N03 x2, G03, W03, O01, H01 | running | |
+| N01 nccl_wrong_socket_interface | QUALIFIED 2/2 (r3) | ranks crash-loop on `Bootstrap : no socket interface found` |
+| G01 cuda_oom_batch | r3 FAILED 2/2 → round 4 | lab copy predated the GRO_GB_PER_BATCH=4 fix (6cec06e); re-synced |
+| G02 device_visibility | QUALIFIED 2/2 (r3) | `No CUDA GPUs` crash loop |
+| W01 wrong_gpu_resource_key | QUALIFIED 2/2 (r3) | pods Pending, `Insufficient nvidia.com/gpu-shared` |
+| W02 node_selector_mismatch | QUALIFIED 2/2 (r3) | pods Pending |
+| N02 rendezvous_netpol_denial | QUALIFIED 2/2 (r3) | needs a rank restart after the policy change |
+| N03 rendezvous_service_selector | QUALIFIED 2/2 (r3) | rendezvous connect timeouts |
+| N03 rendezvous_port_mismatch | QUALIFIED 2/2 (r3) | rendezvous connect timeouts |
+| G03 device_plugin_zero_gpus | r3 FAILED 2/2 → round 4 | device-plugin v0.20.1 **ignored** the `resources.gpus[].name` rename; node kept `nvidia.com/gpu: 2`. Fixed in 4feb994: `broken-zero` now uses time-slicing `renameByDefault` (verified by hand: `nvidia.com/gpu: 0`, `nvidia.com/gpu.shared: 4`), and the injector waits for allocatable to flip |
+| W03 runtime_class_missing | QUALIFIED 2/2 (r3) | StatefulSet `FailedCreate` (no pods) |
+| O01 dcgm_exporter_down | QUALIFIED 2/2 (r3) | telemetry missing, compute healthy |
+| H01 healthy_false_alert | QUALIFIED 2/2 (r3) | healthy, no action |
+| U01 | sim-only | |
+| G04 | not available on this lab | |

@@ -1,0 +1,26 @@
+{
+ "recipe": "device_plugin_zero_gpus",
+ "case_id": "train-device_plugin_zero_gpus-v0",
+ "public_task": null,
+ "observations": [],
+ "verdict": {
+  "episode_id": "ep_5f919f3ffc8451e6",
+  "outcome": "invalid_environment",
+  "task_kind": "compute_restoration",
+  "valid_environment": false,
+  "verifier_version": "live-v1",
+  "execution_mode": "physical_gpu",
+  "checks": {},
+  "reward": 0.0,
+  "reward_components": {},
+  "reward_version": "rewards-v1",
+  "notes": [
+   "positive injection check failed",
+   "policy_error: observer completed 0/9 reads"
+  ],
+  "sealed_at": "2026-10-17T22:47:18.054Z",
+  "case_id": "train-device_plugin_zero_gpus-v0",
+  "split": "train",
+  "mechanism_family": "device_plugin_configuration"
+ }
+}
