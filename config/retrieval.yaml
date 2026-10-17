@@ -1,0 +1,24 @@
+schema_version: 1
+cache_dir: data/cache
+snapshot_out: data/corpus/snapshot.jsonl
+manifest_out: data/sources.manifest.jsonl
+redistribution: links_and_original_annotations_only   # raw issue text stays in local cache; not published
+github_issue_sources:
+  - {repo: NVIDIA/gpu-operator, component: gpu-operator, query: "is:issue", limit: 120}
+  - {repo: NVIDIA/k8s-device-plugin, component: device-plugin, query: "is:issue", limit: 120}
+  - {repo: NVIDIA/dcgm-exporter, component: dcgm-exporter, query: "is:issue", limit: 80}
+  - {repo: Mellanox/network-operator, component: network-operator, query: "is:issue", limit: 60}
+  - {repo: NVIDIA/nccl, component: nccl, query: "is:issue NCCL_SOCKET_IFNAME OR timeout OR hang", limit: 120}
+seed_issues:
+  - NVIDIA/gpu-operator#545
+  - NVIDIA/k8s-device-plugin#1134
+  - NVIDIA/dcgm-exporter#408
+  - Mellanox/network-operator#1674
+  - NVIDIA/nccl#719
+  - NVIDIA/nccl#1526
+doc_sources:
+  - {url: "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html", component: nccl}
+  - {url: "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/troubleshooting.html", component: nccl}
+  - {url: "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/troubleshooting.html", component: gpu-operator}
+  - {url: "https://raw.githubusercontent.com/NVIDIA/k8s-device-plugin/v0.20.1/README.md", component: device-plugin}
+  - {url: "https://raw.githubusercontent.com/NVIDIA/dcgm-exporter/main/README.md", component: dcgm-exporter}

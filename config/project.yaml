@@ -1,0 +1,5 @@
+schema_version: 1
+name: gpu-recovery-operator
+short: gro
+track: Tool-Calling
+event: NVIDIA x Red Hat Small Models Hack (Raleigh, 2026-10-17/18)

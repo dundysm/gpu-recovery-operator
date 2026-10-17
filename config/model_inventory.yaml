@@ -1,0 +1,35 @@
+schema_version: 1
+parameter_cap_total_b: 33.0
+generative_models:
+  - id: lightning-base
+    role: policy (sole generative model: diagnosis, tool selection, repair decisions)
+    official_name: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+    model_card_url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+    revision: a9904d24bcc1d289a1950fa9d2b978c47cf903b9   # HF API sha, lastModified 2026-08-24T23:46:27Z (retrieved 2026-10-17)
+    architecture: NemotronHForCausalLM (hybrid Mamba-2 / MoE / attention, 52 layers, 128 routed experts)
+    published_total_params_b: 30.0
+    published_active_params_b: 3.0
+    license: NVIDIA Open Model License (card metadata: "other")
+adapters:
+  - id: gro-lora-attn-r16
+    base: lightning-base
+    status: planned            # becomes 'trained' only with a real artifact hash
+    method: LoRA
+    rank: 16
+    target_modules: [qkv_proj, o_proj]   # vLLM v0.27.1 nemotron_h packed names; HF names q_proj,k_proj,v_proj,o_proj
+    trainable_params: null     # MUST be filled from the actual training run log
+    artifact_sha256: null
+non_generative_components:
+  - id: bm25-retrieval
+    kind: lexical index (no model weights)
+excluded_features:
+  speculative_decoding: disabled   # the card's DSpark/DFlash drafters are separate generative models; never enable
+  llm_judge: none
+serving_replicas:
+  # Replica / reference-copy accounting is an organizer question; we do NOT assume an interpretation.
+  policy_serving_replicas: 1
+  training_reference_copies: "NeMo RL GRPO may hold reference logits from the same frozen base (adapter disabled); same checkpoint"
+  organizer_interpretation: unresolved
+evaluation:
+  one_policy_per_run: true
+  ensembles: false

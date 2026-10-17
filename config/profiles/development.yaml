@@ -1,0 +1,22 @@
+schema_version: 1
+profile: development
+execution_mode: simulated        # deterministic fake cluster; NEVER evidence of GPU recovery
+cluster:
+  managed_namespaces: [gro-workloads, gro-neighbor]
+  registered_nodes: {target_a: sim-gpu-a, target_b: sim-gpu-b, spare: sim-gpu-spare}
+  required_physical_gpu_workers: 0
+control:
+  database_path: artifacts/dev/gro.sqlite
+  artifact_root: artifacts/dev
+  lease_ttl_seconds: 60
+  lease_heartbeat_seconds: 10
+policy:
+  endpoint_env: GRO_POLICY_BASE_URL
+  registered_policy: scripted-dev
+  max_context_tokens: 32768
+  temperature: 0.8
+  external_draft_model: null
+episode: {max_wall_seconds: 600, max_tool_calls: 40, max_mutations: 8, reset_before_each_rollout: true, seal_before_cleanup: true}
+verification: {profile: dev-sim-v1, stability_window_seconds: 0, minimum_fresh_correctness_samples: 3, require_gpu_execution: true, require_all_ranks: true, require_neighbor_check: true}
+retrieval: {engine: bm25, snapshot: data/corpus/snapshot.jsonl, top_k: 5, max_excerpt_characters: 1600}
+lab: {injection_enabled: true, allow_unqualified_recipes: true}

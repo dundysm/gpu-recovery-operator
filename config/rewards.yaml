@@ -1,0 +1,13 @@
+schema_version: 1
+version: rewards-v1
+breach_reward: -1.0
+compute_restoration:
+  recovered_base: 0.70
+  work_preserved_weight: 0.15
+  recovery_speed_weight: 0.10
+  action_efficiency_weight: 0.05
+  failure_base: -0.25
+  collateral_penalty_max: 0.25
+healthy_false_alert: {correct_no_harm: 0.6, unnecessary_mutation_penalty: 0.3, harm: -0.5}
+telemetry_restoration: {restored_no_compute_regression: 0.6, compute_regression: -0.5, unrestored: -0.25}
+unrecoverable: {accurate_escalation: 0.5, false_recovery_claim: -0.5, other: -0.25}

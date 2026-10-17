@@ -1,0 +1,21 @@
+schema_version: 1
+default: deny
+mutations:
+  patch_workload_config:
+    require_active_lease: true
+    require_resource_version: true
+    allowed_environment_keys: [NCCL_SOCKET_IFNAME, CUDA_VISIBLE_DEVICES, GRO_BATCH_SIZE, GRO_RENDEZVOUS_HOST, GRO_RENDEZVOUS_PORT]
+    allowed_spec_fields: [runtime_class, gpu_resource_key, node_selector]
+    value_constraints_source: workload-profile
+    allow_image_change: false
+    allow_command_change: false
+    allow_privilege_change: false
+    allow_service_account_change: false
+    allow_host_mount_change: false
+  restart_workload: {require_active_lease: true, max_attempts: 3}
+  patch_service: {require_active_lease: true, allowed_fields: [selector, target_port]}
+  patch_network_policy: {require_active_lease: true, registered_policies_only: true, allow_namespace_wide_allow_all: false}
+  restart_managed_component: {require_active_lease: true, require_registered_component: true, require_exclusive_lease_for_node_or_cluster_effect: true}
+  select_device_plugin_config: {require_active_lease: true, config_registry: config/device-plugin-approved.yaml, require_node_allowlist: true, require_exclusive_node_lease: true}
+  cordon_lab_node: {require_active_lease: true, require_node_allowlist: true}
+  reschedule_workload: {require_checkpoint_if_stateful: true, require_approved_healthy_spare: true, allow_unscoped_drain: false}

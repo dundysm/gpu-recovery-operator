@@ -1,0 +1,75 @@
+schema_version: 1
+cutoff_utc: "2026-10-03T00:00:00Z"
+retrieved_at_utc: "2026-10-17T17:55:00Z"
+evidence_method: "GitHub Releases API published_at + commits API for tag SHA (gh api, authenticated as dundysm)"
+dependencies:
+  - name: vllm
+    repository: https://github.com/vllm-project/vllm
+    version: v0.27.1
+    resolved_commit: 6e448d0ea9bf3d88d898b65449ca6dc2aec170ac
+    public_release_date: "2026-08-11T10:47:49Z"
+    container_image: vllm/vllm-openai:v0.27.1
+    container_digest: RESOLVE_IF_CONTAINERIZED   # run: scripts/resolve_digests.sh on Brev (docker buildx imagetools inspect)
+    license_file: third_party/licenses/vllm-LICENSE
+    used_for: Lightning policy serving, tool-call parsing (qwen3_coder), reasoning parser (nemotron_v3), runtime LoRA load
+    compatibility_status: probe_required
+  - name: nemo-gym
+    repository: https://github.com/NVIDIA-NeMo/Gym
+    version: v0.6.0
+    resolved_commit: 3045a793346a31291d7ea4ae6af3f94a35036ce5
+    public_release_date: "2026-09-09T00:01:05Z"
+    container_digest: not_containerized
+    license_file: third_party/licenses/gym-LICENSE
+    used_for: resource server (SimpleResourcesServer, seed_session/verify, ReverifyMode.UNSUPPORTED)
+    compatibility_status: interface_inspected_probe_required
+    notes: "requires-python >=3.13.14; not on PyPI at this version -> install from git tag"
+  - name: nemo-rl
+    repository: https://github.com/NVIDIA-NeMo/RL
+    version: v0.7.0
+    resolved_commit: 81aa43dda4765b0429cf31dab44441e4e4383911
+    public_release_date: "2026-07-29T04:31:13Z"
+    container_digest: RESOLVE_IF_CONTAINERIZED
+    license_file: third_party/licenses/rl-LICENSE
+    used_for: SFT and GRPO trainer (examples/nemo_gym/run_grpo_nemo_gym.py path)
+    compatibility_status: known_conflicts_probe_required
+    notes: >-
+      v0.7.0 pins vllm==0.20.0 for in-trainer generation (not v0.27.1) and vendors Gym submodule
+      d67ad6611cfe (2026-07-02) which diverges from Gym v0.6.0 (v0.6.0 is 422 commits ahead, submodule has 16 not in v0.6.0).
+      v0.7.0 predates the Lightning release (2026-08-11); nearest recipe is grpo_nanov3.yaml (same NemotronHForCausalLM arch).
+  - name: gpu-operator
+    repository: https://github.com/NVIDIA/gpu-operator
+    version: v26.7.1
+    resolved_commit: dbacf43d4938816fefe62690ab868a640a195282
+    public_release_date: "2026-09-23T22:37:52Z"
+    container_digest: RESOLVE_IF_CONTAINERIZED
+    license_file: third_party/licenses/gpu-operator-LICENSE
+    used_for: driver/toolkit/device-plugin/DCGM exporter on lab nodes (helm chart nvidia/gpu-operator --version v26.7.1)
+    compatibility_status: probe_required
+    notes: "chart components at tag: device-plugin v0.20.1, container-toolkit v1.20.1, dcgm-exporter 4.6.1-4.8.4, driver 595.91.07"
+  - name: pydantic
+    repository: https://github.com/pydantic/pydantic
+    version: 2.11.7
+    resolved_commit: pypi-release
+    public_release_date: "2025-06-14"
+    container_digest: not_containerized
+    license_file: pypi:MIT
+    used_for: schemas
+    compatibility_status: tested_cpu
+  - name: fastapi
+    repository: https://github.com/fastapi/fastapi
+    version: 0.115.12
+    resolved_commit: pypi-release
+    public_release_date: "2025-03-23"
+    container_digest: not_containerized
+    license_file: pypi:MIT
+    used_for: control API
+    compatibility_status: tested_cpu
+  - name: k3s
+    repository: https://github.com/k3s-io/k3s
+    version: v1.33.4+k3s1
+    resolved_commit: RESOLVE_ON_INSTALL
+    public_release_date: "2025-08"
+    container_digest: not_containerized
+    license_file: upstream:Apache-2.0
+    used_for: lab Kubernetes distribution
+    compatibility_status: probe_required

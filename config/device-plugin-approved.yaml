@@ -1,0 +1,4 @@
+# Registered per-node device-plugin configurations (ConfigMap keys in the plugin config map).
+schema_version: 1
+configs:
+  default: {description: "GPU Operator default: nvidia.com/gpu, no sharing"}
