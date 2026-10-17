@@ -120,8 +120,8 @@ class Profile(BaseModel):
             p.append("verification.calibration_artifact missing: run `gro workload calibrate` first")
         if self.cluster.kubeconfig_env and not os.environ.get(self.cluster.kubeconfig_env):
             p.append(f"env {self.cluster.kubeconfig_env} not set")
-        if not os.environ.get(self.policy.endpoint_env):
-            p.append(f"env {self.policy.endpoint_env} not set (vLLM OpenAI base URL, e.g. http://HOST:8000/v1)")
+        # the policy endpoint is only required by model policies (ChatClient raises ModelUnavailable when unset);
+        # baselines, qualification and calibration run without it.
         return p
 
 

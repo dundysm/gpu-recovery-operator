@@ -71,6 +71,18 @@ def cmd_lab_qualify(a):
     return _out({k: {"qualified": v["qualified"], "outcomes": [r["outcome"] for r in v.get("runs", [])]} for k, v in s["recipes"].items()})
 
 
+def cmd_workload_calibrate(a):
+    from .lab.calibrate import calibrate
+    r = calibrate(a.profile, a.seconds, a.out)
+    return _out(r, ok=r["pass"])
+
+
+def cmd_verifier_selftest(a):
+    from .lab.calibrate import self_test
+    r = self_test(a.profile, a.out)
+    return _out(r, ok=r["pass"])
+
+
 def cmd_lab_preflight(a):
     from .lab.preflight import run
     r = run(a.out)
@@ -214,6 +226,10 @@ def main(argv=None) -> int:
     c = lsp.add_parser("preflight"); c.add_argument("--profile", default="lab-single"); c.add_argument("--out", default="artifacts/reports/preflight.json"); c.set_defaults(f=cmd_lab_preflight)
     c = lsp.add_parser("qualify"); c.add_argument("--profile", default="lab-single"); c.add_argument("--recipes"); c.add_argument("--repeats", type=int, default=2); c.add_argument("--out", default="artifacts/lab/qualification"); c.set_defaults(f=cmd_lab_qualify)
     c = lsp.add_parser("cases"); c.add_argument("--out", default="scenarios/splits"); c.set_defaults(f=cmd_cases)
+    w = sp.add_parser("workload"); wsp = w.add_subparsers(dest="sub", required=True)
+    c = wsp.add_parser("calibrate"); c.add_argument("--profile", default="lab-single"); c.add_argument("--seconds", type=float, default=30); c.add_argument("--out", default="artifacts/lab/calibration.json"); c.set_defaults(f=cmd_workload_calibrate)
+    vf = sp.add_parser("verifier"); vsp = vf.add_subparsers(dest="sub", required=True)
+    c = vsp.add_parser("self-test"); c.add_argument("--profile", default="lab-single"); c.add_argument("--out", default="artifacts/lab/verifier_selftest.json"); c.set_defaults(f=cmd_verifier_selftest)
     e = sp.add_parser("episode"); esp = e.add_subparsers(dest="sub", required=True)
     c = esp.add_parser("run"); c.add_argument("--case", required=True); c.add_argument("--policy", required=True); c.add_argument("--profile", required=True); c.add_argument("--case-set"); c.set_defaults(f=cmd_episode_run)
     c = esp.add_parser("inspect"); c.add_argument("episode_id"); c.add_argument("--profile", default="development"); c.set_defaults(f=cmd_episode_inspect)

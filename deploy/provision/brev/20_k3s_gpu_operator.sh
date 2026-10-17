@@ -3,11 +3,15 @@
 # Installs pinned k3s (embedded kube-router NetworkPolicy controller ON) + GPU Operator v26.7.1 using the
 # host driver (Brev images ship one; driver.enabled=false avoids duplicate driver ownership, spec M2.3).
 set -euo pipefail
-source "$(dirname "$0")/env.sh"
+cd "$(dirname "$0")"
+source ./env.sh
 curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION="$K3S_VERSION" sh -s - --write-kubeconfig-mode 644
 export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
 mkdir -p ~/.kube && cp $KUBECONFIG ~/.kube/config
 until kubectl get nodes >/dev/null 2>&1; do sleep 3; done
+# device-plugin config map must exist before the operator renders the device plugin
+kubectl create ns gpu-operator --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -f 15_device_plugin_configs.yaml
 command -v helm >/dev/null || curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
 helm repo add nvidia https://helm.ngc.nvidia.com/nvidia && helm repo update
 helm upgrade --install gpu-operator nvidia/gpu-operator --version "$GPU_OPERATOR_VERSION" -n gpu-operator --create-namespace \

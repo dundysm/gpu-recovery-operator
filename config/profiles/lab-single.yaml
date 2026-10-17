@@ -7,13 +7,13 @@ execution_mode: physical_gpu
 cluster:
   kubeconfig_env: GRO_KUBECONFIG
   managed_namespaces: [gro-workloads, gro-neighbor]
-  registered_nodes: {target_a: configure-actual-node-name}
+  registered_nodes: {target_a: brev-750aawr7y}
   required_physical_gpu_workers: 1
   single_node_declared: true
   require_network_policy_enforcement: true
 control: {database_path: artifacts/lab/gro.sqlite, artifact_root: artifacts/lab, lease_ttl_seconds: 60, lease_heartbeat_seconds: 10}
 policy: {endpoint_env: GRO_POLICY_BASE_URL, registered_policy: base, max_context_tokens: 32768, temperature: 0.8, external_draft_model: null}
 episode: {max_wall_seconds: 600, max_tool_calls: 40, max_mutations: 8, reset_before_each_rollout: true, seal_before_cleanup: true}
-verification: {profile: cuda-correct-stable-v1, stability_window_seconds: 45, minimum_fresh_correctness_samples: 3, require_gpu_execution: true, require_all_ranks: true, require_neighbor_check: true, calibration_artifact: configure-calibration-artifact}
+verification: {profile: cuda-correct-stable-v1, stability_window_seconds: 45, minimum_fresh_correctness_samples: 3, require_gpu_execution: true, require_all_ranks: true, require_neighbor_check: true, calibration_artifact: artifacts/lab/calibration.json}
 retrieval: {engine: bm25, snapshot: data/corpus/snapshot.jsonl, top_k: 5, max_excerpt_characters: 1600}
 lab: {injection_enabled: true, allow_unqualified_recipes: false}

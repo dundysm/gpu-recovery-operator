@@ -19,6 +19,9 @@ spec:
             - {name: GRO_MATRIX_N, value: "2048"}
             - name: POD_UID
               valueFrom: {fieldRef: {fieldPath: metadata.uid}}
-          resources: {limits: {nvidia.com/gpu: 1}}
+            # 2-GPU lab box: both GPUs are allocated to the two collective ranks, so the neighbor time-shares
+            # physical GPU 1 via the NVIDIA runtime instead of a device-plugin allocation (recorded deviation).
+            - {name: NVIDIA_VISIBLE_DEVICES, value: all}
+            - {name: CUDA_VISIBLE_DEVICES, value: "1"}
           volumeMounts: [{name: code, mountPath: /code}]
       volumes: [{name: code, configMap: {name: gro-workload-code}}]

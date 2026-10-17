@@ -1,4 +1,7 @@
-# Registered lab policy: admits rendezvous (29500) and witness/progress (8000) only from gro namespaces/apiserver proxy.
+# Registered lab policy for the collective ranks.
+#  rule 0: rendezvous (29500) + witness/progress (8000); this is the rule the N02 fault edits.
+#  rule 1: NCCL bootstrap/data sockets between ranks use kernel-ephemeral ports (32768-60999); peers only.
+#          (Found on real hardware 2026-10-17: without rule 1 NCCL connects were refused and rank 1 crash-looped.)
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata: {name: gro-workloads-ingress, namespace: gro-workloads, labels: {gro.managed: "true"}}
@@ -7,3 +10,5 @@ spec:
   policyTypes: [Ingress]
   ingress:
     - ports: [{protocol: TCP, port: 29500}, {protocol: TCP, port: 8000}]
+    - from: [{podSelector: {matchLabels: {app: gro-collective}}}]
+      ports: [{protocol: TCP, port: 32768, endPort: 60999}]

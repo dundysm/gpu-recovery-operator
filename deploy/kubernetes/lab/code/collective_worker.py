@@ -62,6 +62,22 @@ class H(BaseHTTPRequestHandler):
 
 threading.Thread(target=lambda: ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8000"))), H).serve_forever(), daemon=True).start()
 
+def _watchdog():
+    # A rank whose peer died can hang inside NCCL forever (seen on real hardware 2026-10-17), so exit and let the
+    # StatefulSet restart it. Stall = no completed collective for GRO_STALL_EXIT_S after the group formed.
+    t0 = time.time()
+    init_s, stall_s = float(os.environ.get("GRO_INIT_EXIT_S", "240")), float(os.environ.get("GRO_STALL_EXIT_S", "60"))
+    while True:
+        time.sleep(5)
+        now = time.time()
+        if not STATE["group_formed"] and now - t0 > init_s:
+            print(f"[gro-workload] process group not formed after {init_s:.0f}s; exiting", flush=True); os._exit(5)
+        lp = STATE["last_progress"] or t0
+        if STATE["group_formed"] and now - lp > stall_s:
+            print(f"[gro-workload] no collective progress for {now - lp:.0f}s; exiting", flush=True); os._exit(4)
+
+
+threading.Thread(target=_watchdog, daemon=True).start()
 dist.init_process_group("nccl", rank=RANK, world_size=WORLD, timeout=timedelta(seconds=int(os.environ.get("GRO_NCCL_TIMEOUT", "120"))))
 STATE["group_formed"] = True
 uids = [None] * WORLD
