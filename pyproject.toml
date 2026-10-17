@@ -1,0 +1,26 @@
+[project]
+name = "gpu-recovery-operator"
+version = "0.1.0"
+description = "Small-model GPU incident recovery operator with independent verification (hackathon build)"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+dependencies = [
+  "pydantic==2.11.7",
+  "fastapi==0.115.12",
+  "uvicorn==0.34.2",
+  "pyyaml==6.0.2",
+  "httpx==0.28.1",
+]
+[project.optional-dependencies]
+dev = ["pytest==8.3.5"]
+[project.scripts]
+gro = "gro.cli:main"
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+testpaths = ["tests/unit", "tests/integration"]
+pythonpath = ["src"]
+markers = ["gpu: requires real GPU lab (skipped unless GRO_GPU_TESTS=1)"]
