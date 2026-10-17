@@ -7,4 +7,4 @@
 | Faults have real effects on GPU workloads | — | **Not yet qualified** |
 | Model beats baselines on physical lab | — | **No data** |
 | SFT/GRPO adapter improves recovery | — | **No training run** |
-| Total generative params ≤ 33B | inventory: 30B, no adapter yet | Supported. Replica interpretation still open |
+| Total generative params ≤ 33B | inventory: 30B, no adapter yet | Supported. Replica interpretation still open; conservative assumption in [assumptions.md](assumptions.md) (A1) |
