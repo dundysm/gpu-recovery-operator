@@ -8,6 +8,8 @@ source "$(dirname "$0")/env.sh"
 MODE=${1:-plain}
 EXTRA=()
 ENVS=()
+# Prefer pre-downloading weights into ~/hf-cache (token only in that process env); then no token reaches docker config.
+[[ -n "${HF_TOKEN:-}" ]] && ENVS+=(-e HF_TOKEN)
 if [[ "$MODE" == lora ]]; then
   EXTRA+=(--enable-lora --max-lora-rank 16 --max-loras 2)
   ENVS+=(-e VLLM_ALLOW_RUNTIME_LORA_UPDATING=True)
@@ -16,7 +18,7 @@ mkdir -p "$HOME/hf-cache" "$HOME/gro-adapters"
 docker rm -f gro-vllm 2>/dev/null || true
 docker run -d --name gro-vllm --gpus '"device=0"' --ipc=host -p 8000:8000 \
   -v "$HOME/hf-cache:/root/.cache/huggingface" -v "$HOME/gro-adapters:/adapters:ro" \
-  -e HF_TOKEN="${HF_TOKEN:-}" "${ENVS[@]}" "$VLLM_IMAGE" \
+  "${ENVS[@]}" "$VLLM_IMAGE" \
   --model "$GRO_MODEL" --revision "$GRO_MODEL_REVISION" --served-model-name "$GRO_SERVED_NAME" \
   --max-model-len "$GRO_MAX_MODEL_LEN" --max-num-seqs "$GRO_MAX_NUM_SEQS" --gpu-memory-utilization "$GRO_GPU_MEM_UTIL" \
   --enable-prefix-caching --async-scheduling \

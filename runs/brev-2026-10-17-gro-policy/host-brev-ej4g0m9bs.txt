@@ -1,0 +1,36 @@
+Sat Oct 17 19:15:59 UTC 2026
+Linux brev-ej4g0m9bs 6.8.0-57-generic #59-Ubuntu SMP PREEMPT_DYNAMIC Sat Mar 15 17:40:59 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+Sat Oct 17 19:15:59 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.124.06             Driver Version: 570.124.06     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 PCIe               Off |   00000000:01:00.0 Off |                    0 |
+| N/A   40C    P0             54W /  350W |       1MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+name, memory.total [MiB], driver_version
+NVIDIA H100 PCIe, 81559 MiB, 570.124.06
+Docker version 28.0.4, build b8034c0
+NVIDIA Container Toolkit CLI version 1.17.5
+commit: f785e908a7f72149f8912617058644fd84e38cde
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       451G  9.0G  442G   2% /
+               total        used        free      shared  buff/cache   available
+Mem:             235           3         228           0           6         232
+Swap:              0           0           0
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s1           UP             151.115.145.25/32 metric 100 fe80::dc00:ff:fe10:2ae6/64 
+docker0          DOWN           172.17.0.1/16 
+wt0              UNKNOWN        100.73.145.107/16 fdd1:eccf:8581:6581:6ad9:264:847c:ff39/64 

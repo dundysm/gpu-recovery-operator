@@ -11,7 +11,7 @@ Legend: **CPU-tested** = covered by `make test` on the simulated development pro
 | Workloads (cuda_progress, collective_progress) | Math cross-checked on CPU. **CUDA/NCCL execution: runtime gate pending** | `deploy/provision/brev/40_lab_deploy.sh` |
 | Fault recipes (13) | All `lab_status: unqualified`. **Runtime gate pending** | `gro lab qualify --profile lab` |
 | KubeBackend (kubectl) | Not executed. **Runtime gate pending** | lab profile episodes |
-| Lightning serving + tool calling | **Runtime gate pending** | `10_vllm_serve.sh plain`; `gro model probe --base-url http://localhost:8000/v1` |
+| Lightning serving + tool calling | **REAL RUN PASSED (inference steps 1–4)** on 2026-10-17, see below | adapter reload (6–8) and training step (5, 9) still pending |
 | Agent loop (ModelPolicy) | CPU-tested with a mock OpenAI transport | Real run in phase 2 |
 | BM25 retrieval (560 docs, snapshot 3d00e6e7…) | CPU-tested | — |
 | Gym resources server | Host lifecycle CPU-tested. Import of real `nemo_gym` **pending** (needs Py ≥3.13.14 + git install) | `training/scripts/install_nemo_rl.sh` |
@@ -28,3 +28,20 @@ The simulation shows only that the pipeline works. Any model-vs-runbook headroom
 - The UI is a single static HTML page (`ui/index.html`), not React, to save time.
 - `lab-single` profile is added for 1-GPU lab boxes. It has no collective cases.
 - U01 is simulation-only and G04 is not available (see docs/compatibility.md).
+
+## Real GPU runs
+
+### 2026-10-17: first policy gate (run id `brev-2026-10-17-gro-policy`, Brev instance ej4g0m9bs)
+- Instance: `scaleway_H100` (1× NVIDIA H100 PCIe 80GB), $3.96/hr, driver 570.124.06 / CUDA 12.8, Docker 28.0.4, nvidia-ctk 1.17.5.
+- vLLM image `vllm/vllm-openai:v0.27.1`, model revision a9904d24…, served as `lightning-base`, with the flags in `10_vllm_serve.sh plain`.
+  Weights took 58.92 GiB. Cold start after download was about 2 min (torch.compile, Mamba warmup, CUDA graphs). Startup log had 0 ERROR lines.
+  There is a warning: no tuned MoE config for H100 PCIe (default config used).
+- `gro model probe` returned overall `partial_pending`:
+  - Step 1, served: pass.
+  - Step 2, tool call parsed by `qwen3_coder`: pass. 1 valid call and 0 invalid, `get_workload_progress(resource_ref=workload_primary)`.
+    Latency was 0.75 s for 4048 prompt and 76 completion tokens. The `nemotron_v3` parser put reasoning in a separate `reasoning` field, and `content` was null.
+  - Steps 3–4, multi-turn with an injected tool error against the SIMULATED broker: pass. 22 tool calls, 1 invalid, then recovered.
+    The sim verdict was `recovered`. That outcome is a simulated environment, not evidence of GPU recovery.
+  - Steps 6–8 (adapter reload) and 5/9 (training step): pending.
+- Raw artifacts are in `runs/brev-2026-10-17-gro-policy/` (host check, effective vLLM cmd, startup log, probe report).
+- The HF token was used only in the download process's environment. It was never passed to docker or written to disk.

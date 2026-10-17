@@ -1,0 +1,65 @@
+{
+  "started": "2026-10-17T19:20:52.401Z",
+  "base_url": "http://localhost:8000/v1",
+  "model": "lightning-base",
+  "tool_schema_sha256": "917a6ae15ebb8f7cc86dad38fc568706d4a3158db75e57db02fec5d164f29d1a",
+  "host": "brev-ej4g0m9bs",
+  "steps": {
+    "1_model_served": {
+      "pass": true,
+      "models": [
+        "lightning-base"
+      ]
+    },
+    "2_tool_call_parsed": {
+      "pass": true,
+      "valid_calls": 1,
+      "invalid_calls": 0,
+      "errors": [],
+      "latency_s": 0.75,
+      "usage": {
+        "prompt_tokens": 4048,
+        "total_tokens": 4124,
+        "completion_tokens": 76,
+        "prompt_tokens_details": null
+      },
+      "has_reasoning_field": true,
+      "raw_message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-b1aa1da6a307a148",
+            "type": "function",
+            "function": {
+              "name": "get_workload_progress",
+              "arguments": "{\"resource_ref\": \"workload_primary\"}"
+            }
+          }
+        ],
+        "reasoning": "We need to inspect workload_primary. First list scope resources? But we have resource_ref maybe known. We can get workload progress using get_workload_progress with resource_ref \"workload_primary\". Let's do that."
+      }
+    },
+    "3_4_multiturn_with_tool_error_SIMULATED_ENV": {
+      "pass": true,
+      "verdict_outcome": "recovered",
+      "tool_calls": 22,
+      "invalid_tool_calls": 1,
+      "note": "pass = protocol works end to end (>=3 calls, sealed verdict); recovery itself is not required for the probe"
+    },
+    "6_8_adapter_load_unload": {
+      "pass": null,
+      "status": "runtime gate pending: pass --adapter PATH (needs a trained adapter and vLLM started in lora mode)"
+    },
+    "5_9_training_step": {
+      "pass": null,
+      "status": "runtime gate pending: run training/scripts/probe_train_step.sh"
+    }
+  },
+  "overall": "partial_pending",
+  "finished": "2026-10-17T19:21:23.774Z"
+}

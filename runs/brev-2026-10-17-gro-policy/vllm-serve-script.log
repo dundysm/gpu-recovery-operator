@@ -1,0 +1,4 @@
+3a1abd876a06409f5e5fe605fa125e0a9986f811055172a126f90249a55414ee
+waiting for /v1/models (first start downloads ~60GB)...
+ready
+{"object":"list","data":[{"id":"lightning-base","object":"model","created":1792264854,"owned_by":"vllm","root":"nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16","parent":null,"max_model_len":32768,"permission":[{"id":"modelperm-b2918d719bfa3238","object":"model_permission","created":1792264854,"allow_create_engine":false,"allow_sampling":true,"allow_logprobs":true,"allow_search_indices":false,"allow_view":true,"allow_fine_tuning":false,"organization":"*","group":null,"is_blocking":false}]}]}

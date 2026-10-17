@@ -49,3 +49,11 @@ Rules:
 - Never leave the 8×H100 box idle. Delete it right after training and the adapter copy.
 - Set a phone timer per phase. Check spend in the console after every phase.
 - Teardown details for in-cluster state are in `deploy/provision/brev/90_teardown.md`.
+
+## Lessons from the first real run (2026-10-17)
+- Cheapest 1×H100 80GB was `scaleway_H100` (shadeform) at $3.96/hr. The H100 PCIe works fine for serving.
+  Cheaper fallback for serving only: `hyperstack_A100_80G` at $1.62/hr. Weights are 58.9 GiB, so they fit, but this is not yet tested.
+- Shadeform instances (scaleway, hyperstack, massedcompute) are **not stoppable** (features column has no `S`).
+  `brev stop` doesn't apply to them, and you have to `brev delete`. Re-creating is cheap: weights download in about 1 min, the vLLM image pulls in about 2 min, and the cold start is about 2 min.
+- If the agent box's egress blocks Brev's SSH proxy port, use the direct host alias on port 22:
+  `ssh -F ~/.brev/ssh_config -o Port=22 <name>-host`.
