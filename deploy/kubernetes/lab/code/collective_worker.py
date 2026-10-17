@@ -84,6 +84,10 @@ dist.init_process_group("nccl", rank=RANK, world_size=WORLD, timeout=timedelta(s
 STATE["group_formed"] = True
 uids = [None] * WORLD
 dist.all_gather_object(uids, POD_UID)
+# deliberate per-batch memory reservation (like activations scaling with batch) so an oversized batch is a REAL OOM
+GB_PER = float(os.environ.get("GRO_GB_PER_BATCH", "0"))
+if GB_PER > 0:
+    _reserve = torch.empty(int(BATCH * GB_PER * (1 << 30)), dtype=torch.uint8, device=DEV)
 buf = torch.ones(ELEMS, device=DEV)
 ctrl = torch.zeros(2, dtype=torch.int64, device=DEV)
 while True:

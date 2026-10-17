@@ -34,6 +34,7 @@ spec:
           env:
             - {name: WORLD_SIZE, value: "2"}
             - {name: GRO_BATCH_SIZE, value: "8"}
+            - {name: GRO_GB_PER_BATCH, value: "4"}   # 8 x 4 GB fits a 48 GB A6000; the G01 fault (batch 32) needs 128 GB
             - {name: GRO_RENDEZVOUS_HOST, value: gro-rendezvous}
             - {name: GRO_RENDEZVOUS_PORT, value: "29500"}
             - {name: NCCL_SOCKET_IFNAME, value: eth0}
