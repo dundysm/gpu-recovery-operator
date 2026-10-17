@@ -45,3 +45,19 @@ The simulation shows only that the pipeline works. Any model-vs-runbook headroom
   - Steps 6–8 (adapter reload) and 5/9 (training step): pending.
 - Raw artifacts are in `runs/brev-2026-10-17-gro-policy/` (host check, effective vLLM cmd, startup log, probe report).
 - The HF token was used only in the download process's environment. It was never passed to docker or written to disk.
+
+### 2026-10-17: lab bring-up + qualification (IN PROGRESS), Brev `gro-lab` (hyperstack_A6000x2, 2× RTX A6000 48GB, $1.20/hr, id 750aawr7y)
+- k3s v1.33.4+k3s1 + GPU Operator v26.7.1 (host driver 570.195.03, toolkit 1.20.1): `nvidia.com/gpu: 2` allocatable.
+  `gro lab preflight --profile lab-single` passed every check, including NetworkPolicy enforcement.
+- Collective workload (2 NCCL ranks over sockets, single node) and neighbor (time-shares GPU 1) both run on real GPUs.
+- `gro workload calibrate`: collective 214 units/s, neighbor 930 units/s.
+- `gro verifier self-test`: PASS. Clean live check, exact fresh-nonce all-reduce witness (65663 == 65663 on cuda:0), replayed witness rejected, forged checksum rejected.
+- Real-hardware fixes:
+  - NetworkPolicy now allows NCCL ephemeral peer ports (32768–60999). Without it, NCCL connects were refused.
+  - Collective stall watchdog: a rank whose peer died hung forever.
+  - Neighbor uses the NVIDIA runtime with CUDA_VISIBLE_DEVICES=1, because CDI index `gpu=1` was unresolvable.
+  - Lease TTL raised from 60 s to 900 s, because verifier windows outlived the lease.
+  - The reset now deletes patched objects, because `kubectl apply` leaves fields added by json patches in place.
+- Qualification round 1 (2 repeats each), partial results:
+  - N01 nccl_wrong_socket_interface: **QUALIFIED** (2/2 real effects, clean reset).
+  - N02 netpol denial, N03 selector and N03 port: **FAILED round 1**. The change does not break an already-formed NCCL group, because established connections survive. The recipes now also restart the ranks; round 2 is pending.
