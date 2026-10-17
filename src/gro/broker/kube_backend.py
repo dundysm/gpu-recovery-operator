@@ -389,6 +389,9 @@ class KubeAdmin(_Kube):
         elif op == "set_plugin_config":
             node = self.profile.cluster.registered_nodes.get(params.get("node_key", "target_a"))
             self.k("label", "node", node, f"nvidia.com/device-plugin.config={params['config']}", "--overwrite")
+            # Real-lab finding: the config-manager sidecar reloads the plugin asynchronously. If the workload
+            # restarts before the plugin re-registers, its pods are scheduled on the old allocatable.
+            self._wait_gpu_allocatable(node, want_zero=True)
         elif op == "restart_workload_admin":
             kind, n = self._wl(params["workload"])
             self.k("-n", "gro-workloads", "delete", "pods", "-l", f"app={n}", "--wait=false")
@@ -401,6 +404,15 @@ class KubeAdmin(_Kube):
         else:
             raise BackendError("FORBIDDEN", f"admin op {op} not supported on the physical lab")
         return {"applied": op}
+
+    def _wait_gpu_allocatable(self, node: str, want_zero: bool, timeout: float = 180) -> None:
+        t0 = time.time()
+        while time.time() - t0 < timeout:
+            alloc = self.kj("get", "node", node)["status"].get("allocatable", {})
+            n = int(alloc.get("nvidia.com/gpu", "0") or 0)
+            if (n == 0) == want_zero:
+                return
+            time.sleep(3)
 
     def wait_settled(self, timeout: float = 120) -> dict:
         """After a change: wait until no gro-workloads pod is terminating, then let the new state develop
@@ -423,6 +435,8 @@ class KubeAdmin(_Kube):
         for n in self.profile.cluster.registered_nodes.values():
             self.k("label", "node", n, "nvidia.com/device-plugin.config-", f"{DCGM_LABEL}=true", "--overwrite")
             self.k("uncordon", n)
+        for n in self.profile.cluster.registered_nodes.values():
+            self._wait_gpu_allocatable(n, want_zero=False)
         # kubectl apply does not remove fields added by json patches (not in last-applied), so delete the
         # injectable objects and re-create them from the pinned manifests.
         self.k("-n", "gro-workloads", "delete", "statefulset,deployment,service,networkpolicy", "--all", "--wait=true", timeout=120)

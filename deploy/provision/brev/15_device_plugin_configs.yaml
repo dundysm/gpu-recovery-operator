@@ -10,9 +10,15 @@ data:
     version: v1
     flags: {migStrategy: none}
   broken-zero: |-
+    # Real-lab finding 2026-10-17: device-plugin v0.20.1 ignored the custom `resources.gpus[].name`
+    # rename and kept advertising nvidia.com/gpu. Time-slicing with renameByDefault is the
+    # documented way to rename the resource. The node then advertises nvidia.com/gpu.shared and
+    # nvidia.com/gpu drops to 0, so pods requesting nvidia.com/gpu stay Pending.
     version: v1
     flags: {migStrategy: none}
-    resources:
-      gpus:
-        - pattern: "*"
-          name: gro-quarantined-gpu
+    sharing:
+      timeSlicing:
+        renameByDefault: true
+        resources:
+          - name: nvidia.com/gpu
+            replicas: 2
