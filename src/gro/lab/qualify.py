@@ -65,6 +65,8 @@ def qualify(profile_name: str, recipe_ids: list[str], repeats: int, out_dir: str
             obs = Observer()
             try:
                 v = orch.run(case, obs, "observer", "observer")
+                if len(obs.obs) < len(READ_TOOLS):
+                    v = {**v, "notes": (v.get("notes") or []) + [f"policy_error: observer completed {len(obs.obs)}/{len(READ_TOOLS)} reads"]}
                 state = repo.episode(v["episode_id"])["state"]
             except Exception as e:  # noqa: BLE001
                 v, state = {"outcome": "error", "notes": [repr(e)]}, "ERROR"
@@ -74,7 +76,7 @@ def qualify(profile_name: str, recipe_ids: list[str], repeats: int, out_dir: str
             with open(os.path.join(out_dir, f"obs-{rid}-{i}.json"), "w") as f:
                 json.dump({"recipe": rid, "case_id": case.case_id, "public_task": getattr(obs, "task", None),
                            "observations": obs.obs, "verdict": v}, f, indent=1, default=str)
-        ok = all(r["valid_environment"] and r["final_state"] == "CLOSED" for r in runs)
+        ok = all(r["valid_environment"] and r["final_state"] == "CLOSED" and "policy_error" not in str(r.get("notes")) for r in runs)
         summary["recipes"][rid] = {"qualified": ok, "case_id": case.case_id, "runs": runs, "notes": RECIPES[rid].lab_notes}
         with open(os.path.join(out_dir, "qualification.json"), "w") as f:
             json.dump(summary, f, indent=1, default=str)

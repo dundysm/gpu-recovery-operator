@@ -105,8 +105,11 @@ class KubeBackend(_Kube):
                     "status": {"endpoints": n}}
         if r.kind == "network_policy":
             o = self.kj("-n", r.namespace, "get", "networkpolicy", r.name)
-            ports = sorted({p.get("port") for ing in o["spec"].get("ingress", []) for p in ing.get("ports", [])})
-            return {"resource_ref": r.ref, "resource_version": o["metadata"]["resourceVersion"], "spec": {"ingress_allow_tcp_ports": ports}}
+            ing = o["spec"].get("ingress", [])
+            ports = sorted({p.get("port") for p in (ing[0].get("ports", []) if ing else [])})   # rule 0 = editable rule
+            peer = [f"{p.get('port')}-{p.get('endPort', p.get('port'))} from {i.get('from')}" for i in ing[1:] for p in i.get("ports", [])]
+            return {"resource_ref": r.ref, "resource_version": o["metadata"]["resourceVersion"],
+                    "spec": {"ingress_allow_tcp_ports": ports, "fixed_peer_rules": peer}}
         if r.kind == "node":
             o = self.kj("get", "node", r.name)
             lab = o["metadata"].get("labels", {})

@@ -13,7 +13,7 @@ cluster:
 control:
   database_path: artifacts/lab/gro.sqlite
   artifact_root: artifacts/lab
-  lease_ttl_seconds: 60
+  lease_ttl_seconds: 900
   lease_heartbeat_seconds: 10
 policy:
   endpoint_env: GRO_POLICY_BASE_URL
