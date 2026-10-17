@@ -2,14 +2,14 @@ schema_version: 1
 parameter_cap_total_b: 33.0
 generative_models:
   - id: lightning-base
-    role: policy (sole generative model: diagnosis, tool selection, repair decisions)
+    role: "policy (sole generative model: diagnosis, tool selection, repair decisions)"
     official_name: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
     model_card_url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
     revision: a9904d24bcc1d289a1950fa9d2b978c47cf903b9   # HF API sha, lastModified 2026-08-24T23:46:27Z (retrieved 2026-10-17)
-    architecture: NemotronHForCausalLM (hybrid Mamba-2 / MoE / attention, 52 layers, 128 routed experts)
+    architecture: "NemotronHForCausalLM (hybrid Mamba-2 / MoE / attention, 52 layers, 128 routed experts)"
     published_total_params_b: 30.0
     published_active_params_b: 3.0
-    license: NVIDIA Open Model License (card metadata: "other")
+    license: "NVIDIA Open Model License (HF card metadata: other)"
 adapters:
   - id: gro-lora-attn-r16
     base: lightning-base

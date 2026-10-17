@@ -1,0 +1,8 @@
+schema_version: 1
+evaluation_id: validation-lab-v1
+status: draft
+profile: lab-single
+case_set: scenarios/splits/validation.jsonl
+policies: [no_intervention, restart_only, fixed_runbook, base]
+trials_per_case: 2
+randomization_seed: 20261017

@@ -1,0 +1,14 @@
+schema_version: 1
+evaluation_id: final-recovery-v1
+status: draft                 # set to 'frozen' (and fill hashes) only after policy/config freeze
+profile: lab-single
+case_set: scenarios/splits/test.jsonl
+case_set_sha256: resolved-case-set-hash
+corpus_snapshot: resolved-corpus-hash
+verifier_version: live-v1
+policies: [no_intervention, restart_only, fixed_runbook, base, sft-selected, rl-selected]
+trials_per_case: 3
+policy_order: randomized_within_case
+randomization_seed: 20261017
+primary_population: recoverable_compute
+primary_metric: verified_recovery_rate
