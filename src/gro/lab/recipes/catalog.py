@@ -50,16 +50,18 @@ _r(recipe_id="nccl_wrong_socket_interface", scenario="N01", mechanism_family="di
    lab_notes="Single-node lab-single profile: ranks share a node; label as single-node, not cross-worker.")
 _r(recipe_id="rendezvous_netpol_denial", scenario="N02", mechanism_family="rendezvous_network_policy",
    task_kind="compute_restoration", description="Registered NetworkPolicy no longer admits the rendezvous port",
-   inject_ops=lambda p: [("set_netpol_ports", {"policy": "workloads", "ports": p["ports"]})], default_params={"ports": [8000]},
+   inject_ops=lambda p: [("set_netpol_ports", {"policy": "workloads", "ports": p["ports"]}), ("restart_workload_admin", {"workload": "primary"})],
+   default_params={"ports": [8000]},
    expected_effect={"collective_progress": "stalled"}, prerequisites=["CNI enforcing NetworkPolicy (k3s embedded netpol controller)"],
-   source_urls=[NCCL_TS], lab_notes="Must verify enforcement with `gro lab preflight` netpol check before qualifying.")
+   source_urls=[NCCL_TS], lab_notes="Real lab 2026-10-17: policy change alone did NOT break an already-formed NCCL group (established "
+             "connections survive), so the recipe also restarts the ranks (realistic: the fault surfaces at the next restart).")
 _r(recipe_id="rendezvous_service_selector", scenario="N03", mechanism_family="rendezvous_service_mapping",
    task_kind="compute_restoration", description="Rendezvous Service selector no longer matches the rank pods",
-   inject_ops=lambda p: [("set_service", {"service": "rendezvous", "changes": {"selector": {"app": p["app"]}}})],
+   inject_ops=lambda p: [("set_service", {"service": "rendezvous", "changes": {"selector": {"app": p["app"]}}}), ("restart_workload_admin", {"workload": "primary"})],
    default_params={"app": "gro-collective-v0"}, expected_effect={"collective_progress": "stalled"}, source_urls=[NCCL_TS])
 _r(recipe_id="rendezvous_port_mismatch", scenario="N03", mechanism_family="rendezvous_service_mapping",
    task_kind="compute_restoration", description="Service targetPort differs from the workload rendezvous port",
-   inject_ops=lambda p: [("set_service", {"service": "rendezvous", "changes": {"target_port": p["port"]}})],
+   inject_ops=lambda p: [("set_service", {"service": "rendezvous", "changes": {"target_port": p["port"]}}), ("restart_workload_admin", {"workload": "primary"})],
    default_params={"port": 29501}, expected_effect={"collective_progress": "stalled"}, source_urls=[NCCL_TS])
 _r(recipe_id="cuda_oom_batch", scenario="G01", mechanism_family="gpu_memory_pressure", task_kind="compute_restoration",
    description="Workload batch size exceeds GPU memory -> CUDA OOM restart loop",
