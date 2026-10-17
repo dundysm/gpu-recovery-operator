@@ -11,7 +11,7 @@ for f in sys.argv[2:]:
 splits = generate()
 out = []
 for rid in q:
-    for sp in ("val", "train"):
+    for sp in ("validation", "train"):
         c = [x for x in splits[sp] if x.private.fault_recipe_ids == [rid]]
         if c:
             c = c[0].model_copy(deep=True); c.private.tool_perturbations = []
