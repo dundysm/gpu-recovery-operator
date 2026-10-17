@@ -1,0 +1,1338 @@
+{
+ "single": {
+  "1000": [
+   {
+    "ttft_s": 0.10932128199999624,
+    "ttf_toolcall_s": 0.9430130810000037,
+    "total_s": 1.0328190339999992,
+    "prompt_tokens": 5895,
+    "completion_tokens": 177,
+    "tok_per_s": 191.662621394231,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 657,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-9517f394d6033748",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.10249317700004212,
+    "ttf_toolcall_s": 0.6424419120000948,
+    "total_s": 0.7480721800000083,
+    "prompt_tokens": 5905,
+    "completion_tokens": 124,
+    "tok_per_s": 192.07563973391262,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 464,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-bf6b71cd6b33c88d",
+      "name": "get_resource",
+      "arguments": "{\"resource_ref\": \"workload_primary\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.1088644919999524,
+    "ttf_toolcall_s": 0.6753638520000322,
+    "total_s": 0.7650781029999507,
+    "prompt_tokens": 5887,
+    "completion_tokens": 126,
+    "tok_per_s": 192.01064697208838,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 473,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-96ec082d1bc378ec",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.10661894100007885,
+    "ttf_toolcall_s": 0.6840548349999835,
+    "total_s": 0.7737818750000542,
+    "prompt_tokens": 5950,
+    "completion_tokens": 128,
+    "tok_per_s": 191.85718132237352,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 497,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-958cbab4f49c305f",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.10507851299996673,
+    "ttf_toolcall_s": 0.708171042999993,
+    "total_s": 0.7977849549999974,
+    "prompt_tokens": 5853,
+    "completion_tokens": 133,
+    "tok_per_s": 192.00052422782886,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 522,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-99d8fc6451ba34d0",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.1021712030000117,
+    "ttf_toolcall_s": 0.6106171970000105,
+    "total_s": 0.7002416269999685,
+    "prompt_tokens": 5924,
+    "completion_tokens": 115,
+    "tok_per_s": 192.28504768864528,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 425,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-83f88be4585393ee",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   }
+  ],
+  "4000": [
+   {
+    "ttft_s": 0.1921783669999968,
+    "ttf_toolcall_s": 0.8452360349999708,
+    "total_s": 0.9351977119999901,
+    "prompt_tokens": 10338,
+    "completion_tokens": 142,
+    "tok_per_s": 191.11211700686107,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 541,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-b4e38090e540c17d",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.18634309999993093,
+    "ttf_toolcall_s": 0.8076159390000157,
+    "total_s": 0.8973417739999832,
+    "prompt_tokens": 10368,
+    "completion_tokens": 136,
+    "tok_per_s": 191.2802442160251,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 518,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-8e1ee157ea7bbf7c",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.1865999170000805,
+    "ttf_toolcall_s": 0.9386362080000481,
+    "total_s": 1.02829948100009,
+    "prompt_tokens": 10313,
+    "completion_tokens": 161,
+    "tok_per_s": 191.27965236773983,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 636,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-bfcc63cd2f4c1849",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.18659358399997927,
+    "ttf_toolcall_s": 0.628877222999904,
+    "total_s": 0.7185366619999058,
+    "prompt_tokens": 10293,
+    "completion_tokens": 102,
+    "tok_per_s": 191.74983982029386,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 359,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-9f763806defc7c34",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.18488183199997366,
+    "ttf_toolcall_s": 0.9844297639999695,
+    "total_s": 1.074173539999947,
+    "prompt_tokens": 10340,
+    "completion_tokens": 170,
+    "tok_per_s": 191.16337020878316,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 643,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-8c7e4905af78e6f1",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.18710248299998966,
+    "ttf_toolcall_s": 0.6773951010000019,
+    "total_s": 0.767017176999957,
+    "prompt_tokens": 10332,
+    "completion_tokens": 111,
+    "tok_per_s": 191.40746242240633,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 408,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-bcf7a6bf4e8bf0a0",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   }
+  ],
+  "8000": [
+   {
+    "ttft_s": 0.35489370000004783,
+    "ttf_toolcall_s": 0.8392669410000053,
+    "total_s": 0.9292452409999896,
+    "prompt_tokens": 16202,
+    "completion_tokens": 110,
+    "tok_per_s": 191.5203358007725,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 398,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-a6c9b10da2e82ce2",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.35420225100006064,
+    "ttf_toolcall_s": 0.9909938020000482,
+    "total_s": 1.0811466559999872,
+    "prompt_tokens": 16254,
+    "completion_tokens": 139,
+    "tok_per_s": 191.21132103632334,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 536,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-ac632acde6bfa3c7",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.35053744799995457,
+    "ttf_toolcall_s": 0.9502493449999747,
+    "total_s": 1.0403903930000524,
+    "prompt_tokens": 16167,
+    "completion_tokens": 132,
+    "tok_per_s": 191.34512790980588,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 496,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-9e70862e52fc36a5",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.3502975779999815,
+    "ttf_toolcall_s": 1.6887707839999848,
+    "total_s": 1.7790010400000256,
+    "prompt_tokens": 16343,
+    "completion_tokens": 272,
+    "tok_per_s": 190.3824042108968,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 968,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-8f7f014406791a24",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.35280066600000737,
+    "ttf_toolcall_s": 0.6732688109999572,
+    "total_s": 0.7635426739999502,
+    "prompt_tokens": 16362,
+    "completion_tokens": 79,
+    "tok_per_s": 192.3348439198627,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 248,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-a34539bd9ac1546a",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.35372797399998035,
+    "ttf_toolcall_s": 1.9821050520000654,
+    "total_s": 2.0724666690000504,
+    "prompt_tokens": 16235,
+    "completion_tokens": 327,
+    "tok_per_s": 190.25579685339352,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 1106,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-a7c372cb750d00c4",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   }
+  ],
+  "16000": [
+   {
+    "ttft_s": 0.6703312680000408,
+    "ttf_toolcall_s": 1.1705089530000805,
+    "total_s": 1.2614743480000925,
+    "prompt_tokens": 28018,
+    "completion_tokens": 113,
+    "tok_per_s": 191.1550753499307,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 411,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-a4aae8ead9b66928",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 1.201978557000075,
+    "ttf_toolcall_s": 1.6823566850000589,
+    "total_s": 1.7733650569999782,
+    "prompt_tokens": 28107,
+    "completion_tokens": 110,
+    "tok_per_s": 192.51417385608275,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 398,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-93cdef6b4e67c496",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 1.1504458900000145,
+    "ttf_toolcall_s": 1.8641950929999211,
+    "total_s": 1.9552882159999854,
+    "prompt_tokens": 28298,
+    "completion_tokens": 154,
+    "tok_per_s": 191.34182562859596,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 584,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-80ee2a99cba2a924",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.7411843390000286,
+    "ttf_toolcall_s": 1.0572832270000845,
+    "total_s": 1.1483743480000612,
+    "prompt_tokens": 28339,
+    "completion_tokens": 79,
+    "tok_per_s": 194.0126188115624,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 248,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-8566f1dec6b286e5",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.7417324659999167,
+    "ttf_toolcall_s": 1.094053001999896,
+    "total_s": 1.185050844999978,
+    "prompt_tokens": 28404,
+    "completion_tokens": 86,
+    "tok_per_s": 193.99150604578955,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 281,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-a7a083b45491450a",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.7339539300000979,
+    "ttf_toolcall_s": 2.177658389000044,
+    "total_s": 2.2687270229999967,
+    "prompt_tokens": 28206,
+    "completion_tokens": 291,
+    "tok_per_s": 189.60457498717642,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 1098,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-b9995f260cb838ac",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   }
+  ]
+ },
+ "concurrency": {
+  "parallel": 8,
+  "size": 4000,
+  "wall_s": 4.009678853000082,
+  "total_completion_tokens": 1070,
+  "aggregate_out_tok_per_s": 266.85428914074134,
+  "aggregate_prompt_tok": 82736,
+  "pass": 8,
+  "median_total_s": 2.7300394534999555,
+  "runs": [
+   {
+    "ttft_s": 0.604910375999907,
+    "ttf_toolcall_s": 2.690359596999997,
+    "total_s": 2.857002884999929,
+    "prompt_tokens": 10379,
+    "completion_tokens": 110,
+    "tok_per_s": 48.84346427174184,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 398,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-a7b95adf3e36ec03",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.805675994000012,
+    "ttf_toolcall_s": 2.7480811269999776,
+    "total_s": 2.9148693719999983,
+    "prompt_tokens": 10313,
+    "completion_tokens": 115,
+    "tok_per_s": 54.523213091559754,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 425,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-925502c4d70be1ef",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 1.009007469999915,
+    "ttf_toolcall_s": 2.327686979999953,
+    "total_s": 2.407752389999928,
+    "prompt_tokens": 10294,
+    "completion_tokens": 68,
+    "tok_per_s": 48.6150112344997,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 248,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-bf8b4042d3e8036d",
+      "name": "list_scope_resources",
+      "arguments": "{}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 1.2119641060000959,
+    "ttf_toolcall_s": 2.33948070200006,
+    "total_s": 2.567409859999998,
+    "prompt_tokens": 10256,
+    "completion_tokens": 79,
+    "tok_per_s": 58.283409547650336,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 248,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-920d31dbb12f4fac",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 1.433678107999981,
+    "ttf_toolcall_s": 2.351678989999982,
+    "total_s": 2.5794905819999485,
+    "prompt_tokens": 10370,
+    "completion_tokens": 79,
+    "tok_per_s": 68.94670968645977,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 248,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-97fe657d4ebc30bb",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 1.6310403919999317,
+    "ttf_toolcall_s": 3.900642640000001,
+    "total_s": 4.004287042999977,
+    "prompt_tokens": 10348,
+    "completion_tokens": 275,
+    "tok_per_s": 115.87501867288837,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 998,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-85bd503dfbbfa979",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 1.6369308089999777,
+    "ttf_toolcall_s": 3.8185891200000697,
+    "total_s": 3.954586842000026,
+    "prompt_tokens": 10407,
+    "completion_tokens": 265,
+    "tok_per_s": 114.33965878749294,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 1023,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-8ccdcc93e774c1c5",
+      "name": "get_resource",
+      "arguments": "{\"resource_ref\": \"workload_primary\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 1.6358273559999361,
+    "ttf_toolcall_s": 2.3761795519999396,
+    "total_s": 2.603076021999982,
+    "prompt_tokens": 10369,
+    "completion_tokens": 79,
+    "tok_per_s": 81.67496402625822,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 248,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-a3379e39b6583b8a",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   }
+  ]
+ },
+ "multiturn": [
+  {
+   "conversation": 0,
+   "error_injected_at_turn": 4,
+   "turns": [
+    {
+     "turn": 0,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "list_scope_resources"
+     ],
+     "total_s": 0.7221458779999921,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 1,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "list_scope_resources"
+     ],
+     "total_s": 0.31553355799997007,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 2,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "list_scope_resources"
+     ],
+     "total_s": 0.3202028479998944,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 3,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.4175581689999035,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 4,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_events"
+     ],
+     "total_s": 0.4997947549999253,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 5,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_workload_progress"
+     ],
+     "total_s": 0.3167281460000595,
+     "finish": "tool_calls"
+    }
+   ]
+  },
+  {
+   "conversation": 1,
+   "error_injected_at_turn": 4,
+   "turns": [
+    {
+     "turn": 0,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "list_scope_resources"
+     ],
+     "total_s": 1.5648213460000306,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 1,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.47271445199999107,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 2,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.49217142100008004,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 3,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.8862928169999122,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 4,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.3475095539999984,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 5,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_workload_progress"
+     ],
+     "total_s": 0.3338919980000128,
+     "finish": "tool_calls"
+    }
+   ]
+  },
+  {
+   "conversation": 2,
+   "error_injected_at_turn": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "list_scope_resources"
+     ],
+     "total_s": 0.6568679860000657,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 1,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "list_scope_resources"
+     ],
+     "total_s": 0.4413786180000443,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 2,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "list_scope_resources"
+     ],
+     "total_s": 0.29735108800002763,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 3,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.8747468159999698,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 4,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_events"
+     ],
+     "total_s": 0.7169815759999665,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 5,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.3377868720000379,
+     "finish": "tool_calls"
+    }
+   ]
+  },
+  {
+   "conversation": 3,
+   "error_injected_at_turn": 2,
+   "turns": [
+    {
+     "turn": 0,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "list_scope_resources"
+     ],
+     "total_s": 0.6867773640000223,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 1,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.5187208879999616,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 2,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.28982919099996707,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 3,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.333854118999966,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 4,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.35810574499998893,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 5,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_workload_progress"
+     ],
+     "total_s": 0.3063480219999519,
+     "finish": "tool_calls"
+    }
+   ]
+  },
+  {
+   "conversation": 4,
+   "error_injected_at_turn": 2,
+   "turns": [
+    {
+     "turn": 0,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "list_scope_resources"
+     ],
+     "total_s": 0.7294509719999951,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 1,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.5035953910000899,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 2,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.31089942999994946,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 3,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.3349678839999797,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 4,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.3563525109999546,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 5,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_events"
+     ],
+     "total_s": 0.3160335900000746,
+     "finish": "tool_calls"
+    }
+   ]
+  },
+  {
+   "conversation": 5,
+   "error_injected_at_turn": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "list_scope_resources"
+     ],
+     "total_s": 0.6293729559999974,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 1,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.4029093939999484,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 2,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_workload_progress"
+     ],
+     "total_s": 0.3840136970000003,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 3,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.6355585200000178,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 4,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.6407642369999849,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 5,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_gpu_status"
+     ],
+     "total_s": 0.36478582000006554,
+     "finish": "tool_calls"
+    }
+   ]
+  },
+  {
+   "conversation": 6,
+   "error_injected_at_turn": 2,
+   "turns": [
+    {
+     "turn": 0,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "list_scope_resources"
+     ],
+     "total_s": 1.3913790290000634,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 1,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.5507954690000361,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 2,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.44053177800003596,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 3,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.31570771699989564,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 4,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_events"
+     ],
+     "total_s": 0.4867727979999472,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 5,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_workload_progress"
+     ],
+     "total_s": 0.3638208529999929,
+     "finish": "tool_calls"
+    }
+   ]
+  },
+  {
+   "conversation": 7,
+   "error_injected_at_turn": 1,
+   "turns": [
+    {
+     "turn": 0,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource",
+      "get_gpu_status",
+      "get_gpu_status"
+     ],
+     "total_s": 1.2247602350000761,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 1,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_workload_progress",
+      "get_resource",
+      "get_resource",
+      "get_resource"
+     ],
+     "total_s": 0.8418298110000251,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 2,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "list_scope_resources",
+      "list_scope_resources",
+      "list_scope_resources"
+     ],
+     "total_s": 2.056755184999929,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 3,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_events",
+      "get_logs"
+     ],
+     "total_s": 0.7436750970000503,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 4,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_logs",
+      "get_logs",
+      "probe_cuda"
+     ],
+     "total_s": 2.431484734000037,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 5,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "probe_collective",
+      "probe_connectivity",
+      "search_runbooks"
+     ],
+     "total_s": 1.8781529980000187,
+     "finish": "tool_calls"
+    }
+   ]
+  },
+  {
+   "conversation": 8,
+   "error_injected_at_turn": 4,
+   "turns": [
+    {
+     "turn": 0,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "list_scope_resources"
+     ],
+     "total_s": 0.6866760730000578,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 1,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.5090049840000574,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 2,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.4997131000000081,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 3,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.3016152070000544,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 4,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.3250310600000148,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 5,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_workload_progress"
+     ],
+     "total_s": 0.342099845000007,
+     "finish": "tool_calls"
+    }
+   ]
+  },
+  {
+   "conversation": 9,
+   "error_injected_at_turn": 3,
+   "turns": [
+    {
+     "turn": 0,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "list_scope_resources"
+     ],
+     "total_s": 0.6907843129999947,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 1,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.5518972349999558,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 2,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.49191814399989653,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 3,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.2901356410000062,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 4,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.2645188630000348,
+     "finish": "tool_calls"
+    },
+    {
+     "turn": 5,
+     "valid": true,
+     "errors": [],
+     "tools": [
+      "get_resource"
+     ],
+     "total_s": 0.5390712219999614,
+     "finish": "tool_calls"
+    }
+   ]
+  }
+ ]
+}

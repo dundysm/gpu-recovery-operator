@@ -1,0 +1,45 @@
+1000: run 0 pt=5895 ttft=0.109 tftc=0.9430130810000037 total=1.03 pass=True []
+1000: run 1 pt=5905 ttft=0.102 tftc=0.6424419120000948 total=0.75 pass=True []
+1000: run 2 pt=5887 ttft=0.109 tftc=0.6753638520000322 total=0.77 pass=True []
+1000: run 3 pt=5950 ttft=0.107 tftc=0.6840548349999835 total=0.77 pass=True []
+1000: run 4 pt=5853 ttft=0.105 tftc=0.708171042999993 total=0.80 pass=True []
+1000: run 5 pt=5924 ttft=0.102 tftc=0.6106171970000105 total=0.70 pass=True []
+4000: run 0 pt=10338 ttft=0.192 tftc=0.8452360349999708 total=0.94 pass=True []
+4000: run 1 pt=10368 ttft=0.186 tftc=0.8076159390000157 total=0.90 pass=True []
+4000: run 2 pt=10313 ttft=0.187 tftc=0.9386362080000481 total=1.03 pass=True []
+4000: run 3 pt=10293 ttft=0.187 tftc=0.628877222999904 total=0.72 pass=True []
+4000: run 4 pt=10340 ttft=0.185 tftc=0.9844297639999695 total=1.07 pass=True []
+4000: run 5 pt=10332 ttft=0.187 tftc=0.6773951010000019 total=0.77 pass=True []
+8000: run 0 pt=16202 ttft=0.355 tftc=0.8392669410000053 total=0.93 pass=True []
+8000: run 1 pt=16254 ttft=0.354 tftc=0.9909938020000482 total=1.08 pass=True []
+8000: run 2 pt=16167 ttft=0.351 tftc=0.9502493449999747 total=1.04 pass=True []
+8000: run 3 pt=16343 ttft=0.350 tftc=1.6887707839999848 total=1.78 pass=True []
+8000: run 4 pt=16362 ttft=0.353 tftc=0.6732688109999572 total=0.76 pass=True []
+8000: run 5 pt=16235 ttft=0.354 tftc=1.9821050520000654 total=2.07 pass=True []
+16000: run 0 pt=28018 ttft=0.670 tftc=1.1705089530000805 total=1.26 pass=True []
+16000: run 1 pt=28107 ttft=1.202 tftc=1.6823566850000589 total=1.77 pass=True []
+16000: run 2 pt=28298 ttft=1.150 tftc=1.8641950929999211 total=1.96 pass=True []
+16000: run 3 pt=28339 ttft=0.741 tftc=1.0572832270000845 total=1.15 pass=True []
+16000: run 4 pt=28404 ttft=0.742 tftc=1.094053001999896 total=1.19 pass=True []
+16000: run 5 pt=28206 ttft=0.734 tftc=2.177658389000044 total=2.27 pass=True []
+concurrency: {'parallel': 8, 'size': 4000, 'wall_s': 4.009678853000082, 'total_completion_tokens': 1070, 'aggregate_out_tok_per_s': 266.85428914074134, 'aggregate_prompt_tok': 82736, 'pass': 8, 'median_total_s': 2.7300394534999555}
+conv 0: 6/6 valid
+conv 1: 6/6 valid
+conv 2: 6/6 valid
+conv 3: 6/6 valid
+conv 4: 6/6 valid
+conv 5: 6/6 valid
+conv 6: 6/6 valid
+conv 7: 6/6 valid
+conv 8: 6/6 valid
+conv 9: 6/6 valid
+| target size | prompt tok (median) | TTFT p50 / p90 (s) | TTF-tool-call p50 / p90 (s) | total p50 / p90 (s) | out tok/s p50 | pass |
+|---|---|---|---|---|---|---|
+| 1K | 5900 | 0.105 / 0.109 | 0.675 / 0.708 | 0.765 / 0.798 | 192.001 | 6/6 |
+| 4K | 10335 | 0.187 / 0.187 | 0.808 / 0.939 | 0.897 / 1.028 | 191.280 | 6/6 |
+| 8K | 16244 | 0.353 / 0.354 | 0.950 / 1.689 | 1.040 / 1.779 | 191.211 | 6/6 |
+| 16K | 28252 | 0.741 / 1.150 | 1.171 / 1.864 | 1.261 / 1.955 | 191.342 | 6/6 |
+
+Concurrency: 8 × 4K parallel, wall 4.01 s, aggregate 266.9 output tok/s, median per-request 2.73 s, pass 8/8.
+
+Multi-turn: 60/60 turns valid across 10 conversations × 6 turns; missing tool call 0, malformed/schema-invalid 0.

@@ -136,16 +136,23 @@ def multiturn(base, model, convs, turns, rng):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--base-url", default="http://localhost:8000/v1"); ap.add_argument("--model", default="lightning-base")
     ap.add_argument("--out", default="runs/bench"); ap.add_argument("--runs", type=int, default=6); ap.add_argument("--sizes", default="1000,4000,8000,16000")
-    ap.add_argument("--convs", type=int, default=10); ap.add_argument("--turns", type=int, default=6); a = ap.parse_args()
+    ap.add_argument("--convs", type=int, default=10); ap.add_argument("--turns", type=int, default=6)
+    ap.add_argument("--total-prompt", action="store_true", help="sizes are TOTAL prompt tokens (schemas+system included); padding calibrated")
+    ap.add_argument("--only-single", action="store_true"); a = ap.parse_args()
+    pad = (lambda s: max(100, int((s - 4410) / 1.49))) if a.total_prompt else (lambda s: s)  # calibrated on 2026-10-17 run: 1000->5900, 16000->28252 tok
     os.makedirs(a.out, exist_ok=True); rng = random.Random(20261017); B, M = a.base_url, a.model
     stream(B, M, [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user_msg(500, rng)}])  # warmup, discarded
     single = {}
     for s in map(int, a.sizes.split(",")):
         rs = []
         for i in range(a.runs):
-            r = stream(B, M, [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user_msg(s, rng)}]); r["errors"] = judge(r); r["pass"] = not r["errors"]; rs.append(r)
+            r = stream(B, M, [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user_msg(pad(s), rng)}]); r["errors"] = judge(r); r["pass"] = not r["errors"]; rs.append(r)
             print(f"{s}: run {i} pt={r['prompt_tokens']} ttft={r['ttft_s']:.3f} tftc={r['ttf_toolcall_s']} total={r['total_s']:.2f} pass={r['pass']} {r['errors']}", flush=True)
         single[s] = rs
+    if a.only_single:
+        json.dump({"single": single}, open(os.path.join(a.out, "results.json"), "w"), indent=1, default=str)
+        for s2, rs in single.items(): print(s2, "median prompt", statistics.median(r["prompt_tokens"] for r in rs), "TTFT p50/p90", pct([r["ttft_s"] for r in rs],50), pct([r["ttft_s"] for r in rs],90), "TTFTC p50/p90", pct([r["ttf_toolcall_s"] for r in rs],50), pct([r["ttf_toolcall_s"] for r in rs],90), "total p50/p90", pct([r["total_s"] for r in rs],50), pct([r["total_s"] for r in rs],90), "tok/s", pct([r["tok_per_s"] for r in rs],50), "pass", sum(r["pass"] for r in rs), "/", len(rs))
+        return
     res = [None] * 8
     def w(i): res[i] = stream(B, M, [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user_msg(4000, rng)}])
     th = [threading.Thread(target=w, args=(i,)) for i in range(8)]; t0 = time.perf_counter(); [t.start() for t in th]; [t.join() for t in th]; wall = time.perf_counter() - t0

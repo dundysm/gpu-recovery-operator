@@ -1,0 +1,370 @@
+{
+ "single": {
+  "6000": [
+   {
+    "ttft_s": 0.10500203200001579,
+    "ttf_toolcall_s": 0.8708080259999633,
+    "total_s": 0.9604817160000039,
+    "prompt_tokens": 5991,
+    "completion_tokens": 164,
+    "tok_per_s": 191.70531231458477,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 650,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-90566753bae84299",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.10348720199999661,
+    "ttf_toolcall_s": 1.1516398489999347,
+    "total_s": 1.241209304999984,
+    "prompt_tokens": 5962,
+    "completion_tokens": 218,
+    "tok_per_s": 191.61093858084467,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 687,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-a57798aaa999275c",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.10595112700002574,
+    "ttf_toolcall_s": 0.7136303220000855,
+    "total_s": 0.8032883800000263,
+    "prompt_tokens": 6011,
+    "completion_tokens": 134,
+    "tok_per_s": 192.15953173808123,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 523,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-bb2d667949770bc0",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.10852513700001509,
+    "ttf_toolcall_s": 0.6472375900000316,
+    "total_s": 0.7368473870000116,
+    "prompt_tokens": 6032,
+    "completion_tokens": 121,
+    "tok_per_s": 192.57634120071455,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 465,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-98207349cce0670a",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.10316058400007933,
+    "ttf_toolcall_s": 1.219099396000047,
+    "total_s": 1.3086562050000339,
+    "prompt_tokens": 5968,
+    "completion_tokens": 231,
+    "tok_per_s": 191.62242979230922,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 813,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-8fed3cea2a505e1a",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.1088839580000922,
+    "ttf_toolcall_s": 0.6277094330000637,
+    "total_s": 0.7172717900000407,
+    "prompt_tokens": 6017,
+    "completion_tokens": 117,
+    "tok_per_s": 192.31153853847937,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 382,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-bcf4c0c7a8158a48",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   }
+  ],
+  "8000": [
+   {
+    "ttft_s": 0.1368695099999968,
+    "ttf_toolcall_s": 0.6741799139999785,
+    "total_s": 0.7640364339999905,
+    "prompt_tokens": 7927,
+    "completion_tokens": 120,
+    "tok_per_s": 191.33662093443115,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 446,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-9158048076732684",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.14343449400007557,
+    "ttf_toolcall_s": 1.3829276640000217,
+    "total_s": 1.4726868100000274,
+    "prompt_tokens": 8018,
+    "completion_tokens": 254,
+    "tok_per_s": 191.08486548614687,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 960,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-b0b2c2a562de65a9",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.13712840000005144,
+    "ttf_toolcall_s": 0.6755773739999995,
+    "total_s": 0.7655541660000154,
+    "prompt_tokens": 8009,
+    "completion_tokens": 120,
+    "tok_per_s": 190.95334165532432,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 446,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-8035170f95310a8e",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.13631194799995683,
+    "ttf_toolcall_s": 0.4569700249999187,
+    "total_s": 0.5469864369999868,
+    "prompt_tokens": 7955,
+    "completion_tokens": 79,
+    "tok_per_s": 192.3664656949125,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 248,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-9a9ab18cc88bc5a6",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.137778479000076,
+    "ttf_toolcall_s": 1.2000561099999913,
+    "total_s": 1.2898110510000151,
+    "prompt_tokens": 7990,
+    "completion_tokens": 220,
+    "tok_per_s": 190.9668227679344,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 837,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-abfb5b4d8d105ee1",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.14143648499998562,
+    "ttf_toolcall_s": 0.5930451100000482,
+    "total_s": 0.6833061999999472,
+    "prompt_tokens": 7945,
+    "completion_tokens": 104,
+    "tok_per_s": 191.92805414491076,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 368,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-8798a18c3837dc85",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   }
+  ],
+  "16000": [
+   {
+    "ttft_s": 0.3481808850000334,
+    "ttf_toolcall_s": 1.7168057810000619,
+    "total_s": 1.8083192210000334,
+    "prompt_tokens": 15926,
+    "completion_tokens": 277,
+    "tok_per_s": 189.70805242935558,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 966,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-aa9fb4a3e0d00102",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.42515855500005273,
+    "ttf_toolcall_s": 1.7553274730000794,
+    "total_s": 1.84581945299999,
+    "prompt_tokens": 15819,
+    "completion_tokens": 274,
+    "tok_per_s": 192.86798164554824,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 946,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-be5ba0cd95ea1f1e",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.3506746360000079,
+    "ttf_toolcall_s": 1.7641066550000915,
+    "total_s": 1.8543747200000098,
+    "prompt_tokens": 15909,
+    "completion_tokens": 286,
+    "tok_per_s": 190.19750217690327,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 1089,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-a94a0d349d86e57f",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.3459400620000679,
+    "ttf_toolcall_s": 1.6574051640000107,
+    "total_s": 1.7478066910000507,
+    "prompt_tokens": 15794,
+    "completion_tokens": 267,
+    "tok_per_s": 190.46034371362674,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 1004,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-a91e3929b80d3c10",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.3501238619999185,
+    "ttf_toolcall_s": 1.52131425999994,
+    "total_s": 1.6115641310000228,
+    "prompt_tokens": 16016,
+    "completion_tokens": 240,
+    "tok_per_s": 190.2587113302153,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 1000,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-bf1d809ddf40b55d",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   },
+   {
+    "ttft_s": 0.3509958550000647,
+    "ttf_toolcall_s": 0.6717281690000618,
+    "total_s": 0.7620437180000863,
+    "prompt_tokens": 16154,
+    "completion_tokens": 79,
+    "tok_per_s": 192.19173023652442,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "reasoning_chars": 248,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-ae948cceda154e64",
+      "name": "list_scope_resources",
+      "arguments": "{\"kind\": \"workload\"}"
+     }
+    ],
+    "errors": [],
+    "pass": true
+   }
+  ]
+ }
+}

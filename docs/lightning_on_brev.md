@@ -30,5 +30,38 @@ Raw artifacts: `runs/brev-2026-10-17-gro-policy/`.
 - Concurrency: 8 parallel 4K requests (= `max-num-seqs`), aggregate output tokens/sec.
 - Multi-turn: 10 conversations × ≥5 turns, realistic tool results fed back, one injected tool error per conversation; count valid vs malformed/missing tool calls per turn.
 
-## Results
-**Pending — coming in a follow-up commit** (1K/4K/8K/16K table, concurrency, multi-turn reliability, memory headroom).
+## Results (2026-10-17, Brev `scaleway_H100` id a4lllqumb, unchanged plain config)
+Raw data: `runs/bench-2026-10-17/` (results.json, bench.log, vllm.log). 6 runs per size + 1 discarded warmup; temperature 0.6; streaming.
+
+**Note on sizes:** the 21 real tool schemas plus the system prompt are about 4.4K tokens on their own, so a true 1K-token prompt can't be built with the real tools.
+Table A labels the *padding* target, and its actual prompt tokens are larger. Table B calibrates the padding so the *total* prompt hits the target.
+
+**A. Padding target (evidence context only)**
+
+| target size | prompt tok (median) | TTFT p50 / p90 (s) | TTF-tool-call p50 / p90 (s) | total p50 / p90 (s) | out tok/s p50 | pass |
+|---|---|---|---|---|---|---|
+| 1K | 5900 | 0.105 / 0.109 | 0.675 / 0.708 | 0.765 / 0.798 | 192.001 | 6/6 |
+| 4K | 10335 | 0.187 / 0.187 | 0.808 / 0.939 | 0.897 / 1.028 | 191.280 | 6/6 |
+| 8K | 16244 | 0.353 / 0.354 | 0.950 / 1.689 | 1.040 / 1.779 | 191.211 | 6/6 |
+| 16K | 28252 | 0.741 / 1.150 | 1.171 / 1.864 | 1.261 / 1.955 | 191.342 | 6/6 |
+
+**B. Total-prompt target (schemas + system + context)**
+
+| total prompt target | prompt tok (median) | TTFT p50 / p90 (s) | TTF-tool-call p50 / p90 (s) | total p50 / p90 (s) | out tok/s p50 | pass |
+|---|---|---|---|---|---|---|
+| 6K | 6001 | 0.105 / 0.109 | 0.714 / 1.152 | 0.803 / 1.241 | 191.7 | 6/6 |
+| 8K | 7972 | 0.137 / 0.141 | 0.674 / 1.200 | 0.764 / 1.290 | 191.1 | 6/6 |
+| 16K | 15917 | 0.350 / 0.351 | 1.657 / 1.755 | 1.748 / 1.846 | 190.3 | 6/6 |
+
+TTFT counts the first streamed token of any kind, including reasoning. TTF-tool-call is when the first tool-call delta appears; the model reasons briefly (~80 output tokens) first.
+Tokens/sec is per request, completion tokens divided by the time after the first token.
+
+**Concurrency** (8 × 4K-padding requests in parallel, about 10.3K prompt tokens each): wall time 4.01 s, aggregate 266.9 output tok/s, 82.7K prompt tokens prefilled, median per-request latency 2.73 s, 8/8 pass.
+
+**Multi-turn reliability** (against fake tool results, not a cluster): 10 conversations × 6 turns, one injected `BACKEND_TIMEOUT` tool error per conversation. **60/60 turns produced a valid, schema-checked tool call. 0 missing, 0 malformed.**
+
+**Errors:** none. 0 ERROR lines in the vLLM log, and every request returned 200.
+
+**Memory / another model size:** under load, nvidia-smi showed 72,096 / 81,559 MiB used. vLLM reports 60.38 GiB for weights plus non-torch memory, 9.26 GiB of KV cache (317,284 tokens, 9.68× concurrency at 32K), and gpu-memory-utilization 0.90.
+That leaves about 9 GiB unclaimed, so there's no room to co-host a second model without changing the config, which was out of scope.
+NVIDIA publishes no FP8 Lightning checkpoint, only BF16, NVFP4, NVFP4-DSpark and NVFP4-DFlash. NVFP4 needs Blackwell FP4 tensor cores, so it was skipped on H100.
