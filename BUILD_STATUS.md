@@ -61,3 +61,16 @@ The simulation shows only that the pipeline works. Any model-vs-runbook headroom
 - Qualification round 1 (2 repeats each), partial results:
   - N01 nccl_wrong_socket_interface: **QUALIFIED** (2/2 real effects, clean reset).
   - N02 netpol denial, N03 selector and N03 port: **FAILED round 1**. The change does not break an already-formed NCCL group, because established connections survive. The recipes now also restart the ranks; round 2 is pending.
+
+#### Qualification round 3 (in progress, 2026-10-17 ~22:20 UTC), with the settle-after-injection fix
+Round 2 was invalid: the positive-effect check ran 0.4 s after injection on terminating pods. Round 3 waits for the pods to finish terminating, then lets the fault develop for 60 s before measuring.
+
+| Recipe | Result | Notes |
+|---|---|---|
+| N01 nccl_wrong_socket_interface | QUALIFIED 2/2 | ranks crash-loop on `Bootstrap : no socket interface found` |
+| G01 cuda_oom_batch | FAILED 2/2 | batch 32 did not OOM on a 48 GB A6000, because the collective worker had no per-batch memory. Fixed (GRO_GB_PER_BATCH=4), round 4 pending |
+| G02 device_visibility | QUALIFIED 2/2 | |
+| W01 wrong_gpu_resource_key | QUALIFIED 2/2 | pods Pending |
+| W02 node_selector_mismatch | QUALIFIED 2/2 | pods Pending |
+| N02 rendezvous_netpol_denial | QUALIFIED 2/2 | needs a rank restart after the policy change |
+| N03 x2, G03, W03, O01, H01 | running | |
