@@ -1,0 +1,6 @@
+apiVersion: v2
+name: gpu-recovery-operator
+description: GPU Recovery Operator control plane (broker, verifier, API, console). Lab injection is disabled in the operator profile.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

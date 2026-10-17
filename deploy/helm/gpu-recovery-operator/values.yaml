@@ -1,0 +1,13 @@
+image:
+  repository: gro          # build from Dockerfile; set to your registry (RESOLVE digest before release)
+  tag: "0.1.0"
+profile: operator          # operator | lab | lab-single ; operator mode cannot inject faults
+modelEndpoint:
+  baseUrl: http://lightning:8000/v1
+  servedModelName: nemotron-lightning
+adminTokenSecret: gro-admin-token   # pre-created Secret with key "token"
+viewerToken: ""
+service:
+  port: 8080
+persistence:
+  size: 5Gi
