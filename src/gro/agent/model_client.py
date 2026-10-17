@@ -15,13 +15,13 @@ class ModelUnavailable(Exception):
 
 class ChatClient:
     def __init__(self, base_url: Optional[str] = None, model: str = "", api_key: Optional[str] = None,
-                 timeout: float = 120.0, retries: int = 3):
+                 timeout: float = 120.0, retries: int = 3, transport: Optional[httpx.BaseTransport] = None):
         self.base = (base_url or os.environ.get("GRO_POLICY_BASE_URL", "")).rstrip("/")
         if not self.base:
             raise ModelUnavailable("GRO_POLICY_BASE_URL not set")
         self.model = model or os.environ.get("GRO_POLICY_MODEL", "")
         self.key = api_key or os.environ.get("GRO_POLICY_API_KEY", "EMPTY")
-        self.http = httpx.Client(timeout=timeout)
+        self.http = httpx.Client(timeout=timeout, transport=transport)
         self.retries = retries
 
     def models(self) -> list[str]:
