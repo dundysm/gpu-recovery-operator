@@ -29,3 +29,5 @@ See `docs/brev_budget.md` for cost, and `deploy/provision/brev/` for scripts:
 
 Pinned: vLLM v0.27.1, NeMo Gym v0.6.0, NeMo RL v0.7.0, GPU Operator v26.7.1 (`config/dependencies.lock.yaml`).
 License: Apache-2.0. The model weights are under the NVIDIA Open Model License.
+
+- [Lightning on Brev: setup, proof and tool-calling benchmark](docs/lightning_on_brev.md)
