@@ -1,0 +1,30 @@
+# NeMo RL v0.7.0 SFT override on examples/configs/sft.yaml (inherits all unspecified keys).
+# LoRA via dtensor path lora_cfg (present in v0.7.0 sft.yaml). Targets attention projections only (spec 15.6).
+defaults: _rl/examples/configs/sft.yaml   # _rl is a symlink to ~/RL created by install_nemo_rl.sh
+sft:
+  max_num_epochs: 2
+  max_num_steps: 200
+  val_period: 20
+policy:
+  model_name: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+  tokenizer: {name: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16, chat_template: null}   # base sft.yaml ships a SQuAD template; null = model's own template
+  max_total_sequence_length: 16384
+  train_global_batch_size: 16
+  train_micro_batch_size: 1
+  precision: bfloat16
+  dtensor_cfg:
+    enabled: true
+    tensor_parallel_size: 4
+    lora_cfg:
+      enabled: true
+      target_modules: [q_proj, k_proj, v_proj, o_proj]
+      match_all_linear: false
+      dim: 16
+      alpha: 32
+      use_triton: false   # TP>1
+data:
+  # VERIFY against ~/RL/docs/guides/sft.md at v0.7.0 (OpenAI-format dataset keys); tool calls need the preserving dataset.
+  train: {dataset_name: openai_format, data_path: artifacts/datasets/sft_train.jsonl, chat_key: messages, tool_key: tools, use_preserving_dataset: true}
+  validation: {dataset_name: openai_format, data_path: artifacts/datasets/sft_validation.jsonl, chat_key: messages, tool_key: tools, use_preserving_dataset: true}
+checkpointing: {enabled: true, checkpoint_dir: artifacts/checkpoints/sft, save_period: 50}
+cluster: {gpus_per_node: 8, num_nodes: 1}

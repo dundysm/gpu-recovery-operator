@@ -1,0 +1,36 @@
+# NeMo RL v0.7.0 GRPO + NeMo Gym, derived from examples/nemo_gym/grpo_nanov3.yaml (same NemotronHForCausalLM arch).
+# Single-node, LoRA, small groups; rollouts are SEQUENTIAL per physical lab (spec 14.2) -> tiny batches.
+defaults: _rl/examples/nemo_gym/grpo_nanov3.yaml
+grpo:
+  num_prompts_per_step: 4
+  num_generations_per_prompt: 4      # group size 4 = 4 independently reset episodes
+  max_num_steps: 20
+  val_period: 5
+loss_fn: {reference_policy_kl_penalty: 0.01}
+policy:
+  model_name: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+  max_total_sequence_length: 16384
+  megatron_cfg:
+    enabled: true
+    tensor_model_parallel_size: 4
+    expert_model_parallel_size: 2
+    peft: {enabled: true, target_modules: [linear_qkv, linear_proj], dim: 16, alpha: 32}   # keys match v0.7.0 megatron_cfg.peft; module names are Megatron attention names (VERIFY on Lightning)
+  generation:
+    temperature: 0.8
+    vllm_cfg:
+      tensor_parallel_size: 4
+      gpu_memory_utilization: 0.45
+      http_server_serving_chat_kwargs: {enable_auto_tools: true, tool_parser: qwen3_coder}
+    colocated: {enabled: true}
+data:
+  train: {data_path: artifacts/gym/train.jsonl}
+  validation: {data_path: artifacts/gym/validation.jsonl}
+env:
+  should_use_nemo_gym: true
+  nemo_gym:
+    config_paths:
+      - responses_api_models/vllm_model/configs/vllm_model_for_training.yaml
+      - resources_servers/gro_gpu_recovery/configs/gro_gpu_recovery.yaml
+cluster: {gpus_per_node: 8, num_nodes: 1}
+logger: {tensorboard_enabled: true}
+checkpointing: {enabled: true, checkpoint_dir: artifacts/checkpoints/grpo, save_period: 5}
