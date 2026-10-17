@@ -63,6 +63,14 @@ def cmd_model_probe(a):
                 ok=r["overall"] != "fail")
 
 
+def cmd_lab_qualify(a):
+    from .lab.qualify import qualify
+    from .lab.recipes.catalog import RECIPES
+    ids = a.recipes.split(",") if a.recipes else [r for r in RECIPES if r != "gpu_unavailable_no_spare"]
+    s = qualify(a.profile, ids, a.repeats, a.out)
+    return _out({k: {"qualified": v["qualified"], "outcomes": [r["outcome"] for r in v.get("runs", [])]} for k, v in s["recipes"].items()})
+
+
 def cmd_lab_preflight(a):
     from .lab.preflight import run
     r = run(a.out)
@@ -204,6 +212,7 @@ def main(argv=None) -> int:
     c.add_argument("--adapter"); c.add_argument("--out", default="artifacts/probe"); c.add_argument("--include-training", action="store_true"); c.add_argument("--include-adapter-reload", action="store_true"); c.set_defaults(f=cmd_model_probe)
     l = sp.add_parser("lab"); lsp = l.add_subparsers(dest="sub", required=True)
     c = lsp.add_parser("preflight"); c.add_argument("--profile", default="lab-single"); c.add_argument("--out", default="artifacts/reports/preflight.json"); c.set_defaults(f=cmd_lab_preflight)
+    c = lsp.add_parser("qualify"); c.add_argument("--profile", default="lab-single"); c.add_argument("--recipes"); c.add_argument("--repeats", type=int, default=2); c.add_argument("--out", default="artifacts/lab/qualification"); c.set_defaults(f=cmd_lab_qualify)
     c = lsp.add_parser("cases"); c.add_argument("--out", default="scenarios/splits"); c.set_defaults(f=cmd_cases)
     e = sp.add_parser("episode"); esp = e.add_subparsers(dest="sub", required=True)
     c = esp.add_parser("run"); c.add_argument("--case", required=True); c.add_argument("--policy", required=True); c.add_argument("--profile", required=True); c.add_argument("--case-set"); c.set_defaults(f=cmd_episode_run)

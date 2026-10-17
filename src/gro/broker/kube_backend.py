@@ -397,8 +397,10 @@ class KubeAdmin(_Kube):
         for n in self.profile.cluster.registered_nodes.values():
             self.k("label", "node", n, "nvidia.com/device-plugin.config-", f"{DCGM_LABEL}=true", "--overwrite")
             self.k("uncordon", n)
+        # kubectl apply does not remove fields added by json patches (not in last-applied), so delete the
+        # injectable objects and re-create them from the pinned manifests.
+        self.k("-n", "gro-workloads", "delete", "statefulset,deployment,service,networkpolicy", "--all", "--wait=true", timeout=120)
         self.k("apply", "-k", self.MANIFEST_DIR, timeout=60)
-        self.k("-n", "gro-workloads", "delete", "pods", "-l", f"app={LAB_NAMES['primary']}", "--wait=false")
         self.k("-n", "gro-workloads", "rollout", "status", f"statefulset/{LAB_NAMES['primary']}" if PRIMARY_KIND == "statefulset" else f"deployment/{LAB_NAMES['primary']}", "--timeout=240s", timeout=250)
         self.k("-n", "gro-neighbor", "rollout", "status", "deployment/gro-neighbor", "--timeout=240s", timeout=250)
         time.sleep(float(os.environ.get("GRO_SETTLE_SECONDS", "20")))
