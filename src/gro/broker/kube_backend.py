@@ -58,7 +58,8 @@ class _Kube:
 
     def pods(self, r: ResourceRef) -> list[dict]:
         sel = "app=" + r.name
-        return self.kj("-n", r.namespace, "get", "pods", "-l", sel)["items"]
+        # terminating pods keep running for their grace period; never show them as the live workload
+        return [p for p in self.kj("-n", r.namespace, "get", "pods", "-l", sel)["items"] if not p["metadata"].get("deletionTimestamp")]
 
     def proxy_get(self, ns: str, pod: str, path: str, timeout: float = 35) -> dict:
         out = self.k("get", "--raw", f"/api/v1/namespaces/{ns}/pods/{pod}:8000/proxy{path}", timeout=timeout)
@@ -127,8 +128,9 @@ class KubeBackend(_Kube):
     def get_events(self, r, cursor, limit):
         if r.kind == "workload":
             evs = []
-            for p in self.pods(r):
-                evs += self.kj("-n", r.namespace, "get", "events", "--field-selector", f"involvedObject.name={p['metadata']['name']}")["items"]
+            for p in self.pods(r):   # by UID: StatefulSet pod names are reused, names alone return stale events
+                evs += self.kj("-n", r.namespace, "get", "events", "--field-selector", f"involvedObject.uid={p['metadata']['uid']}")["items"]
+            evs += self.kj("-n", r.namespace, "get", "events", "--field-selector", f"involvedObject.name={r.name}")["items"][-10:]
         else:
             evs = self.kj("-n", r.namespace or "default", "get", "events", "--field-selector", f"involvedObject.name={r.name}")["items"]
         evs.sort(key=lambda e: e.get("lastTimestamp") or e.get("eventTime") or "")
@@ -140,11 +142,19 @@ class KubeBackend(_Kube):
         if r.kind == "workload":
             lines = []
             for p in self.pods(r):
+                name = p["metadata"]["name"]
+                restarts = sum(c.get("restartCount", 0) for c in p.get("status", {}).get("containerStatuses", []))
+                if restarts:   # crash loop: the previous container holds the failure, the current one may be empty
+                    try:
+                        prev = self.k("-n", r.namespace, "logs", name, "--previous", f"--tail={tail}")
+                        lines += [f"[{name} previous] {l}" for l in prev.splitlines()]
+                    except BackendError:
+                        pass
                 try:
-                    out = self.k("-n", r.namespace, "logs", p["metadata"]["name"], f"--tail={tail}")
+                    out = self.k("-n", r.namespace, "logs", name, f"--tail={tail}")
                 except BackendError:
-                    out = self.k("-n", r.namespace, "logs", p["metadata"]["name"], "--previous", f"--tail={tail}")
-                lines += [f"[{p['metadata']['name']}] {l}" for l in out.splitlines()]
+                    out = ""
+                lines += [f"[{name}] {l}" for l in out.splitlines()]
         else:
             sel = "app=nvidia-dcgm-exporter" if r.name == "dcgm-exporter" else "app=nvidia-device-plugin-daemonset"
             lines = self.k("-n", r.namespace, "logs", "-l", sel, f"--tail={tail}", "--prefix").splitlines()
@@ -391,6 +401,19 @@ class KubeAdmin(_Kube):
         else:
             raise BackendError("FORBIDDEN", f"admin op {op} not supported on the physical lab")
         return {"applied": op}
+
+    def wait_settled(self, timeout: float = 120) -> dict:
+        """After a change: wait until no gro-workloads pod is terminating, then let the new state develop
+        (crash loops, pending, NCCL init failures) before anyone measures it. Real-lab finding 2026-10-17: without
+        this the positive-effect check passed in 0.4 s on terminating pods (world_size 0) and observers read them."""
+        t0 = time.time()
+        while time.time() - t0 < timeout:
+            items = self.kj("-n", "gro-workloads", "get", "pods")["items"]
+            if not any(p["metadata"].get("deletionTimestamp") for p in items):
+                break
+            time.sleep(3)
+        time.sleep(float(os.environ.get("GRO_FAULT_SETTLE_SECONDS", "60")))
+        return {"settled_after_s": round(time.time() - t0, 1)}
 
     def snapshot(self) -> dict:
         return {"workloads": self.kj("-n", "gro-workloads", "get", "statefulset,deployment,service,networkpolicy")}

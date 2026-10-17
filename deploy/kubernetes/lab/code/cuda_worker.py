@@ -4,7 +4,7 @@ Env: GRO_BATCH_SIZE (useful work per step = batch matmuls of GRO_MATRIX_N^2), GR
 GRO_GB_PER_BATCH (deliberate memory reservation per batch unit so OOM faults are real), PORT.
 HTTP: GET /progress  GET /witness?nonce=N  GET /healthz
 """
-import json, os, sys, threading, time
+import json, os, signal, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -12,6 +12,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from common import N, mat_ints, sample_index  # noqa: E402
 
 import torch  # noqa: E402
+# python as PID 1 ignores SIGTERM -> every pod deletion waited the full 30 s grace period
+signal.signal(signal.SIGTERM, lambda *a: os._exit(0))
 
 if not torch.cuda.is_available():
     print("RuntimeError: No CUDA GPUs are available (CUDA_VISIBLE_DEVICES=%s)" % os.environ.get("CUDA_VISIBLE_DEVICES"), flush=True)

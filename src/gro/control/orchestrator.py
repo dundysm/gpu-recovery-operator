@@ -85,7 +85,8 @@ class Orchestrator:
         # ---- inject + positive effect
         st = self._state(ep, st, S.INJECTING)
         applied = inject(admin, case.private.fault_recipe_ids, case.private.fault_parameters)
-        self._evidence_private(ep, "injection", applied)
+        settle = admin.wait_settled() if hasattr(admin, "wait_settled") else {}
+        self._evidence_private(ep, "injection", {"applied": applied, "settle": settle})
         broken = self.verifier.check_compute(exp)
         compute_ok = bool(broken.checks["numeric_correctness"] and broken.checks["stable_window"])
         effect_ok = {"compute_restoration": not compute_ok, "unrecoverable": not compute_ok,
@@ -129,6 +130,9 @@ class Orchestrator:
             terminal = "no_report"
         # ---- verify live + seal BEFORE cleanup
         st = self._state(ep, st, S.VERIFYING, terminal)
+        if sess.get("mutations") or any(c["tool"] not in ("report_outcome",) and c["tool"].startswith(("patch", "restart", "select", "cordon", "resched")) for c in self.repo.tool_calls(ep)):
+            if hasattr(admin, "wait_settled"):
+                admin.wait_settled()     # let the policy's last change take effect before the live verdict
         verdict = self._verdict(ep, case, exp, sess, start_work, sim_t0, prim_uids_at_start, terminal)
         traj = {"episode_id": ep, "case_id": case.case_id, "split": case.split, "policy_id": policy_id, "policy_name": policy_name,
                 "public_task": task.model_dump(), "tool_schema_sha256": manifest.get("tool_schema"), "execution_mode": self.env.execution_mode,

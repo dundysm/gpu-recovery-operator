@@ -126,6 +126,9 @@ class FakeBackend:
     """Policy-channel view of the simulated world."""
     execution_mode = SIM
 
+    def wait_settled(self, timeout: float = 120) -> dict:
+        return {"settled_after_s": 0}
+
     def __init__(self, world: FakeWorld):
         self.world = world
 

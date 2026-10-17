@@ -4,7 +4,7 @@ Every rank serves /progress; rank 0 serves /witness?nonce=N: it broadcasts the n
 through the process group, each rank contributes rank_vector(nonce, rank), and the all_reduce
 result proves participation of every rank. Rendezvous: MASTER_ADDR (Service) : GRO_RENDEZVOUS_PORT.
 """
-import json, os, queue, sys, threading, time
+import json, os, signal, queue, sys, threading, time
 from datetime import timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -13,6 +13,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from common import SAMPLES, VEC, rank_vector  # noqa: E402
 
 import torch  # noqa: E402
+# python as PID 1 ignores SIGTERM -> every pod deletion waited the full 30 s grace period
+signal.signal(signal.SIGTERM, lambda *a: os._exit(0))
 import torch.distributed as dist  # noqa: E402
 
 if not torch.cuda.is_available():
