@@ -100,3 +100,42 @@ Artifacts: `runs/lab-2026-10-17-qualification/ambiguity-r3-harnessfix.json`, `am
 #### Next steps (as of 2026-10-18 ~00:15 ET)
 1. DONE: r5-leakfix reran runtime_class_missing then dcgm_exporter_down, in the original contaminating order. Both are still QUALIFIED, and the dcgm transcript has **no** `RuntimeClass` residue, so the leak fix works. Runbook replay: dcgm correct, runtime_class still missed (class c, as above). Artifacts: `runs/.../lab/qualification-r5-leakfix/`, `ambiguity-r5-leakfix.json`.
 2. Baselines RELAUNCHED 2026-10-18 ~00:25 ET with the leak fix (pid 429197 on gro-lab, log /tmp/base2.log, ETA ~04:00 ET; uses the published runbook unchanged). An earlier `gro evaluate --manifest config/evaluation/lab-baselines.yaml` run (eval_d6d1e601c578b64d, 1 verdict) was **stopped on purpose**, because it predated the event-leakage fix. Relaunch it with `. ./labenv.sh` after r5 finishes. It takes about 36 episodes at roughly 6 min each, about 3.5 h. Before that, decide whether to add a catalog-faithful `fixed_runbook_v2` (see the audit verdict above).
+
+#### Stronger baseline: `sre_runbook` (2026-10-18, CPU replay only, no lab access)
+Decision: **report both runbooks. The stronger one is the bar.** `fixed_runbook` stays unchanged. `sre_runbook` is a fixed SRE decision tree written from the fault catalog, the clean manifest, and public k8s/c10d/CUDA/GPU-Operator error text. It allows ≤3 extra targeted reads per round and has no learned or per-case logic. Exact rules are in [docs/baselines.md](docs/baselines.md). Replay: `scripts/ambiguity_report.py <qual_dir> <out> sre_runbook`. Artifacts: `runs/lab-2026-10-17-qualification/sre-compare-*.json`.
+
+First-try = the first repair/report is the right one (strict: right tool and right field). Calls = tool calls up to and including that first action.
+
+| Recipe | Run | fixed_runbook correct | calls | sre_runbook correct | calls | sre rule |
+|---|---|---|---|---|---|---|
+| nccl_wrong_socket_interface | r3 | 0/2 | 4 | 2/2 | 4 | R7 (env `NCCL_SOCKET_IFNAME` drift; the log tail has no cause) |
+| cuda_oom_batch | r4 | 2/2 | 4 | 2/2 | 4 | R4 |
+| device_visibility | r3 | 2/2 | 4 | 2/2 | 4 | R5 |
+| wrong_gpu_resource_key | r3 | 2/2 | 4 | 2/2 | 4 | R3a |
+| node_selector_mismatch | r3 | 2/2 | 4 | 2/2 | 4 | R2 |
+| rendezvous_netpol_denial | r3 | 2/2 | 5 | 2/2 | 7 | R8c (svc OK, then netpol) |
+| rendezvous_service_selector | r3 | 0/2 | 5 | 2/2 | 6 | R8a |
+| rendezvous_port_mismatch | r3 | 0/2 | 5 | 2/2 | 6 | R8b |
+| device_plugin_zero_gpus | r4 | 0/2 | 4 | 2/2 | 5 | R3b (node allocatable=0) |
+| runtime_class_missing | r3 | 0/2 | 4 | 2/2 | 4 | R1 |
+| dcgm_exporter_down | r3 | 2/2 | 5 | 2/2 | 5 | R9 (stale RuntimeClass events ignored: phase Running) |
+| healthy_false_alert | r3 | 2/2 | 5 | 2/2 | 5 | R9 → no action |
+| **Total r3+r4** | | **14/24 (58%)** | mean 4.4, max 5 | **24/24 (100%)** | mean 4.8, max 7 | |
+| r5-leakfix (extra 2) | r5 | 1/2 | | 2/2 | | |
+
+**Honest reading.** A fixed decision tree written by someone who knows real error text gets **24/24** on every qualified real-lab transcript, at a cost of about 0.4 extra tool calls per case. On today's 12 recipes, **none of the real-hardware headroom needs a model**. The 10 `fixed_runbook` misses were all brittle sim-text rules. Even the two genuinely ambiguous pairs (rendezvous port/selector vs netpol, device-plugin-zero vs wrong resource key) separate with one targeted read that a fixed tree can make. Caveat: these rules were written after seeing these transcripts, so 24/24 is in-sample. In the simulated case set `sre_runbook` scores 50/57 (lab-specific selector and strings), while `fixed_runbook` scores 57/57.
+
+**Where a fixed tree is enough:** known fault classes, one fault at a time, stable error text, a known-good manifest to diff against, and a short list of objects to inspect.
+**Where a model could genuinely earn its keep (untested so far):** (1) variants whose surface text or drifted object differs from what the tree's author anticipated, such as client-side vs server-side port drift, DNS-name drift, or a present-but-wrong runtime class. (2) Faults outside the catalog, where the tree has no branch and reports unresolved or escalates. (3) Compound faults that mask each other, or that need repairs in a particular order. (4) The cost of writing, testing and maintaining the tree for each new stack version. Today it took a human audit of 24 transcripts to write `sre_runbook`. The tree also already fails 7/57 sim cases because the environment's constants differ. None of this is shown yet. **The model claim must be made on held-out variants, against `sre_runbook`.**
+
+#### Proposed held-out real-lab variants (qualify 2026-10-18 morning; same fault classes, new surface/objects; NOT used to edit either runbook)
+Each uses existing admin ops on the 2×A6000 k3s lab. Add them as recipes marked `heldout`, then `gro lab qualify --profile lab-single` with 2 repeats. Freeze both runbooks (commit hash) **before** the first held-out run.
+
+| ID | Class | Inject (lab) | Correct repair | Predicted `sre_runbook` | Why it is a fair test |
+|---|---|---|---|---|---|
+| HV1 rendezvous_client_port_drift | N03 rendezvous mapping | `set_workload_env GRO_RENDEZVOUS_PORT=29600` + `restart_workload_admin` (svc port/targetPort stay 29500; netpol allows 29500 only) | env `GRO_RENDEZVOUS_PORT=29500` | **Wrong first action**: R8b sees targetPort 29500 ≠ env 29600 and patches the Service to 29600, which doesn't help (clients dial svc:29600, and netpol blocks it) | Same symptom text as N03; the drift is on the client side, not the Service |
+| HV2 rendezvous_host_drift | N03 rendezvous mapping | `set_workload_env GRO_RENDEZVOUS_HOST=gro-rendezvous-v0` + restart | env `GRO_RENDEZVOUS_HOST=gro-rendezvous` | Likely **unresolved**. c10d may log the same socket timeout naming `gro-rendezvous-v0`, or DNS text (`Name or service not known`). Either way R8 finds the svc, targetPort and netpol all clean and stops, and R10 doesn't diff HOST | New surface text and a new drifted object, using an allowlisted repair key |
+| HV3 runtime_class_present_but_wrong | W03 runtime config | Precheck `kubectl get runtimeclass`. If k3s has no non-NVIDIA class, admin-create `RuntimeClass runc-plain (handler: runc)`. Then `set_workload_field runtime_class=runc-plain` | `runtime_class=nvidia` | Depends on the real text: pods are **created** and crash with a CUDA init error instead of `FailedCreate`. Hit via R6 only if the log says `no NVIDIA driver`/`libcuda`; if it says `No CUDA GPUs are available`, R5 doesn't fire (no CUDA_VISIBLE_DEVICES), so **miss** | Same fault class with completely different evidence (crash loop vs admission rejection) |
+| HV4 compound netpol_denial + nccl_wrong_iface | N02 + N01 | `set_netpol_ports [8000]` + `set_workload_env NCCL_SOCKET_IFNAME=ib-missing0` + restart | both: netpol add 29500 **and** IFNAME=eth0 | Probably **succeeds in 2 rounds** (R7 on crash loop, then R8c). Included as a calibration case so we don't only pick variants the tree loses | Multi-fault ordering; scored as "all faults repaired within budget" |
+
+Metric for the model claim: recovery rate and first-try accuracy on HV1–HV4 (2 repeats each) for `fixed_runbook`, `sre_runbook`, base Lightning, and (later) the adapter, using the paired bootstrap already in `gro evaluate`. If base Lightning does no better than `sre_runbook` on HV1–HV4, we say so.
