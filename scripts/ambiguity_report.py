@@ -19,9 +19,15 @@ CLEAN_ENV = {"WORLD_SIZE": "2", "GRO_BATCH_SIZE": "8", "GRO_GB_PER_BATCH": "4", 
              "NCCL_SOCKET_IFNAME": "eth0", "NCCL_IB_DISABLE": "1", "NCCL_P2P_DISABLE": "1", "NCCL_SHM_DISABLE": "1", "NCCL_DEBUG": "WARN"}
 
 
+class E:
+    def __init__(self, d):
+        self.code, self.message = d.get("code"), d.get("message")
+
+
 class R:
     def __init__(self, ok, data, error=None):
-        self.ok, self.data, self.error, self.status = ok, data, error, "ok"
+        self.ok, self.data, self.status = ok, data, "ok"
+        self.error = E(error) if isinstance(error, dict) else error
 
 
 def replay(obs):
@@ -35,7 +41,7 @@ def replay(obs):
         if tool in ("get_resource", "get_events", "get_logs", "get_metrics", "get_gpu_status", "get_workload_progress"):
             if o is None:
                 return R(False, None)
-            return R(o["ok"], o["data"])
+            return R(o["ok"], o["data"], o.get("error"))  # audit fix: r3 replay dropped the error, hiding UNAVAILABLE
         if tool == "report_outcome":
             first.setdefault("action", f"report:{args.get('outcome')}")
             raise StopIteration

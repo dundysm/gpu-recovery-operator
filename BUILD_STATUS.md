@@ -81,3 +81,18 @@ Round 2 was invalid: the positive-effect check ran 0.4 s after injection on term
 | H01 healthy_false_alert | QUALIFIED 2/2 (r3) | healthy, no action |
 | U01 | sim-only | |
 | G04 | not available on this lab | |
+
+#### Ambiguity audit of the real-hardware runbook replay (2026-10-17, r3 + r4 transcripts)
+Preliminary `ambiguity-r3.json` reported fixed_runbook correct first try in 10/20. Per-miss audit:
+
+| Recipe (misses) | Class | Evidence |
+|---|---|---|
+| dcgm_exporter_down (2) | **(c) audit-harness bug** + (b) contamination, not decisive | The replay in `scripts/ambiguity_report.py` dropped the observation's `error`, so the runbook never saw `UNAVAILABLE: dcgm-exporter target down` and reported healthy. Fixed, and now 2/2 correct. Separately, the transcripts did contain `FailedCreate … RuntimeClass "runc" not found` events stamped 22:53Z. Those came from runtime_class_missing run 1: the observer reads StatefulSet-level events by name, and events outlive the reset. **Reset leakage fixed** in `KubeBackend.restore_clean` (deletes gro-workloads events). Rerun = r5-leakfix, below. |
+| runtime_class_missing (2) | **(c) runbook rule text** | The rule matches the sim string `no NVIDIA driver`. Real hardware gives an unambiguous `FailedCreate … RuntimeClass "runc" not found` with phase NoPods. |
+| nccl_wrong_socket_interface (2) | **(c) observation window** (real-log property) | `no socket interface found` is absent from the whole 20/40-line tail. The tail is filled with c10d TCPStore stack frames from the peer rank. The cause appears earlier in the log, and the spec env diff (`NCCL_SOCKET_IFNAME`) shows it directly. |
+| rendezvous_port_mismatch (2), rendezvous_service_selector (2) | **(a) genuine log/event ambiguity** + (c) | Real logs are identical to N02 netpol denial: `client socket has timed out … (gro-rendezvous, 29500)`. The runbook keys on sim strings `no endpoints` / `targetPort`, which never appear in real output. Cases separate only with one extra read of `svc_rendezvous` (endpoints=0, or target_port=29501). |
+| device_plugin_zero_gpus (2, r4) | **(a) event ambiguity** + (c) | Real event `Insufficient nvidia.com/gpu` looks like W01. The runbook's G03 rule wants the sim string `allocatable nvidia.com/gpu=0`. Node allocatable=0 (get_gpu_status) separates the two. |
+| cuda_oom_batch (r4) | correct 2/2 | `out of memory` present in logs |
+
+**Honest verdict:** with the harness fix, the published fixed_runbook gets **14/24 (58%) first try on real transcripts**. None of the 10 misses comes from contamination. All 10 are rules written against simulator text that real hardware never emits. In 6 of them (N03×2 variants, G03), the logs and events are genuinely ambiguous on real hardware, and the case needs one targeted extra read. An SRE writing from the fault catalog would probably include that read. So most of the real-hardware headroom over this runbook is **brittleness to real log text, not deep diagnostic ambiguity**. The runbook was NOT edited either way. Decision needed before claiming "model beats runbook": also publish a catalog-faithful `fixed_runbook_v2` (real strings plus svc/node/spec-diff reads) as the stronger baseline, and report both.
+Artifacts: `runs/lab-2026-10-17-qualification/ambiguity-r3-harnessfix.json`, `ambiguity-r4.json`.

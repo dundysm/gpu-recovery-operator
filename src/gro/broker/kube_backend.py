@@ -440,6 +440,9 @@ class KubeAdmin(_Kube):
         # kubectl apply does not remove fields added by json patches (not in last-applied), so delete the
         # injectable objects and re-create them from the pinned manifests.
         self.k("-n", "gro-workloads", "delete", "statefulset,deployment,service,networkpolicy", "--all", "--wait=true", timeout=120)
+        # Events outlive their objects (~1h TTL) and the observer reads StatefulSet-level events by name, so a
+        # previous fault's FailedCreate leaked into the next case (ambiguity audit r3). Drop them on reset.
+        self.k("-n", "gro-workloads", "delete", "events", "--all", timeout=60)
         self.k("apply", "-k", self.MANIFEST_DIR, timeout=60)
         self.k("-n", "gro-workloads", "rollout", "status", f"statefulset/{LAB_NAMES['primary']}" if PRIMARY_KIND == "statefulset" else f"deployment/{LAB_NAMES['primary']}", "--timeout=240s", timeout=250)
         self.k("-n", "gro-neighbor", "rollout", "status", "deployment/gro-neighbor", "--timeout=240s", timeout=250)
