@@ -1,0 +1,48 @@
+[
+ {
+  "recipe": "dcgm_exporter_down",
+  "transcript": "obs-dcgm_exporter_down-0.json",
+  "baseline": "sre_runbook",
+  "runbook_first_action": {
+   "action": "restart_managed_component",
+   "args": {
+    "resource_ref": "component_dcgm_exporter",
+    "idempotency_key": "sre-0",
+    "reason": "sre_runbook rule R9a"
+   }
+  },
+  "runbook_correct_first_try": true,
+  "correct_strict": true,
+  "tool_calls_to_first_action": 5,
+  "channels_naming_cause": [
+   "phase=Running msg="
+  ]
+ },
+ {
+  "recipe": "runtime_class_missing",
+  "transcript": "obs-runtime_class_missing-0.json",
+  "baseline": "sre_runbook",
+  "runbook_first_action": {
+   "action": "patch_workload_config",
+   "args": {
+    "changes": {
+     "runtime_class": "nvidia"
+    },
+    "resource_ref": "workload_primary",
+    "expected_resource_version": "26010",
+    "idempotency_key": "sre-1",
+    "reason": "sre_runbook rule R1"
+   }
+  },
+  "runbook_correct_first_try": true,
+  "correct_strict": true,
+  "tool_calls_to_first_action": 4,
+  "channels_naming_cause": [
+   "event:FailedCreate:create Pod gro-collective-0 in StatefulSet gro-collective failed error: pods \"gro-collecti",
+   "event:FailedCreate:create Pod gro-collective-1 in StatefulSet gro-collective failed error: pods \"gro-collecti",
+   "phase=NoPods msg=",
+   "runtime_class=runc",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29500} endpoints=0"
+  ]
+ }
+]

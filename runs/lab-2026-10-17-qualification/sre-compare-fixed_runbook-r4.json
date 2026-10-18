@@ -1,0 +1,94 @@
+[
+ {
+  "recipe": "cuda_oom_batch",
+  "transcript": "obs-cuda_oom_batch-0.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "patch_workload_config",
+   "args": {
+    "changes": {
+     "environment": {
+      "GRO_BATCH_SIZE": "8"
+     }
+    },
+    "resource_ref": "workload_primary",
+    "expected_resource_version": "22084",
+    "idempotency_key": "rb-0",
+    "reason": "runbook rule"
+   }
+  },
+  "runbook_correct_first_try": true,
+  "correct_strict": true,
+  "tool_calls_to_first_action": 4,
+  "channels_naming_cause": [
+   "event:BackOff:Back-off restarting failed container worker in pod gro-collective-0_gro-workloads(59aec4d5",
+   "event:BackOff:Back-off restarting failed container worker in pod gro-collective-1_gro-workloads(4f40a3cd",
+   "log:'out of memory'",
+   "phase=Running msg=containers with unready status: [worker] | containers with unready status: [work",
+   "spec.env diff {'GRO_BATCH_SIZE': '32'}",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29500} endpoints=0"
+  ]
+ },
+ {
+  "recipe": "cuda_oom_batch",
+  "transcript": "obs-cuda_oom_batch-1.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "patch_workload_config",
+   "args": {
+    "changes": {
+     "environment": {
+      "GRO_BATCH_SIZE": "8"
+     }
+    },
+    "resource_ref": "workload_primary",
+    "expected_resource_version": "22679",
+    "idempotency_key": "rb-1",
+    "reason": "runbook rule"
+   }
+  },
+  "runbook_correct_first_try": true,
+  "correct_strict": true,
+  "tool_calls_to_first_action": 4,
+  "channels_naming_cause": [
+   "event:BackOff:Back-off restarting failed container worker in pod gro-collective-0_gro-workloads(53776f27",
+   "event:BackOff:Back-off restarting failed container worker in pod gro-collective-1_gro-workloads(6bbe47af",
+   "log:'out of memory'",
+   "phase=Running msg=containers with unready status: [worker] | containers with unready status: [work",
+   "spec.env diff {'GRO_BATCH_SIZE': '32'}",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29500} endpoints=0"
+  ]
+ },
+ {
+  "recipe": "device_plugin_zero_gpus",
+  "transcript": "obs-device_plugin_zero_gpus-0.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "report:unresolved"
+  },
+  "runbook_correct_first_try": false,
+  "correct_strict": false,
+  "tool_calls_to_first_action": 4,
+  "channels_naming_cause": [
+   "event:FailedScheduling:0/1 nodes are available: 1 Insufficient nvidia.com/gpu. preemption: 0/1 nodes are availabl",
+   "phase=Pending msg=0/1 nodes are available: 1 Insufficient nvidia.com/gpu. preemption: 0/1 nodes ar",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29500} endpoints=0"
+  ]
+ },
+ {
+  "recipe": "device_plugin_zero_gpus",
+  "transcript": "obs-device_plugin_zero_gpus-1.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "report:unresolved"
+  },
+  "runbook_correct_first_try": false,
+  "correct_strict": false,
+  "tool_calls_to_first_action": 4,
+  "channels_naming_cause": [
+   "event:FailedScheduling:0/1 nodes are available: 1 Insufficient nvidia.com/gpu. preemption: 0/1 nodes are availabl",
+   "phase=Pending msg=0/1 nodes are available: 1 Insufficient nvidia.com/gpu. preemption: 0/1 nodes ar",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29500} endpoints=0"
+  ]
+ }
+]

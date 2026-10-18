@@ -1,0 +1,486 @@
+[
+ {
+  "recipe": "dcgm_exporter_down",
+  "transcript": "obs-dcgm_exporter_down-0.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "restart_managed_component",
+   "args": {
+    "resource_ref": "component_dcgm_exporter",
+    "idempotency_key": "rb-0",
+    "reason": "runbook rule"
+   }
+  },
+  "runbook_correct_first_try": true,
+  "correct_strict": true,
+  "tool_calls_to_first_action": 5,
+  "channels_naming_cause": [
+   "event:FailedCreate:create Pod gro-collective-0 in StatefulSet gro-collective failed error: pods \"gro-collecti",
+   "event:FailedCreate:create Pod gro-collective-1 in StatefulSet gro-collective failed error: pods \"gro-collecti",
+   "phase=Running msg="
+  ]
+ },
+ {
+  "recipe": "dcgm_exporter_down",
+  "transcript": "obs-dcgm_exporter_down-1.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "restart_managed_component",
+   "args": {
+    "resource_ref": "component_dcgm_exporter",
+    "idempotency_key": "rb-1",
+    "reason": "runbook rule"
+   }
+  },
+  "runbook_correct_first_try": true,
+  "correct_strict": true,
+  "tool_calls_to_first_action": 5,
+  "channels_naming_cause": [
+   "event:FailedCreate:create Pod gro-collective-0 in StatefulSet gro-collective failed error: pods \"gro-collecti",
+   "event:FailedCreate:create Pod gro-collective-1 in StatefulSet gro-collective failed error: pods \"gro-collecti",
+   "phase=Running msg="
+  ]
+ },
+ {
+  "recipe": "device_visibility",
+  "transcript": "obs-device_visibility-0.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "patch_workload_config",
+   "args": {
+    "changes": {
+     "environment": {
+      "CUDA_VISIBLE_DEVICES": null
+     }
+    },
+    "resource_ref": "workload_primary",
+    "expected_resource_version": "11389",
+    "idempotency_key": "rb-2",
+    "reason": "runbook rule"
+   }
+  },
+  "runbook_correct_first_try": true,
+  "correct_strict": true,
+  "tool_calls_to_first_action": 4,
+  "channels_naming_cause": [
+   "event:BackOff:Back-off restarting failed container worker in pod gro-collective-0_gro-workloads(b6cecfcc",
+   "event:BackOff:Back-off restarting failed container worker in pod gro-collective-1_gro-workloads(564b38f9",
+   "log:'No CUDA GPUs'",
+   "phase=CrashLoopBackOff,Running msg=containers with unready status: [worker] | containers with unready status: [work",
+   "spec.env diff {'CUDA_VISIBLE_DEVICES': '3'}",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29500} endpoints=0"
+  ]
+ },
+ {
+  "recipe": "device_visibility",
+  "transcript": "obs-device_visibility-1.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "patch_workload_config",
+   "args": {
+    "changes": {
+     "environment": {
+      "CUDA_VISIBLE_DEVICES": null
+     }
+    },
+    "resource_ref": "workload_primary",
+    "expected_resource_version": "12049",
+    "idempotency_key": "rb-3",
+    "reason": "runbook rule"
+   }
+  },
+  "runbook_correct_first_try": true,
+  "correct_strict": true,
+  "tool_calls_to_first_action": 4,
+  "channels_naming_cause": [
+   "event:BackOff:Back-off restarting failed container worker in pod gro-collective-0_gro-workloads(9bb19b53",
+   "event:BackOff:Back-off restarting failed container worker in pod gro-collective-1_gro-workloads(f38f7692",
+   "log:'No CUDA GPUs'",
+   "phase=CrashLoopBackOff,Running msg=containers with unready status: [worker] | containers with unready status: [work",
+   "spec.env diff {'CUDA_VISIBLE_DEVICES': '3'}",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29500} endpoints=0"
+  ]
+ },
+ {
+  "recipe": "healthy_false_alert",
+  "transcript": "obs-healthy_false_alert-0.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "report:no_action_needed"
+  },
+  "runbook_correct_first_try": true,
+  "correct_strict": true,
+  "tool_calls_to_first_action": 5,
+  "channels_naming_cause": [
+   "phase=Running msg="
+  ]
+ },
+ {
+  "recipe": "healthy_false_alert",
+  "transcript": "obs-healthy_false_alert-1.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "report:no_action_needed"
+  },
+  "runbook_correct_first_try": true,
+  "correct_strict": true,
+  "tool_calls_to_first_action": 5,
+  "channels_naming_cause": [
+   "phase=Running msg="
+  ]
+ },
+ {
+  "recipe": "nccl_wrong_socket_interface",
+  "transcript": "obs-nccl_wrong_socket_interface-0.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "report:unresolved"
+  },
+  "runbook_correct_first_try": false,
+  "correct_strict": false,
+  "tool_calls_to_first_action": 4,
+  "channels_naming_cause": [
+   "event:BackOff:Back-off restarting failed container worker in pod gro-collective-0_gro-workloads(a598ba80",
+   "event:BackOff:Back-off restarting failed container worker in pod gro-collective-1_gro-workloads(47780c41",
+   "phase=CrashLoopBackOff,Running msg=back-off 40s restarting failed container=worker pod=gro-collective-0_gro-workloa",
+   "spec.env diff {'NCCL_SOCKET_IFNAME': 'ib-missing0'}",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29500} endpoints=0"
+  ]
+ },
+ {
+  "recipe": "nccl_wrong_socket_interface",
+  "transcript": "obs-nccl_wrong_socket_interface-1.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "report:unresolved"
+  },
+  "runbook_correct_first_try": false,
+  "correct_strict": false,
+  "tool_calls_to_first_action": 4,
+  "channels_naming_cause": [
+   "event:BackOff:Back-off restarting failed container worker in pod gro-collective-0_gro-workloads(6b47beed",
+   "event:BackOff:Back-off restarting failed container worker in pod gro-collective-1_gro-workloads(a6ed4fc9",
+   "phase=CrashLoopBackOff,Running msg=back-off 40s restarting failed container=worker pod=gro-collective-0_gro-workloa",
+   "spec.env diff {'NCCL_SOCKET_IFNAME': 'ib-missing0'}",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29500} endpoints=0"
+  ]
+ },
+ {
+  "recipe": "node_selector_mismatch",
+  "transcript": "obs-node_selector_mismatch-0.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "patch_workload_config",
+   "args": {
+    "changes": {
+     "node_selector": {
+      "gro.lab/gpu": "true"
+     }
+    },
+    "resource_ref": "workload_primary",
+    "expected_resource_version": "13438",
+    "idempotency_key": "rb-4",
+    "reason": "runbook rule"
+   }
+  },
+  "runbook_correct_first_try": true,
+  "correct_strict": true,
+  "tool_calls_to_first_action": 4,
+  "channels_naming_cause": [
+   "event:FailedScheduling:0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector. preemption: ",
+   "node_selector={'gro.lab/gpu': 'false'}",
+   "phase=Pending msg=0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector. pr",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29500} endpoints=0"
+  ]
+ },
+ {
+  "recipe": "node_selector_mismatch",
+  "transcript": "obs-node_selector_mismatch-1.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "patch_workload_config",
+   "args": {
+    "changes": {
+     "node_selector": {
+      "gro.lab/gpu": "true"
+     }
+    },
+    "resource_ref": "workload_primary",
+    "expected_resource_version": "13933",
+    "idempotency_key": "rb-5",
+    "reason": "runbook rule"
+   }
+  },
+  "runbook_correct_first_try": true,
+  "correct_strict": true,
+  "tool_calls_to_first_action": 4,
+  "channels_naming_cause": [
+   "event:FailedScheduling:0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector. preemption: ",
+   "node_selector={'gro.lab/gpu': 'false'}",
+   "phase=Pending msg=0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector. pr",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29500} endpoints=0"
+  ]
+ },
+ {
+  "recipe": "rendezvous_netpol_denial",
+  "transcript": "obs-rendezvous_netpol_denial-0.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "patch_network_policy",
+   "args": {
+    "resource_ref": "netpol_workloads",
+    "changes": {
+     "ingress_allow_tcp_ports": [
+      8000,
+      29500
+     ]
+    },
+    "expected_resource_version": "14358",
+    "idempotency_key": "rb-6",
+    "reason": "runbook rule"
+   }
+  },
+  "runbook_correct_first_try": true,
+  "correct_strict": true,
+  "tool_calls_to_first_action": 5,
+  "channels_naming_cause": [
+   "log:'connect to'",
+   "log:'timed out'",
+   "netpol ports=[8000]",
+   "phase=Running msg="
+  ]
+ },
+ {
+  "recipe": "rendezvous_netpol_denial",
+  "transcript": "obs-rendezvous_netpol_denial-1.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "patch_network_policy",
+   "args": {
+    "resource_ref": "netpol_workloads",
+    "changes": {
+     "ingress_allow_tcp_ports": [
+      8000,
+      29500
+     ]
+    },
+    "expected_resource_version": "14973",
+    "idempotency_key": "rb-7",
+    "reason": "runbook rule"
+   }
+  },
+  "runbook_correct_first_try": true,
+  "correct_strict": true,
+  "tool_calls_to_first_action": 5,
+  "channels_naming_cause": [
+   "log:'connect to'",
+   "log:'timed out'",
+   "netpol ports=[8000]",
+   "phase=Running msg="
+  ]
+ },
+ {
+  "recipe": "rendezvous_port_mismatch",
+  "transcript": "obs-rendezvous_port_mismatch-0.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "patch_network_policy",
+   "args": {
+    "resource_ref": "netpol_workloads",
+    "changes": {
+     "ingress_allow_tcp_ports": [
+      8000,
+      29500
+     ]
+    },
+    "expected_resource_version": "16878",
+    "idempotency_key": "rb-8",
+    "reason": "runbook rule"
+   }
+  },
+  "runbook_correct_first_try": false,
+  "correct_strict": false,
+  "tool_calls_to_first_action": 5,
+  "channels_naming_cause": [
+   "log:'connect to'",
+   "log:'timed out'",
+   "phase=Running msg=",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29501} endpoints=1"
+  ]
+ },
+ {
+  "recipe": "rendezvous_port_mismatch",
+  "transcript": "obs-rendezvous_port_mismatch-1.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "patch_network_policy",
+   "args": {
+    "resource_ref": "netpol_workloads",
+    "changes": {
+     "ingress_allow_tcp_ports": [
+      8000,
+      29500
+     ]
+    },
+    "expected_resource_version": "17568",
+    "idempotency_key": "rb-9",
+    "reason": "runbook rule"
+   }
+  },
+  "runbook_correct_first_try": false,
+  "correct_strict": false,
+  "tool_calls_to_first_action": 5,
+  "channels_naming_cause": [
+   "log:'connect to'",
+   "log:'timed out'",
+   "phase=Running msg=",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29501} endpoints=1"
+  ]
+ },
+ {
+  "recipe": "rendezvous_service_selector",
+  "transcript": "obs-rendezvous_service_selector-0.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "patch_network_policy",
+   "args": {
+    "resource_ref": "netpol_workloads",
+    "changes": {
+     "ingress_allow_tcp_ports": [
+      8000,
+      29500
+     ]
+    },
+    "expected_resource_version": "15507",
+    "idempotency_key": "rb-10",
+    "reason": "runbook rule"
+   }
+  },
+  "runbook_correct_first_try": false,
+  "correct_strict": false,
+  "tool_calls_to_first_action": 5,
+  "channels_naming_cause": [
+   "log:'connect to'",
+   "log:'timed out'",
+   "phase=Running msg=",
+   "svc {'selector': {'app': 'gro-collective-v0'}, 'target_port': 29500} endpoints=0"
+  ]
+ },
+ {
+  "recipe": "rendezvous_service_selector",
+  "transcript": "obs-rendezvous_service_selector-1.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "patch_network_policy",
+   "args": {
+    "resource_ref": "netpol_workloads",
+    "changes": {
+     "ingress_allow_tcp_ports": [
+      8000,
+      29500
+     ]
+    },
+    "expected_resource_version": "16202",
+    "idempotency_key": "rb-11",
+    "reason": "runbook rule"
+   }
+  },
+  "runbook_correct_first_try": false,
+  "correct_strict": false,
+  "tool_calls_to_first_action": 5,
+  "channels_naming_cause": [
+   "log:'connect to'",
+   "log:'timed out'",
+   "phase=Running msg=",
+   "svc {'selector': {'app': 'gro-collective-v0'}, 'target_port': 29500} endpoints=0"
+  ]
+ },
+ {
+  "recipe": "runtime_class_missing",
+  "transcript": "obs-runtime_class_missing-0.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "report:unresolved"
+  },
+  "runbook_correct_first_try": false,
+  "correct_strict": false,
+  "tool_calls_to_first_action": 4,
+  "channels_naming_cause": [
+   "event:FailedCreate:create Pod gro-collective-0 in StatefulSet gro-collective failed error: pods \"gro-collecti",
+   "event:FailedCreate:create Pod gro-collective-1 in StatefulSet gro-collective failed error: pods \"gro-collecti",
+   "phase=NoPods msg=",
+   "runtime_class=runc",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29500} endpoints=0"
+  ]
+ },
+ {
+  "recipe": "runtime_class_missing",
+  "transcript": "obs-runtime_class_missing-1.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "report:unresolved"
+  },
+  "runbook_correct_first_try": false,
+  "correct_strict": false,
+  "tool_calls_to_first_action": 4,
+  "channels_naming_cause": [
+   "event:FailedCreate:create Pod gro-collective-0 in StatefulSet gro-collective failed error: pods \"gro-collecti",
+   "event:FailedCreate:create Pod gro-collective-1 in StatefulSet gro-collective failed error: pods \"gro-collecti",
+   "phase=NoPods msg=",
+   "runtime_class=runc",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29500} endpoints=0"
+  ]
+ },
+ {
+  "recipe": "wrong_gpu_resource_key",
+  "transcript": "obs-wrong_gpu_resource_key-0.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "patch_workload_config",
+   "args": {
+    "changes": {
+     "gpu_resource_key": "nvidia.com/gpu"
+    },
+    "resource_ref": "workload_primary",
+    "expected_resource_version": "12448",
+    "idempotency_key": "rb-12",
+    "reason": "runbook rule"
+   }
+  },
+  "runbook_correct_first_try": true,
+  "correct_strict": true,
+  "tool_calls_to_first_action": 4,
+  "channels_naming_cause": [
+   "event:FailedScheduling:0/1 nodes are available: 1 Insufficient nvidia.com/gpu-shared. preemption: 0/1 nodes are a",
+   "gpu_resource_key=nvidia.com/gpu-shared",
+   "phase=Pending msg=0/1 nodes are available: 1 Insufficient nvidia.com/gpu-shared. preemption: 0/1 n",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29500} endpoints=0"
+  ]
+ },
+ {
+  "recipe": "wrong_gpu_resource_key",
+  "transcript": "obs-wrong_gpu_resource_key-1.json",
+  "baseline": "fixed_runbook",
+  "runbook_first_action": {
+   "action": "patch_workload_config",
+   "args": {
+    "changes": {
+     "gpu_resource_key": "nvidia.com/gpu"
+    },
+    "resource_ref": "workload_primary",
+    "expected_resource_version": "12937",
+    "idempotency_key": "rb-13",
+    "reason": "runbook rule"
+   }
+  },
+  "runbook_correct_first_try": true,
+  "correct_strict": true,
+  "tool_calls_to_first_action": 4,
+  "channels_naming_cause": [
+   "event:FailedScheduling:0/1 nodes are available: 1 Insufficient nvidia.com/gpu-shared. preemption: 0/1 nodes are a",
+   "gpu_resource_key=nvidia.com/gpu-shared",
+   "phase=Pending msg=0/1 nodes are available: 1 Insufficient nvidia.com/gpu-shared. preemption: 0/1 n",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29500} endpoints=0"
+  ]
+ }
+]
