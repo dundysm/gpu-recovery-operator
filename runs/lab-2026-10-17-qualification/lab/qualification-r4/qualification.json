@@ -1,0 +1,110 @@
+{
+ "started": "2026-10-17T23:21:26.718Z",
+ "profile": "lab-single",
+ "repeats": 2,
+ "recipes": {
+  "cuda_oom_batch": {
+   "qualified": true,
+   "case_id": "train-cuda_oom_batch-v0",
+   "runs": [
+    {
+     "episode_id": "ep_b488516681327ca4",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.240:8000, code 502: 502 Bad Gateway",
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.240:8000, code 502: 502 Bad Gateway",
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: EOF"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 349.9
+    },
+    {
+     "episode_id": "ep_396ff82bbc48904d",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.246:8000, code 502: 502 Bad Gateway",
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: proxy error from 127.0.0.1:6443 while dialing 10.42.0.246:8000, code 502: 502 Bad Gateway",
+      "witness unavailable: Error from server (ServiceUnavailable): error trying to reach service: EOF"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 356.0
+    }
+   ],
+   "notes": "Lab workload sizes memory as batch*GRO_GB_PER_BATCH; calibrate so the clean batch fits and the injected one OOMs."
+  },
+  "device_plugin_zero_gpus": {
+   "qualified": true,
+   "case_id": "train-device_plugin_zero_gpus-v0",
+   "runs": [
+    {
+     "episode_id": "ep_35254ebeae8c04de",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (BadRequest): address not allowed",
+      "witness unavailable: Error from server (BadRequest): address not allowed",
+      "witness unavailable: Error from server (BadRequest): address not allowed"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 345.9
+    },
+    {
+     "episode_id": "ep_c767b28a78bacade",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "witness unavailable: Error from server (BadRequest): address not allowed",
+      "witness unavailable: Error from server (BadRequest): address not allowed",
+      "witness unavailable: Error from server (BadRequest): address not allowed"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": true,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 355.8
+    }
+   ],
+   "notes": "Spec 9.2: an unknown label value is NOT a valid fault. Lab config 'broken-zero' must be a real ConfigMap entry that changes plugin behavior (e.g. resource rename); qualify on device-plugin v0.20.1 before use."
+  }
+ },
+ "finished": "2026-10-17T23:44:54.368Z"
+}

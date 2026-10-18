@@ -68,14 +68,14 @@ Round 2 was invalid: the positive-effect check ran 0.4 s after injection on term
 | Recipe | Result | Notes |
 |---|---|---|
 | N01 nccl_wrong_socket_interface | QUALIFIED 2/2 (r3) | ranks crash-loop on `Bootstrap : no socket interface found` |
-| G01 cuda_oom_batch | r3 FAILED 2/2 → round 4 | lab copy predated the GRO_GB_PER_BATCH=4 fix (6cec06e); re-synced |
+| G01 cuda_oom_batch | QUALIFIED 2/2 (r4) | r3 failed (stale lab copy); r4 with GRO_GB_PER_BATCH fix (6cec06e): real CUDA OOM, all compute checks fail, reset clean |
 | G02 device_visibility | QUALIFIED 2/2 (r3) | `No CUDA GPUs` crash loop |
 | W01 wrong_gpu_resource_key | QUALIFIED 2/2 (r3) | pods Pending, `Insufficient nvidia.com/gpu-shared` |
 | W02 node_selector_mismatch | QUALIFIED 2/2 (r3) | pods Pending |
 | N02 rendezvous_netpol_denial | QUALIFIED 2/2 (r3) | needs a rank restart after the policy change |
 | N03 rendezvous_service_selector | QUALIFIED 2/2 (r3) | rendezvous connect timeouts |
 | N03 rendezvous_port_mismatch | QUALIFIED 2/2 (r3) | rendezvous connect timeouts |
-| G03 device_plugin_zero_gpus | r3 FAILED 2/2 → round 4 | device-plugin v0.20.1 **ignored** the `resources.gpus[].name` rename; node kept `nvidia.com/gpu: 2`. Fixed in 4feb994: `broken-zero` now uses time-slicing `renameByDefault` (verified by hand: `nvidia.com/gpu: 0`, `nvidia.com/gpu.shared: 4`), and the injector waits for allocatable to flip |
+| G03 device_plugin_zero_gpus | QUALIFIED 2/2 (r4) | r3 failed:  device-plugin v0.20.1 **ignored** the `resources.gpus[].name` rename; node kept `nvidia.com/gpu: 2`. Fixed in 4feb994: `broken-zero` now uses time-slicing `renameByDefault` (verified by hand: `nvidia.com/gpu: 0`, `nvidia.com/gpu.shared: 4`), and the injector waits for allocatable to flip |
 | W03 runtime_class_missing | QUALIFIED 2/2 (r3) | StatefulSet `FailedCreate` (no pods) |
 | O01 dcgm_exporter_down | QUALIFIED 2/2 (r3) | telemetry missing, compute healthy |
 | H01 healthy_false_alert | QUALIFIED 2/2 (r3) | healthy, no action |
