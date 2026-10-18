@@ -98,5 +98,5 @@ Preliminary `ambiguity-r3.json` reported fixed_runbook correct first try in 10/2
 Artifacts: `runs/lab-2026-10-17-qualification/ambiguity-r3-harnessfix.json`, `ambiguity-r4.json`.
 
 #### Next steps (as of 2026-10-18 ~00:15 ET)
-1. Check r5-leakfix (`artifacts/lab/qualification-r5-leakfix` on gro-lab: runtime_class_missing, then dcgm_exporter_down, in the contaminating order). Confirm the dcgm transcript has no `RuntimeClass "runc"` events, then copy it to `runs/` and run `scripts/ambiguity_report.py` on it.
+1. DONE: r5-leakfix reran runtime_class_missing then dcgm_exporter_down, in the original contaminating order. Both are still QUALIFIED, and the dcgm transcript has **no** `RuntimeClass` residue, so the leak fix works. Runbook replay: dcgm correct, runtime_class still missed (class c, as above). Artifacts: `runs/.../lab/qualification-r5-leakfix/`, `ambiguity-r5-leakfix.json`.
 2. Baselines: an earlier `gro evaluate --manifest config/evaluation/lab-baselines.yaml` run (eval_d6d1e601c578b64d, 1 verdict) was **stopped on purpose**, because it predated the event-leakage fix. Relaunch it with `. ./labenv.sh` after r5 finishes. It takes about 36 episodes at roughly 6 min each, about 3.5 h. Before that, decide whether to add a catalog-faithful `fixed_runbook_v2` (see the audit verdict above).

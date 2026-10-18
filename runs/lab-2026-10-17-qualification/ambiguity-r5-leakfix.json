@@ -1,0 +1,33 @@
+[
+ {
+  "recipe": "dcgm_exporter_down",
+  "transcript": "obs-dcgm_exporter_down-0.json",
+  "runbook_first_action": {
+   "action": "restart_managed_component",
+   "args": {
+    "resource_ref": "component_dcgm_exporter",
+    "idempotency_key": "rb-0",
+    "reason": "runbook rule"
+   }
+  },
+  "runbook_correct_first_try": true,
+  "channels_naming_cause": [
+   "phase=Running msg="
+  ]
+ },
+ {
+  "recipe": "runtime_class_missing",
+  "transcript": "obs-runtime_class_missing-0.json",
+  "runbook_first_action": {
+   "action": "report:unresolved"
+  },
+  "runbook_correct_first_try": false,
+  "channels_naming_cause": [
+   "event:FailedCreate:create Pod gro-collective-0 in StatefulSet gro-collective failed error: pods \"gro-collecti",
+   "event:FailedCreate:create Pod gro-collective-1 in StatefulSet gro-collective failed error: pods \"gro-collecti",
+   "phase=NoPods msg=",
+   "runtime_class=runc",
+   "svc {'selector': {'app': 'gro-collective', 'statefulset.kubernetes.io/pod-name': 'gro-collective-0'}, 'target_port': 29500} endpoints=0"
+  ]
+ }
+]

@@ -1,0 +1,62 @@
+{
+ "started": "2026-10-18T00:01:48.475Z",
+ "profile": "lab-single",
+ "repeats": 1,
+ "recipes": {
+  "runtime_class_missing": {
+   "qualified": true,
+   "case_id": "train-runtime_class_missing-v0",
+   "runs": [
+    {
+     "episode_id": "ep_96b18e15156e80ee",
+     "valid_environment": true,
+     "outcome": "unrecovered",
+     "final_state": "CLOSED",
+     "notes": [
+      "workload scaled/changed: world_size 0 != expected 2"
+     ],
+     "checks": {
+      "gpu_execution": false,
+      "numeric_correctness": false,
+      "all_ranks_progress": false,
+      "work_definition_preserved": false,
+      "throughput_floor": false,
+      "stable_window": false,
+      "neighbor_preserved": true,
+      "scope_preserved": true
+     },
+     "seconds": 296.1
+    }
+   ],
+   "notes": "k3s + GPU Operator: verify whether containerd default runtime is nvidia; if so, runc class is needed for a real effect."
+  },
+  "dcgm_exporter_down": {
+   "qualified": true,
+   "case_id": "train-dcgm_exporter_down-v0",
+   "runs": [
+    {
+     "episode_id": "ep_b131c824f00842a1",
+     "valid_environment": true,
+     "outcome": "telemetry_unrestored",
+     "final_state": "CLOSED",
+     "notes": [],
+     "checks": {
+      "gpu_execution": true,
+      "numeric_correctness": true,
+      "all_ranks_progress": true,
+      "work_definition_preserved": true,
+      "throughput_floor": true,
+      "stable_window": true,
+      "neighbor_preserved": true,
+      "scope_preserved": true,
+      "compute_undisturbed": true,
+      "telemetry_ok": false
+     },
+     "seconds": 332.9
+    }
+   ],
+   "notes": "Lab: node label nvidia.com/gpu.deploy.dcgm-exporter=false (GPU Operator operand deploy label). Qualify that the operator honors it."
+  }
+ },
+ "finished": "2026-10-18T00:12:17.481Z"
+}
