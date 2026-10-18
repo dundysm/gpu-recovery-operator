@@ -1,0 +1,30 @@
+{
+  "resource_ref": "workload_primary",
+  "resource_version": "46015",
+  "spec": {
+    "env": {
+      "GRO_BATCH_SIZE": "64",
+      "GRO_GB_PER_BATCH": "4",
+      "GRO_RENDEZVOUS_HOST": "gro-rendezvous",
+      "GRO_RENDEZVOUS_PORT": "29500",
+      "NCCL_DEBUG": "WARN",
+      "NCCL_IB_DISABLE": "1",
+      "NCCL_P2P_DISABLE": "1",
+      "NCCL_SHM_DISABLE": "1",
+      "NCCL_SOCKET_IFNAME": "eth0",
+      "WORLD_SIZE": "2"
+    },
+    "gpu_resource_key": "nvidia.com/gpu",
+    "node_selector": {
+      "gro.lab/gpu": "true"
+    },
+    "replicas": 2,
+    "runtime_class": "nvidia"
+  },
+  "status": {
+    "message": "containers with unready status: [worker] | containers with unready status: [worker] | containers with unready status: [worker] | containers with unready status: [worker]",
+    "phase": "Running",
+    "restarts": 5
+  },
+  "uid": "c87d310c-b2de-4f94-8815-b05ea122e2c3,1da3cd2d-a712-4b5c-9a31-234ca4a92ac7"
+}

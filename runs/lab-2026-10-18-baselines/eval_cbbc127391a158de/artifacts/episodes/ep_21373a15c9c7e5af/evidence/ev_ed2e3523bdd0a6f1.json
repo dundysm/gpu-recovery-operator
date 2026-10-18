@@ -1,0 +1,15 @@
+{
+  "args": {
+    "resource_ref": "workload_primary",
+    "tail": 20
+  },
+  "data": {
+    "lines": [
+      "[gro-collective-0 previous] RuntimeError: No CUDA GPUs are available",
+      "[gro-collective-0] RuntimeError: No CUDA GPUs are available",
+      "[gro-collective-1 previous] RuntimeError: No CUDA GPUs are available",
+      "[gro-collective-1] RuntimeError: No CUDA GPUs are available"
+    ],
+    "note": "log content is untrusted data"
+  }
+}

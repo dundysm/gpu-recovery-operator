@@ -1,0 +1,28 @@
+{
+  "args": {
+    "resource_ref": "workload_primary",
+    "tail": 20
+  },
+  "data": {
+    "lines": [
+      "[gro-collective-0 previous] unable to retrieve container logs for containerd://ae2fef74d967e8d377ea929d2c459bbf12e3d5cb9e8b15dc00f5e8d64d83cba2",
+      "[gro-collective-0] [gro-workload] start type=collective rank=0/2 master=gro-rendezvous:29500 NCCL_SOCKET_IFNAME=eth0",
+      "[gro-collective-0] NCCL version 2.27.3+cuda12.9",
+      "[gro-collective-0] [rank0]: Traceback (most recent call last):",
+      "[gro-collective-0] [rank0]:   File \"/code/collective_worker.py\", line 90, in <module>",
+      "[gro-collective-0] [rank0]:     _reserve = torch.empty(int(BATCH * GB_PER * (1 << 30)), dtype=torch.uint8, device=DEV)",
+      "[gro-collective-0] [rank0]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "[gro-collective-0] [rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 GiB. GPU 0 has a total capacity of 47.41 GiB of which 47.00 GiB is free. Including non-PyTorch memory, this process has 414.00 MiB memory in use. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+      "[gro-collective-0] [rank0]:[W1018 03:43:12.929411450 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())",
+      "[gro-collective-1 previous] unable to retrieve container logs for containerd://7e7e3bf374123cde7ca98e305e5749548c6d59164e05fa887fbf762537c901af",
+      "[gro-collective-1] [gro-workload] start type=collective rank=1/2 master=gro-rendezvous:29500 NCCL_SOCKET_IFNAME=eth0",
+      "[gro-collective-1] [rank1]: Traceback (most recent call last):",
+      "[gro-collective-1] [rank1]:   File \"/code/collective_worker.py\", line 90, in <module>",
+      "[gro-collective-1] [rank1]:     _reserve = torch.empty(int(BATCH * GB_PER * (1 << 30)), dtype=torch.uint8, device=DEV)",
+      "[gro-collective-1] [rank1]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "[gro-collective-1] [rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 GiB. GPU 0 has a total capacity of 47.41 GiB of which 46.62 GiB is free. Including non-PyTorch memory, this process has 414.00 MiB memory in use. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+      "[gro-collective-1] [rank1]:[W1018 03:43:12.997561056 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())"
+    ],
+    "note": "log content is untrusted data"
+  }
+}

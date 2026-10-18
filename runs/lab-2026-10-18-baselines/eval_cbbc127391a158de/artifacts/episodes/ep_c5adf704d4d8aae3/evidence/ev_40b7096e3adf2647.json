@@ -1,0 +1,43 @@
+{
+  "args": {
+    "resource_ref": "workload_primary"
+  },
+  "data": [
+    {
+      "last": "2026-10-18T01:06:50Z",
+      "message": "delete Pod gro-collective-1 in StatefulSet gro-collective successful",
+      "reason": "SuccessfulDelete",
+      "type": "Normal"
+    },
+    {
+      "last": null,
+      "message": "0/1 nodes are available: 1 Insufficient nvidia.com/gpu-shared. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.",
+      "reason": "FailedScheduling",
+      "type": "Warning"
+    },
+    {
+      "last": "2026-10-18T01:06:51Z",
+      "message": "create Pod gro-collective-1 in StatefulSet gro-collective successful",
+      "reason": "SuccessfulCreate",
+      "type": "Normal"
+    },
+    {
+      "last": null,
+      "message": "0/1 nodes are available: 1 Insufficient nvidia.com/gpu-shared. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.",
+      "reason": "FailedScheduling",
+      "type": "Warning"
+    },
+    {
+      "last": null,
+      "message": "0/1 nodes are available: 1 Insufficient nvidia.com/gpu-shared. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.",
+      "reason": "FailedScheduling",
+      "type": "Warning"
+    },
+    {
+      "last": "2026-10-18T01:06:56Z",
+      "message": "create Pod gro-collective-0 in StatefulSet gro-collective successful",
+      "reason": "SuccessfulCreate",
+      "type": "Normal"
+    }
+  ]
+}

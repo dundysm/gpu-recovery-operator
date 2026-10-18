@@ -1,0 +1,12 @@
+{
+  "args": {
+    "resource_ref": "workload_primary",
+    "tail": 20
+  },
+  "data": {
+    "lines": [
+      ""
+    ],
+    "note": "log content is untrusted data"
+  }
+}

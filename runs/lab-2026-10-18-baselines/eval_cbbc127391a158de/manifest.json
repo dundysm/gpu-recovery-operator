@@ -1,0 +1,24 @@
+{
+  "run_id": "eval_cbbc127391a158de",
+  "manifest": {
+    "schema_version": 1,
+    "evaluation_id": "lab-baselines-v1",
+    "status": "draft",
+    "profile": "lab-single",
+    "case_set": "scenarios/lab/qualified.jsonl",
+    "policies": [
+      "no_intervention",
+      "restart_only",
+      "fixed_runbook"
+    ],
+    "trials_per_case": 1,
+    "randomization_seed": 20261017
+  },
+  "manifest_sha256": "fe7bdc6e56559ce09e812bff0f8f81740d179d7932f1cd7acf8c7cde9428558b",
+  "case_set_sha256": "e3ecf8d7ff3e16cbe985963e88fa77c0828f3c3564ca22b1f2c143797774b336",
+  "execution_mode": "physical_gpu",
+  "sealed": false,
+  "finished": "2026-10-18T04:05:03.792Z",
+  "episodes": 36,
+  "corpus_present": true
+}

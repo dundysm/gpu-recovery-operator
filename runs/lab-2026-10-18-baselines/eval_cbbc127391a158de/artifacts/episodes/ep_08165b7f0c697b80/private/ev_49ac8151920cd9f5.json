@@ -1,0 +1,21 @@
+{
+  "applied": [
+    {
+      "op": "set_netpol_ports",
+      "recipe": "rendezvous_netpol_denial",
+      "result": {
+        "applied": "set_netpol_ports"
+      }
+    },
+    {
+      "op": "restart_workload_admin",
+      "recipe": "rendezvous_netpol_denial",
+      "result": {
+        "applied": "restart_workload_admin"
+      }
+    }
+  ],
+  "settle": {
+    "settled_after_s": 63.3
+  }
+}

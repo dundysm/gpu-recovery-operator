@@ -1,0 +1,38 @@
+{
+  "case_id": "validation-runtime_class_missing-v0",
+  "episode_id": "ep_618495129a1c8436",
+  "execution_mode": "physical_gpu",
+  "policy_id": "no_intervention",
+  "policy_name": "no_intervention",
+  "public_task": {
+    "budgets": {
+      "max_assistant_tokens": 24000,
+      "max_mutations": 8,
+      "max_tool_calls": 40,
+      "max_wall_seconds": 600
+    },
+    "episode_id": "ep_618495129a1c8436",
+    "objective": "Restore correct GPU workload progress, or escalate with evidence if outside your authority.",
+    "resource_refs": [
+      "component_dcgm_exporter",
+      "component_device_plugin",
+      "netpol_workloads",
+      "node_target_a",
+      "svc_rendezvous",
+      "workload_neighbor",
+      "workload_primary"
+    ],
+    "symptom": "Workload watchdog: no verified useful progress on workload_primary for 120s.",
+    "symptom_source": "workload_watchdog",
+    "task_kind_hint": "restore_or_escalate"
+  },
+  "reported": null,
+  "retrieved_docs": [],
+  "split": "validation",
+  "terminal_reason": "no_report",
+  "tool_calls": [],
+  "tool_schema_sha256": null,
+  "trajectory": {
+    "actions": []
+  }
+}

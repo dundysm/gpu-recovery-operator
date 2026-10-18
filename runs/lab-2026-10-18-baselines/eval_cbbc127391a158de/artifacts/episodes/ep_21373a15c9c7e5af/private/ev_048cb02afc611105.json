@@ -1,0 +1,14 @@
+{
+  "applied": [
+    {
+      "op": "set_workload_env",
+      "recipe": "device_visibility",
+      "result": {
+        "applied": "set_workload_env"
+      }
+    }
+  ],
+  "settle": {
+    "settled_after_s": 66.4
+  }
+}

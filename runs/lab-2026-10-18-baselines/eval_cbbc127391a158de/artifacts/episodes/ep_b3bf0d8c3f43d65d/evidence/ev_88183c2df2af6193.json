@@ -1,0 +1,30 @@
+{
+  "resource_ref": "workload_primary",
+  "resource_version": "37402",
+  "spec": {
+    "env": {
+      "GRO_BATCH_SIZE": "8",
+      "GRO_GB_PER_BATCH": "4",
+      "GRO_RENDEZVOUS_HOST": "gro-rendezvous",
+      "GRO_RENDEZVOUS_PORT": "29500",
+      "NCCL_DEBUG": "WARN",
+      "NCCL_IB_DISABLE": "1",
+      "NCCL_P2P_DISABLE": "1",
+      "NCCL_SHM_DISABLE": "1",
+      "NCCL_SOCKET_IFNAME": "eth0",
+      "WORLD_SIZE": "2"
+    },
+    "gpu_resource_key": "nvidia.com/gpu",
+    "node_selector": {
+      "gro.lab/gpu": "true"
+    },
+    "replicas": 2,
+    "runtime_class": "nvidia"
+  },
+  "status": {
+    "message": "",
+    "phase": "NoPods",
+    "restarts": 0
+  },
+  "uid": ""
+}

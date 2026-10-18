@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "all_ranks_progress": true,
+    "gpu_execution": true,
+    "numeric_correctness": true,
+    "stable_window": true,
+    "throughput_floor": true,
+    "work_definition_preserved": true
+  },
+  "neighbor_rate": 878.7872492260398,
+  "rate": 187.10062078475954
+}

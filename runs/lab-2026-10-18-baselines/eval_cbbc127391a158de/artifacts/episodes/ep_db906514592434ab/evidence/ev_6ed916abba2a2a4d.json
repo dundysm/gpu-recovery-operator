@@ -1,0 +1,30 @@
+{
+  "resource_ref": "workload_primary",
+  "resource_version": "46526",
+  "spec": {
+    "env": {
+      "GRO_BATCH_SIZE": "8",
+      "GRO_GB_PER_BATCH": "4",
+      "GRO_RENDEZVOUS_HOST": "gro-rendezvous",
+      "GRO_RENDEZVOUS_PORT": "29500",
+      "NCCL_DEBUG": "WARN",
+      "NCCL_IB_DISABLE": "1",
+      "NCCL_P2P_DISABLE": "1",
+      "NCCL_SHM_DISABLE": "1",
+      "NCCL_SOCKET_IFNAME": "eth0",
+      "WORLD_SIZE": "2"
+    },
+    "gpu_resource_key": "nvidia.com/gpu",
+    "node_selector": {
+      "gro.lab/gpu": "true"
+    },
+    "replicas": 2,
+    "runtime_class": "nvidia"
+  },
+  "status": {
+    "message": "0/1 nodes are available: 1 Insufficient nvidia.com/gpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod. | 0/1 nodes are available: 1 Insufficient nvidia.com/gpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.",
+    "phase": "Pending",
+    "restarts": 0
+  },
+  "uid": "7bbed9ac-dfa5-48d4-b669-c9cbb0888a82,d6abbd12-07c6-4616-86be-350c6b1cb0e1"
+}

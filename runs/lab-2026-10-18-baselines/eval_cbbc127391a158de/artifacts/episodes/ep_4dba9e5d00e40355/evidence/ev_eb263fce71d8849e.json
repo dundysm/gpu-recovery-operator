@@ -1,0 +1,37 @@
+{
+  "args": {
+    "resource_ref": "workload_primary"
+  },
+  "data": [
+    {
+      "last": "2026-10-18T02:42:56Z",
+      "message": "create Pod gro-collective-0 in StatefulSet gro-collective successful",
+      "reason": "SuccessfulCreate",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T02:42:56Z",
+      "message": "create Pod gro-collective-1 in StatefulSet gro-collective successful",
+      "reason": "SuccessfulCreate",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T02:44:16Z",
+      "message": "delete Pod gro-collective-1 in StatefulSet gro-collective successful",
+      "reason": "SuccessfulDelete",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T02:44:23Z",
+      "message": "create Pod gro-collective-1 in StatefulSet gro-collective failed error: pods \"gro-collective-1\" is forbidden: pod rejected: RuntimeClass \"runc\" not found",
+      "reason": "FailedCreate",
+      "type": "Warning"
+    },
+    {
+      "last": "2026-10-18T02:44:43Z",
+      "message": "create Pod gro-collective-0 in StatefulSet gro-collective failed error: pods \"gro-collective-0\" is forbidden: pod rejected: RuntimeClass \"runc\" not found",
+      "reason": "FailedCreate",
+      "type": "Warning"
+    }
+  ]
+}

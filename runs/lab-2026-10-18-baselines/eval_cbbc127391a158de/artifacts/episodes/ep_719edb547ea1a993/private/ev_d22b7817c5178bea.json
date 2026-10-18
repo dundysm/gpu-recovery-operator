@@ -1,0 +1,14 @@
+{
+  "applied": [
+    {
+      "op": "set_workload_field",
+      "recipe": "node_selector_mismatch",
+      "result": {
+        "applied": "set_workload_field"
+      }
+    }
+  ],
+  "settle": {
+    "settled_after_s": 66.4
+  }
+}

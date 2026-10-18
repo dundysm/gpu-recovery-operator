@@ -1,0 +1,18 @@
+{
+  "args": {
+    "resource_ref": "netpol_workloads"
+  },
+  "data": {
+    "resource_ref": "netpol_workloads",
+    "resource_version": "39580",
+    "spec": {
+      "fixed_peer_rules": [
+        "32768-60999 from [{'podSelector': {'matchLabels': {'app': 'gro-collective'}}}]"
+      ],
+      "ingress_allow_tcp_ports": [
+        8000,
+        29500
+      ]
+    }
+  }
+}

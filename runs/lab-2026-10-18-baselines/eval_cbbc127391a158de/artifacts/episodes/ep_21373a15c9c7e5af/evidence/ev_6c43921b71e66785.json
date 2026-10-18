@@ -1,0 +1,37 @@
+{
+  "args": {
+    "resource_ref": "workload_primary"
+  },
+  "data": [
+    {
+      "last": "2026-10-18T00:37:52Z",
+      "message": "delete Pod gro-collective-1 in StatefulSet gro-collective successful",
+      "reason": "SuccessfulDelete",
+      "type": "Normal"
+    },
+    {
+      "last": null,
+      "message": "Successfully assigned gro-workloads/gro-collective-0 to brev-750aawr7y",
+      "reason": "Scheduled",
+      "type": "Normal"
+    },
+    {
+      "last": null,
+      "message": "Successfully assigned gro-workloads/gro-collective-1 to brev-750aawr7y",
+      "reason": "Scheduled",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T00:37:53Z",
+      "message": "create Pod gro-collective-0 in StatefulSet gro-collective successful",
+      "reason": "SuccessfulCreate",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T00:37:53Z",
+      "message": "create Pod gro-collective-1 in StatefulSet gro-collective successful",
+      "reason": "SuccessfulCreate",
+      "type": "Normal"
+    }
+  ]
+}

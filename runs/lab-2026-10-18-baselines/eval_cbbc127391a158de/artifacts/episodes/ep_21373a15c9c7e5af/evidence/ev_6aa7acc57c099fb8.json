@@ -1,0 +1,31 @@
+{
+  "resource_ref": "workload_primary",
+  "resource_version": "29472",
+  "spec": {
+    "env": {
+      "CUDA_VISIBLE_DEVICES": "GPU-00000000",
+      "GRO_BATCH_SIZE": "8",
+      "GRO_GB_PER_BATCH": "4",
+      "GRO_RENDEZVOUS_HOST": "gro-rendezvous",
+      "GRO_RENDEZVOUS_PORT": "29500",
+      "NCCL_DEBUG": "WARN",
+      "NCCL_IB_DISABLE": "1",
+      "NCCL_P2P_DISABLE": "1",
+      "NCCL_SHM_DISABLE": "1",
+      "NCCL_SOCKET_IFNAME": "eth0",
+      "WORLD_SIZE": "2"
+    },
+    "gpu_resource_key": "nvidia.com/gpu",
+    "node_selector": {
+      "gro.lab/gpu": "true"
+    },
+    "replicas": 2,
+    "runtime_class": "nvidia"
+  },
+  "status": {
+    "message": "back-off 1m20s restarting failed container=worker pod=gro-collective-0_gro-workloads(ac8246a8-afe8-4068-b07d-fec8a01412dc) | containers with unready status: [worker] | containers with unready status: [worker] | back-off 1m20s restarting failed container=worker pod=gro-collective-1_gro-workloads(32d07a35-f0b8-4195-872a-74310ebe37b5) | containers with unready status: [worker] | containers with unrea",
+    "phase": "CrashLoopBackOff,Running",
+    "restarts": 8
+  },
+  "uid": "ac8246a8-afe8-4068-b07d-fec8a01412dc,32d07a35-f0b8-4195-872a-74310ebe37b5"
+}

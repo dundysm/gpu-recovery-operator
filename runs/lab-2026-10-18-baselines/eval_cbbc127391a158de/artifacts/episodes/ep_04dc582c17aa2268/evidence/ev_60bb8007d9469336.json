@@ -1,0 +1,67 @@
+{
+  "args": {
+    "resource_ref": "workload_primary"
+  },
+  "data": [
+    {
+      "last": null,
+      "message": "Successfully assigned gro-workloads/gro-collective-1 to brev-750aawr7y",
+      "reason": "Scheduled",
+      "type": "Normal"
+    },
+    {
+      "last": null,
+      "message": "Successfully assigned gro-workloads/gro-collective-0 to brev-750aawr7y",
+      "reason": "Scheduled",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T02:29:40Z",
+      "message": "create Pod gro-collective-0 in StatefulSet gro-collective successful",
+      "reason": "SuccessfulCreate",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T02:29:40Z",
+      "message": "create Pod gro-collective-1 in StatefulSet gro-collective successful",
+      "reason": "SuccessfulCreate",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T02:29:41Z",
+      "message": "Container image \"pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime\" already present on machine",
+      "reason": "Pulled",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T02:29:41Z",
+      "message": "Created container: worker",
+      "reason": "Created",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T02:29:41Z",
+      "message": "Started container worker",
+      "reason": "Started",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T02:29:41Z",
+      "message": "Container image \"pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime\" already present on machine",
+      "reason": "Pulled",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T02:29:41Z",
+      "message": "Created container: worker",
+      "reason": "Created",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T02:29:41Z",
+      "message": "Started container worker",
+      "reason": "Started",
+      "type": "Normal"
+    }
+  ]
+}

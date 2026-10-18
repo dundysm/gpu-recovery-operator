@@ -1,0 +1,14 @@
+{
+  "applied": [
+    {
+      "op": "dcgm_down",
+      "recipe": "dcgm_exporter_down",
+      "result": {
+        "applied": "dcgm_down"
+      }
+    }
+  ],
+  "settle": {
+    "settled_after_s": 60.1
+  }
+}

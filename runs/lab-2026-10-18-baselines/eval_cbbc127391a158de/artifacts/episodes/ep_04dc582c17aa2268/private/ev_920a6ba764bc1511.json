@@ -1,0 +1,21 @@
+{
+  "applied": [
+    {
+      "op": "set_service",
+      "recipe": "rendezvous_port_mismatch",
+      "result": {
+        "applied": "set_service"
+      }
+    },
+    {
+      "op": "restart_workload_admin",
+      "recipe": "rendezvous_port_mismatch",
+      "result": {
+        "applied": "restart_workload_admin"
+      }
+    }
+  ],
+  "settle": {
+    "settled_after_s": 63.3
+  }
+}

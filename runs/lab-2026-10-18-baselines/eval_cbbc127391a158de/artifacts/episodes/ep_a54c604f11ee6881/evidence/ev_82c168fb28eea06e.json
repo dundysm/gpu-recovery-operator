@@ -1,0 +1,8 @@
+{
+  "resource_ref": "component_dcgm_exporter",
+  "resource_version": "41453",
+  "status": {
+    "desired": 1,
+    "ready": 0
+  }
+}

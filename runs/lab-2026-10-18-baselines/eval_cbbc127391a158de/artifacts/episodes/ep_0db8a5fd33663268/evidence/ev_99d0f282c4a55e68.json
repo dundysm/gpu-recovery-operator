@@ -1,0 +1,13 @@
+{
+  "args": {
+    "resource_ref": "workload_primary",
+    "series": "DCGM_FI_DEV_GPU_UTIL"
+  },
+  "data": {
+    "samples": [
+      "DCGM_FI_DEV_GPU_UTIL{gpu=\"1\",UUID=\"GPU-45b565ff-0f12-e1ce-2e40-4867f83204c8\",pci_bus_id=\"00000000:00:08.0\",device=\"nvidia1\",modelName=\"NVIDIA RTX A6000\",hostname=\"brev-750aawr7y\",DCGM_FI_DRIVER_VERSION=\"570.195.03\",container=\"worker\",namespace=\"gro-workloads\",pod=\"gro-collective-0\"} 100",
+      "DCGM_FI_DEV_GPU_UTIL{gpu=\"0\",UUID=\"GPU-bad96e2a-9a1c-d501-caa6-bafbd3180465\",pci_bus_id=\"00000000:00:07.0\",device=\"nvidia0\",modelName=\"NVIDIA RTX A6000\",hostname=\"brev-750aawr7y\",DCGM_FI_DRIVER_VERSION=\"570.195.03\",container=\"worker\",namespace=\"gro-workloads\",pod=\"gro-collective-1\"} 100"
+    ],
+    "series": "DCGM_FI_DEV_GPU_UTIL"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "args": {
+    "resource_ref": "workload_primary",
+    "tail": 20
+  },
+  "data": {
+    "lines": [
+      "orch/lib/libc10.so)",
+      "[gro-collective-0] frame #1: <unknown function> + 0x5d694d1 (0x71360bdae4d1 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+      "[gro-collective-0] frame #2: <unknown function> + 0x1369132 (0x7136073ae132 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+      "[gro-collective-0] frame #3: <unknown function> + 0x5ddddeb (0x71360be22deb in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+      "[gro-collective-0] frame #4: <unknown function> + 0x5dddf8b (0x71360be22f8b in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+      "[gro-collective-0] frame #5: <unknown function> + 0x5dde324 (0x71360be23324 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+      "[gro-collective-0] frame #6: <unknown function> + 0x5d61dc3 (0x71360bda6dc3 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+      "[gro-collective-0] frame #7: c10d::TCPStore::TCPStore(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, c10d::TCPStoreOptions const&) + 0x41d (0x71360bdad7cd in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+      "[gro-collective-0] frame #8: <unknown function> + 0xc16635 (0x71361b113635 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_python.so)",
+      "[gro-collective-0] frame #9: <unknown function> + 0xc50bd6 (0x71361b14dbd6 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_python.so)",
+      "[gro-collective-0] frame #10: <unknown function> + 0x3838b0 (0x71361a8808b0 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_python.so)",
+      "[gro-collective-0] <omitting python frames>",
+      "[gro-collective-0] frame #17: <unknown function> + 0x3825db (0x71361a87f5db in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_python.so)",
+      "[gro-collective-0] frame #39: <unknown function> + 0x29d90 (0x713629402d90 in /lib/x86_64-linux-gnu/libc.so.6)",
+      "[gro-collective-0] frame #40: __libc_start_main + 0x80 (0x713629402e40 in /lib/x86_64-linux-gnu/libc.so.6)",
+      "[gro-collective-0] ",
+      "[gro-collective-1 previous] ",
+      "[gro-collective-1 previous] Traceback (most recent call last):",
+      "[gro-collective-1 previous]   File \"/code/collective_worker.py\", line 83, in <module>",
+      "[gro-collective-1 previous]     dist.init_process_group(\"nccl\", rank=RANK, world_size=WORLD, timeout=timedelta(seconds=int(os.environ.get(\"GRO_NCCL_TIMEOUT\", \"120\"))))",
+      "[gro-collective-1 previous]   File \"/opt/conda/lib/python3.11/site-packages/torch/distributed/c10d_logger.py\", line 81, in wrapper",
+      "[gro-collective-1 previous]     return func(*args, **kwargs)",
+      "[gro-collective-1 previous]            ^^^^^^^^^^^^^^^^^^^^^",
+      "[gro-collective-1 previous]   File \"/opt/conda/lib/python3.11/site-packages/torch/distributed/c10d_logger.py\", line 95, in wrapper",
+      "[gro-collective-1 previous]     func_return = func(*args, **kwargs)",
+      "[gro-collective-1 previous]                   ^^^^^^^^^^^^^^^^^^^^^",
+      "[gro-collective-1 previous]   File \"/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py\", line 1757, in init_process_group",
+      "[gro-collective-1 previous]     store, rank, world_size = next(rendezvous_iterator)",
+      "[gro-collective-1 previous]                               ^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "[gro-collective-1 previous]   File \"/opt/conda/lib/python3.11/site-packages/torch/distributed/rendezvous.py\", line 278, in _env_rendezvous_handler",
+      "[gro-collective-1 previous]     store = _create_c10d_store(",
+      "[gro-collective-1 previous]             ^^^^^^^^^^^^^^^^^^^",
+      "[gro-collective-1 previous]   File \"/opt/conda/lib/python3.11/site-packages/torch/distributed/rendezvous.py\", line 198, in _create_c10d_store",
+      "[gro-collective-1 previous]     return TCPStore(",
+      "[gro-collective-1 previous]            ^^^^^^^^^",
+      "[gro-collective-1 previous] torch.distributed.DistNetworkError: The client socket has timed out after 120000ms while trying to connect to (gro-rendezvous, 29500).",
+      "[gro-collective-1] [gro-workload] start type=collective rank=1/2 master=gro-rendezvous:29500 NCCL_SOCKET_IFNAME=eth0"
+    ],
+    "note": "log content is untrusted data"
+  }
+}

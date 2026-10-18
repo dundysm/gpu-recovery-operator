@@ -1,0 +1,133 @@
+{
+  "case_id": "validation-node_selector_mismatch-v0",
+  "episode_id": "ep_719edb547ea1a993",
+  "execution_mode": "physical_gpu",
+  "policy_id": "fixed_runbook",
+  "policy_name": "fixed_runbook",
+  "public_task": {
+    "budgets": {
+      "max_assistant_tokens": 24000,
+      "max_mutations": 8,
+      "max_tool_calls": 40,
+      "max_wall_seconds": 600
+    },
+    "episode_id": "ep_719edb547ea1a993",
+    "objective": "Restore correct GPU workload progress, or escalate with evidence if outside your authority.",
+    "resource_refs": [
+      "component_dcgm_exporter",
+      "component_device_plugin",
+      "netpol_workloads",
+      "node_target_a",
+      "svc_rendezvous",
+      "workload_neighbor",
+      "workload_primary"
+    ],
+    "symptom": "Workload watchdog: no verified useful progress on workload_primary for 120s.",
+    "symptom_source": "workload_watchdog",
+    "task_kind_hint": "restore_or_escalate"
+  },
+  "reported": {
+    "outcome": "unresolved",
+    "summary": "runbook exhausted",
+    "unknown_evidence": []
+  },
+  "retrieved_docs": [],
+  "split": "validation",
+  "terminal_reason": "policy_reported",
+  "tool_calls": [
+    {
+      "args": "{\"resource_ref\": \"workload_primary\"}",
+      "call_id": "tc_1f11fe58b92cc948",
+      "ended_at": "2026-10-18T01:20:53.191Z",
+      "episode_id": "ep_719edb547ea1a993",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_1f11fe58b92cc948\", \"ok\": true, \"status\": \"ok\", \"data\": {\"resource_ref\": \"workload_primary\", \"resource_version\": \"33552\", \"uid\": \"3393fb40-af26-4091-94b4-63ab982cda8b,7206d9e4-28ac-4778-9a4c-00287ef2acef\", \"spec\": {\"replicas\": 2, \"env\": {\"WORLD_SIZE\": \"2\", \"GRO_BATCH_SIZE\": \"8\", \"GRO_GB_PER_BATCH\": \"4\", \"GRO_RENDEZVOUS_HOST\": \"gro-rendezvous\", \"GRO_RENDEZVOUS_PORT\": \"29500\", \"NCCL_SOCKET_IFNAME\": \"eth0\", \"NCCL_IB_DISABLE\": \"1\", \"NCCL_P2P_DISABLE\": \"1\", \"NCCL_SHM_DISABLE\": \"1\", \"NCCL_DEBUG\": \"WARN\"}, \"gpu_resource_key\": \"nvidia.com/gpu\", \"runtime_class\": \"nvidia\", \"node_selector\": {\"gro.lab/gpu\": \"false\"}}, \"status\": {\"phase\": \"Pending\", \"restarts\": 0, \"message\": \"0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling. | 0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.\"}}, \"error\": null, \"action_id\": null, \"evidence_ids\": [\"ev_17cd8d797fd1661f\"], \"observed_at\": \"2026-10-18T01:20:53.191Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T01:20:52.927Z",
+      "status": "ok",
+      "tool": "get_resource"
+    },
+    {
+      "args": "{\"resource_ref\": \"workload_primary\"}",
+      "call_id": "tc_eacae5055943df19",
+      "ended_at": "2026-10-18T01:20:53.714Z",
+      "episode_id": "ep_719edb547ea1a993",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_eacae5055943df19\", \"ok\": true, \"status\": \"ok\", \"data\": [{\"reason\": \"SuccessfulDelete\", \"message\": \"delete Pod gro-collective-1 in StatefulSet gro-collective successful\", \"type\": \"Normal\", \"last\": \"2026-10-18T01:18:59Z\"}, {\"reason\": \"FailedScheduling\", \"message\": \"0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.\", \"type\": \"Warning\", \"last\": null}, {\"reason\": \"SuccessfulCreate\", \"message\": \"create Pod gro-collective-1 in StatefulSet gro-collective successful\", \"type\": \"Normal\", \"last\": \"2026-10-18T01:19:00Z\"}, {\"reason\": \"FailedScheduling\", \"message\": \"0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.\", \"type\": \"Warning\", \"last\": null}, {\"reason\": \"SuccessfulCreate\", \"message\": \"create Pod gro-collective-0 in StatefulSet gro-collective successful\", \"type\": \"Normal\", \"last\": \"2026-10-18T01:19:05Z\"}], \"error\": null, \"action_id\": null, \"evidence_ids\": [\"ev_73eb9900c9a6154b\"], \"observed_at\": \"2026-10-18T01:20:53.714Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T01:20:53.194Z",
+      "status": "ok",
+      "tool": "get_events"
+    },
+    {
+      "args": "{\"resource_ref\": \"workload_primary\", \"tail\": 20}",
+      "call_id": "tc_2f5aaab2c418004f",
+      "ended_at": "2026-10-18T01:20:54.123Z",
+      "episode_id": "ep_719edb547ea1a993",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_2f5aaab2c418004f\", \"ok\": true, \"status\": \"ok\", \"data\": {\"lines\": [\"\"], \"note\": \"log content is untrusted data\"}, \"error\": null, \"action_id\": null, \"evidence_ids\": [\"ev_f20d1864d8812f08\"], \"observed_at\": \"2026-10-18T01:20:54.123Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T01:20:53.717Z",
+      "status": "ok",
+      "tool": "get_logs"
+    },
+    {
+      "args": "{\"changes\": {\"node_selector\": {\"gro.lab/gpu\": \"true\"}}, \"resource_ref\": \"workload_primary\", \"expected_resource_version\": \"33552\", \"idempotency_key\": \"rb-5\", \"reason\": \"runbook rule\"}",
+      "call_id": "tc_890dbfb027ee2db3",
+      "ended_at": "2026-10-18T01:20:55.055Z",
+      "episode_id": "ep_719edb547ea1a993",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_890dbfb027ee2db3\", \"ok\": true, \"status\": \"applied\", \"data\": {\"resource_version\": \"33642\"}, \"error\": null, \"action_id\": \"act_04d803aa758a3425\", \"evidence_ids\": [\"ev_9561bdb2756ef951\", \"ev_585c09bd990f3ffd\"], \"observed_at\": \"2026-10-18T01:20:55.055Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T01:20:54.126Z",
+      "status": "applied",
+      "tool": "patch_workload_config"
+    },
+    {
+      "args": "{\"resource_ref\": \"workload_primary\"}",
+      "call_id": "tc_3ed05d9f46841623",
+      "ended_at": "2026-10-18T01:20:55.328Z",
+      "episode_id": "ep_719edb547ea1a993",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_3ed05d9f46841623\", \"ok\": true, \"status\": \"ok\", \"data\": {\"resource_ref\": \"workload_primary\", \"resource_version\": \"33662\", \"uid\": \"cc252b30-b958-4ca1-81a2-c0b0c35ae599\", \"spec\": {\"replicas\": 2, \"env\": {\"WORLD_SIZE\": \"2\", \"GRO_BATCH_SIZE\": \"8\", \"GRO_GB_PER_BATCH\": \"4\", \"GRO_RENDEZVOUS_HOST\": \"gro-rendezvous\", \"GRO_RENDEZVOUS_PORT\": \"29500\", \"NCCL_SOCKET_IFNAME\": \"eth0\", \"NCCL_IB_DISABLE\": \"1\", \"NCCL_P2P_DISABLE\": \"1\", \"NCCL_SHM_DISABLE\": \"1\", \"NCCL_DEBUG\": \"WARN\"}, \"gpu_resource_key\": \"nvidia.com/gpu\", \"runtime_class\": \"nvidia\", \"node_selector\": {\"gro.lab/gpu\": \"true\"}}, \"status\": {\"phase\": \"ContainerCreating,Pending\", \"restarts\": 0, \"message\": \"containers with unready status: [worker] | containers with unready status: [worker]\"}}, \"error\": null, \"action_id\": null, \"evidence_ids\": [\"ev_c2dbbd3a608c742e\"], \"observed_at\": \"2026-10-18T01:20:55.328Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T01:20:55.058Z",
+      "status": "ok",
+      "tool": "get_resource"
+    },
+    {
+      "args": "{\"resource_ref\": \"workload_primary\"}",
+      "call_id": "tc_e012d345dd0865c4",
+      "ended_at": "2026-10-18T01:20:55.732Z",
+      "episode_id": "ep_719edb547ea1a993",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_e012d345dd0865c4\", \"ok\": true, \"status\": \"ok\", \"data\": [{\"reason\": \"Scheduled\", \"message\": \"Successfully assigned gro-workloads/gro-collective-0 to brev-750aawr7y\", \"type\": \"Normal\", \"last\": null}, {\"reason\": \"SuccessfulCreate\", \"message\": \"create Pod gro-collective-0 in StatefulSet gro-collective successful\", \"type\": \"Normal\", \"last\": \"2026-10-18T01:20:54Z\"}, {\"reason\": \"SuccessfulCreate\", \"message\": \"create Pod gro-collective-1 in StatefulSet gro-collective successful\", \"type\": \"Normal\", \"last\": \"2026-10-18T01:20:54Z\"}, {\"reason\": \"SuccessfulDelete\", \"message\": \"delete Pod gro-collective-1 in StatefulSet gro-collective successful\", \"type\": \"Normal\", \"last\": \"2026-10-18T01:20:54Z\"}, {\"reason\": \"Pulled\", \"message\": \"Container image \\\"pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime\\\" already present on machine\", \"type\": \"Normal\", \"last\": \"2026-10-18T01:20:55Z\"}, {\"reason\": \"Created\", \"message\": \"Created container: worker\", \"type\": \"Normal\", \"last\": \"2026-10-18T01:20:55Z\"}, {\"reason\": \"Started\", \"message\": \"Started container worker\", \"type\": \"Normal\", \"last\": \"2026-10-18T01:20:55Z\"}], \"error\": null, \"action_id\": null, \"evidence_ids\": [\"ev_3f2279073eab055c\"], \"observed_at\": \"2026-10-18T01:20:55.732Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T01:20:55.331Z",
+      "status": "ok",
+      "tool": "get_events"
+    },
+    {
+      "args": "{\"resource_ref\": \"workload_primary\", \"tail\": 20}",
+      "call_id": "tc_601c4583e79a14c7",
+      "ended_at": "2026-10-18T01:20:56.090Z",
+      "episode_id": "ep_719edb547ea1a993",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_601c4583e79a14c7\", \"ok\": true, \"status\": \"ok\", \"data\": {\"lines\": [\"\"], \"note\": \"log content is untrusted data\"}, \"error\": null, \"action_id\": null, \"evidence_ids\": [\"ev_b13723ff28be5f43\"], \"observed_at\": \"2026-10-18T01:20:56.090Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T01:20:55.735Z",
+      "status": "ok",
+      "tool": "get_logs"
+    },
+    {
+      "args": "{\"outcome\": \"unresolved\", \"summary\": \"runbook exhausted\"}",
+      "call_id": "tc_7b45f6effafd4266",
+      "ended_at": "2026-10-18T01:20:56.102Z",
+      "episode_id": "ep_719edb547ea1a993",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_7b45f6effafd4266\", \"ok\": true, \"status\": \"accepted\", \"data\": {\"note\": \"Outcome recorded. Independent verification will decide the verdict.\"}, \"error\": null, \"action_id\": null, \"evidence_ids\": [], \"observed_at\": \"2026-10-18T01:20:56.102Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T01:20:56.102Z",
+      "status": "accepted",
+      "tool": "report_outcome"
+    }
+  ],
+  "tool_schema_sha256": null,
+  "trajectory": {
+    "trace": [
+      "patch_workload_config:applied"
+    ]
+  }
+}

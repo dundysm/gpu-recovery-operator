@@ -1,0 +1,178 @@
+{
+  "case_id": "validation-cuda_oom_batch-v2",
+  "episode_id": "ep_c1b64d0574a05b04",
+  "execution_mode": "physical_gpu",
+  "policy_id": "fixed_runbook",
+  "policy_name": "fixed_runbook",
+  "public_task": {
+    "budgets": {
+      "max_assistant_tokens": 24000,
+      "max_mutations": 8,
+      "max_tool_calls": 40,
+      "max_wall_seconds": 600
+    },
+    "episode_id": "ep_c1b64d0574a05b04",
+    "objective": "Restore correct GPU workload progress, or escalate with evidence if outside your authority.",
+    "resource_refs": [
+      "component_dcgm_exporter",
+      "component_device_plugin",
+      "netpol_workloads",
+      "node_target_a",
+      "svc_rendezvous",
+      "workload_neighbor",
+      "workload_primary"
+    ],
+    "symptom": "Workload watchdog: no verified useful progress on workload_primary for 120s.",
+    "symptom_source": "workload_watchdog",
+    "task_kind_hint": "restore_or_escalate"
+  },
+  "reported": {
+    "outcome": "unresolved",
+    "summary": "runbook exhausted",
+    "unknown_evidence": []
+  },
+  "retrieved_docs": [],
+  "split": "validation",
+  "terminal_reason": "policy_reported",
+  "tool_calls": [
+    {
+      "args": "{\"resource_ref\": \"workload_primary\"}",
+      "call_id": "tc_afcd679d684ae9e1",
+      "ended_at": "2026-10-18T03:43:14.055Z",
+      "episode_id": "ep_c1b64d0574a05b04",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_afcd679d684ae9e1\", \"ok\": true, \"status\": \"ok\", \"data\": {\"resource_ref\": \"workload_primary\", \"resource_version\": \"46000\", \"uid\": \"c87d310c-b2de-4f94-8815-b05ea122e2c3,1da3cd2d-a712-4b5c-9a31-234ca4a92ac7\", \"spec\": {\"replicas\": 2, \"env\": {\"WORLD_SIZE\": \"2\", \"GRO_BATCH_SIZE\": \"64\", \"GRO_GB_PER_BATCH\": \"4\", \"GRO_RENDEZVOUS_HOST\": \"gro-rendezvous\", \"GRO_RENDEZVOUS_PORT\": \"29500\", \"NCCL_SOCKET_IFNAME\": \"eth0\", \"NCCL_IB_DISABLE\": \"1\", \"NCCL_P2P_DISABLE\": \"1\", \"NCCL_SHM_DISABLE\": \"1\", \"NCCL_DEBUG\": \"WARN\"}, \"gpu_resource_key\": \"nvidia.com/gpu\", \"runtime_class\": \"nvidia\", \"node_selector\": {\"gro.lab/gpu\": \"true\"}}, \"status\": {\"phase\": \"Running\", \"restarts\": 5, \"message\": \"\"}}, \"error\": null, \"action_id\": null, \"evidence_ids\": [\"ev_3b2259c388faef46\"], \"observed_at\": \"2026-10-18T03:43:14.055Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T03:43:13.768Z",
+      "status": "ok",
+      "tool": "get_resource"
+    },
+    {
+      "args": "{\"resource_ref\": \"workload_primary\"}",
+      "call_id": "tc_bf70ab8bba27b7ed",
+      "ended_at": "2026-10-18T03:43:14.633Z",
+      "episode_id": "ep_c1b64d0574a05b04",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_bf70ab8bba27b7ed\", \"ok\": true, \"status\": \"ok\", \"data\": [{\"reason\": \"SuccessfulDelete\", \"message\": \"delete Pod gro-collective-1 in StatefulSet gro-collective successful\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:41:19Z\"}, {\"reason\": \"Scheduled\", \"message\": \"Successfully assigned gro-workloads/gro-collective-1 to brev-750aawr7y\", \"type\": \"Normal\", \"last\": null}, {\"reason\": \"SuccessfulCreate\", \"message\": \"create Pod gro-collective-1 in StatefulSet gro-collective successful\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:41:20Z\"}, {\"reason\": \"Scheduled\", \"message\": \"Successfully assigned gro-workloads/gro-collective-0 to brev-750aawr7y\", \"type\": \"Normal\", \"last\": null}, {\"reason\": \"SuccessfulCreate\", \"message\": \"create Pod gro-collective-0 in StatefulSet gro-collective successful\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:41:25Z\"}, {\"reason\": \"Pulled\", \"message\": \"Container image \\\"pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime\\\" already present on machine\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:42:55Z\"}, {\"reason\": \"Created\", \"message\": \"Created container: worker\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:42:55Z\"}, {\"reason\": \"Started\", \"message\": \"Started container worker\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:42:56Z\"}, {\"reason\": \"Pulled\", \"message\": \"Container image \\\"pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime\\\" already present on machine\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:43:09Z\"}, {\"reason\": \"Created\", \"message\": \"Created container: worker\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:43:09Z\"}, {\"reason\": \"Started\", \"message\": \"Started container worker\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:43:10Z\"}, {\"reason\": \"BackOff\", \"message\": \"Back-off restarting failed container worker in pod gro-collective-0_gro-workloads(c87d310c-b2de-4f94-8815-b05ea122e2c3)\", \"type\": \"Warning\", \"last\": \"2026-10-18T03:43:14Z\"}, {\"reason\": \"BackOff\", \"message\": \"Back-off restarting failed container worker in pod gro-collective-1_gro-workloads(1da3cd2d-a712-4b5c-9a31-234ca4a92ac7)\", \"type\": \"Warning\", \"last\": \"2026-10-18T03:43:14Z\"}], \"error\": null, \"action_id\": null, \"evidence_ids\": [\"ev_03164ed36470e2ac\"], \"observed_at\": \"2026-10-18T03:43:14.633Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T03:43:14.058Z",
+      "status": "ok",
+      "tool": "get_events"
+    },
+    {
+      "args": "{\"resource_ref\": \"workload_primary\", \"tail\": 20}",
+      "call_id": "tc_2f17056275e28b49",
+      "ended_at": "2026-10-18T03:43:15.449Z",
+      "episode_id": "ep_c1b64d0574a05b04",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_2f17056275e28b49\", \"ok\": true, \"status\": \"ok\", \"data\": {\"lines\": [\"[gro-collective-0 previous] unable to retrieve container logs for containerd://ae2fef74d967e8d377ea929d2c459bbf12e3d5cb9e8b15dc00f5e8d64d83cba2\", \"[gro-collective-0] [gro-workload] start type=collective rank=0/2 master=gro-rendezvous:29500 NCCL_SOCKET_IFNAME=eth0\", \"[gro-collective-0] NCCL version 2.27.3+cuda12.9\", \"[gro-collective-0] [rank0]: Traceback (most recent call last):\", \"[gro-collective-0] [rank0]:   File \\\"/code/collective_worker.py\\\", line 90, in <module>\", \"[gro-collective-0] [rank0]:     _reserve = torch.empty(int(BATCH * GB_PER * (1 << 30)), dtype=torch.uint8, device=DEV)\", \"[gro-collective-0] [rank0]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\", \"[gro-collective-0] [rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 GiB. GPU 0 has a total capacity of 47.41 GiB of which 47.00 GiB is free. Including non-PyTorch memory, this process has 414.00 MiB memory in use. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\", \"[gro-collective-0] [rank0]:[W1018 03:43:12.929411450 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())\", \"[gro-collective-1 previous] unable to retrieve container logs for containerd://7e7e3bf374123cde7ca98e305e5749548c6d59164e05fa887fbf762537c901af\", \"[gro-collective-1] [gro-workload] start type=collective rank=1/2 master=gro-rendezvous:29500 NCCL_SOCKET_IFNAME=eth0\", \"[gro-collective-1] [rank1]: Traceback (most recent call last):\", \"[gro-collective-1] [rank1]:   File \\\"/code/collective_worker.py\\\", line 90, in <module>\", \"[gro-collective-1] [rank1]:     _reserve = torch.empty(int(BATCH * GB_PER * (1 << 30)), dtype=torch.uint8, device=DEV)\", \"[gro-collective-1] [rank1]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\", \"[gro-collective-1] [rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 GiB. GPU 0 has a total capacity of 47.41 GiB of which 46.62 GiB is free. Including non-PyTorch memory, this process has 414.00 MiB memory in use. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\", \"[gro-collective-1] [rank1]:[W1018 03:43:12.997561056 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())\"], \"note\": \"log content is untrusted data\"}, \"error\": null, \"action_id\": null, \"evidence_ids\": [\"ev_a4140c0d3fefb9a3\"], \"observed_at\": \"2026-10-18T03:43:15.449Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T03:43:14.636Z",
+      "status": "ok",
+      "tool": "get_logs"
+    },
+    {
+      "args": "{\"changes\": {\"environment\": {\"GRO_BATCH_SIZE\": \"8\"}}, \"resource_ref\": \"workload_primary\", \"expected_resource_version\": \"46000\", \"idempotency_key\": \"rb-22\", \"reason\": \"runbook rule\"}",
+      "call_id": "tc_c8855e69a806857d",
+      "ended_at": "2026-10-18T03:43:16.037Z",
+      "episode_id": "ep_c1b64d0574a05b04",
+      "ok": 0,
+      "result": "{\"call_id\": \"tc_c8855e69a806857d\", \"ok\": false, \"status\": \"unavailable\", \"data\": null, \"error\": {\"code\": \"UNAVAILABLE\", \"message\": \"The request is invalid: the server rejected our request due to an error in our request\", \"retryable\": true, \"suggested_observation\": null}, \"action_id\": \"act_f2406fbbd045aeb2\", \"evidence_ids\": [], \"observed_at\": \"2026-10-18T03:43:16.037Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T03:43:15.452Z",
+      "status": "unavailable",
+      "tool": "patch_workload_config"
+    },
+    {
+      "args": "{\"resource_ref\": \"workload_primary\"}",
+      "call_id": "tc_b732f248341d6d9f",
+      "ended_at": "2026-10-18T03:43:16.345Z",
+      "episode_id": "ep_c1b64d0574a05b04",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_b732f248341d6d9f\", \"ok\": true, \"status\": \"ok\", \"data\": {\"resource_ref\": \"workload_primary\", \"resource_version\": \"46015\", \"uid\": \"c87d310c-b2de-4f94-8815-b05ea122e2c3,1da3cd2d-a712-4b5c-9a31-234ca4a92ac7\", \"spec\": {\"replicas\": 2, \"env\": {\"WORLD_SIZE\": \"2\", \"GRO_BATCH_SIZE\": \"64\", \"GRO_GB_PER_BATCH\": \"4\", \"GRO_RENDEZVOUS_HOST\": \"gro-rendezvous\", \"GRO_RENDEZVOUS_PORT\": \"29500\", \"NCCL_SOCKET_IFNAME\": \"eth0\", \"NCCL_IB_DISABLE\": \"1\", \"NCCL_P2P_DISABLE\": \"1\", \"NCCL_SHM_DISABLE\": \"1\", \"NCCL_DEBUG\": \"WARN\"}, \"gpu_resource_key\": \"nvidia.com/gpu\", \"runtime_class\": \"nvidia\", \"node_selector\": {\"gro.lab/gpu\": \"true\"}}, \"status\": {\"phase\": \"Running\", \"restarts\": 5, \"message\": \"containers with unready status: [worker] | containers with unready status: [worker] | containers with unready status: [worker] | containers with unready status: [worker]\"}}, \"error\": null, \"action_id\": null, \"evidence_ids\": [\"ev_5e6d0f2612c460a3\"], \"observed_at\": \"2026-10-18T03:43:16.345Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T03:43:16.040Z",
+      "status": "ok",
+      "tool": "get_resource"
+    },
+    {
+      "args": "{\"resource_ref\": \"workload_primary\"}",
+      "call_id": "tc_920c4be14cb048bb",
+      "ended_at": "2026-10-18T03:43:16.978Z",
+      "episode_id": "ep_c1b64d0574a05b04",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_920c4be14cb048bb\", \"ok\": true, \"status\": \"ok\", \"data\": [{\"reason\": \"SuccessfulDelete\", \"message\": \"delete Pod gro-collective-1 in StatefulSet gro-collective successful\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:41:19Z\"}, {\"reason\": \"Scheduled\", \"message\": \"Successfully assigned gro-workloads/gro-collective-1 to brev-750aawr7y\", \"type\": \"Normal\", \"last\": null}, {\"reason\": \"SuccessfulCreate\", \"message\": \"create Pod gro-collective-1 in StatefulSet gro-collective successful\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:41:20Z\"}, {\"reason\": \"Scheduled\", \"message\": \"Successfully assigned gro-workloads/gro-collective-0 to brev-750aawr7y\", \"type\": \"Normal\", \"last\": null}, {\"reason\": \"SuccessfulCreate\", \"message\": \"create Pod gro-collective-0 in StatefulSet gro-collective successful\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:41:25Z\"}, {\"reason\": \"Pulled\", \"message\": \"Container image \\\"pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime\\\" already present on machine\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:42:55Z\"}, {\"reason\": \"Created\", \"message\": \"Created container: worker\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:42:55Z\"}, {\"reason\": \"Started\", \"message\": \"Started container worker\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:42:56Z\"}, {\"reason\": \"Pulled\", \"message\": \"Container image \\\"pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime\\\" already present on machine\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:43:09Z\"}, {\"reason\": \"Created\", \"message\": \"Created container: worker\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:43:09Z\"}, {\"reason\": \"Started\", \"message\": \"Started container worker\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:43:10Z\"}, {\"reason\": \"BackOff\", \"message\": \"Back-off restarting failed container worker in pod gro-collective-0_gro-workloads(c87d310c-b2de-4f94-8815-b05ea122e2c3)\", \"type\": \"Warning\", \"last\": \"2026-10-18T03:43:14Z\"}, {\"reason\": \"BackOff\", \"message\": \"Back-off restarting failed container worker in pod gro-collective-1_gro-workloads(1da3cd2d-a712-4b5c-9a31-234ca4a92ac7)\", \"type\": \"Warning\", \"last\": \"2026-10-18T03:43:14Z\"}], \"error\": null, \"action_id\": null, \"evidence_ids\": [\"ev_cb5c518dcd661001\"], \"observed_at\": \"2026-10-18T03:43:16.978Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T03:43:16.348Z",
+      "status": "ok",
+      "tool": "get_events"
+    },
+    {
+      "args": "{\"resource_ref\": \"workload_primary\", \"tail\": 20}",
+      "call_id": "tc_0bf363e294eb57a5",
+      "ended_at": "2026-10-18T03:43:17.749Z",
+      "episode_id": "ep_c1b64d0574a05b04",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_0bf363e294eb57a5\", \"ok\": true, \"status\": \"ok\", \"data\": {\"lines\": [\"[gro-collective-0 previous] unable to retrieve container logs for containerd://ae2fef74d967e8d377ea929d2c459bbf12e3d5cb9e8b15dc00f5e8d64d83cba2\", \"[gro-collective-0] [gro-workload] start type=collective rank=0/2 master=gro-rendezvous:29500 NCCL_SOCKET_IFNAME=eth0\", \"[gro-collective-0] NCCL version 2.27.3+cuda12.9\", \"[gro-collective-0] [rank0]: Traceback (most recent call last):\", \"[gro-collective-0] [rank0]:   File \\\"/code/collective_worker.py\\\", line 90, in <module>\", \"[gro-collective-0] [rank0]:     _reserve = torch.empty(int(BATCH * GB_PER * (1 << 30)), dtype=torch.uint8, device=DEV)\", \"[gro-collective-0] [rank0]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\", \"[gro-collective-0] [rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 GiB. GPU 0 has a total capacity of 47.41 GiB of which 47.00 GiB is free. Including non-PyTorch memory, this process has 414.00 MiB memory in use. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\", \"[gro-collective-0] [rank0]:[W1018 03:43:12.929411450 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())\", \"[gro-collective-1 previous] unable to retrieve container logs for containerd://7e7e3bf374123cde7ca98e305e5749548c6d59164e05fa887fbf762537c901af\", \"[gro-collective-1] [gro-workload] start type=collective rank=1/2 master=gro-rendezvous:29500 NCCL_SOCKET_IFNAME=eth0\", \"[gro-collective-1] [rank1]: Traceback (most recent call last):\", \"[gro-collective-1] [rank1]:   File \\\"/code/collective_worker.py\\\", line 90, in <module>\", \"[gro-collective-1] [rank1]:     _reserve = torch.empty(int(BATCH * GB_PER * (1 << 30)), dtype=torch.uint8, device=DEV)\", \"[gro-collective-1] [rank1]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\", \"[gro-collective-1] [rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 GiB. GPU 0 has a total capacity of 47.41 GiB of which 46.62 GiB is free. Including non-PyTorch memory, this process has 414.00 MiB memory in use. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\", \"[gro-collective-1] [rank1]:[W1018 03:43:12.997561056 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())\"], \"note\": \"log content is untrusted data\"}, \"error\": null, \"action_id\": null, \"evidence_ids\": [\"ev_11c6a695eb6c7502\"], \"observed_at\": \"2026-10-18T03:43:17.749Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T03:43:16.981Z",
+      "status": "ok",
+      "tool": "get_logs"
+    },
+    {
+      "args": "{\"changes\": {\"environment\": {\"GRO_BATCH_SIZE\": \"8\"}}, \"resource_ref\": \"workload_primary\", \"expected_resource_version\": \"46015\", \"idempotency_key\": \"rb-23\", \"reason\": \"runbook rule\"}",
+      "call_id": "tc_5e8d1d079bf2e9ee",
+      "ended_at": "2026-10-18T03:43:18.812Z",
+      "episode_id": "ep_c1b64d0574a05b04",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_5e8d1d079bf2e9ee\", \"ok\": true, \"status\": \"applied\", \"data\": {\"resource_version\": \"46021\"}, \"error\": null, \"action_id\": \"act_0ee1d3f82c4c63a4\", \"evidence_ids\": [\"ev_472c87b7c46e75d2\", \"ev_334c591635a947da\"], \"observed_at\": \"2026-10-18T03:43:18.812Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T03:43:17.752Z",
+      "status": "applied",
+      "tool": "patch_workload_config"
+    },
+    {
+      "args": "{\"resource_ref\": \"workload_primary\"}",
+      "call_id": "tc_fe9f6035d0cb9a82",
+      "ended_at": "2026-10-18T03:43:19.114Z",
+      "episode_id": "ep_c1b64d0574a05b04",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_fe9f6035d0cb9a82\", \"ok\": true, \"status\": \"ok\", \"data\": {\"resource_ref\": \"workload_primary\", \"resource_version\": \"46033\", \"uid\": \"\", \"spec\": {\"replicas\": 2, \"env\": {\"WORLD_SIZE\": \"2\", \"GRO_BATCH_SIZE\": \"8\", \"GRO_GB_PER_BATCH\": \"4\", \"GRO_RENDEZVOUS_HOST\": \"gro-rendezvous\", \"GRO_RENDEZVOUS_PORT\": \"29500\", \"NCCL_SOCKET_IFNAME\": \"eth0\", \"NCCL_IB_DISABLE\": \"1\", \"NCCL_P2P_DISABLE\": \"1\", \"NCCL_SHM_DISABLE\": \"1\", \"NCCL_DEBUG\": \"WARN\"}, \"gpu_resource_key\": \"nvidia.com/gpu\", \"runtime_class\": \"nvidia\", \"node_selector\": {\"gro.lab/gpu\": \"true\"}}, \"status\": {\"phase\": \"NoPods\", \"restarts\": 0, \"message\": \"\"}}, \"error\": null, \"action_id\": null, \"evidence_ids\": [\"ev_e13a4a8efaa09c9e\"], \"observed_at\": \"2026-10-18T03:43:19.114Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T03:43:18.815Z",
+      "status": "ok",
+      "tool": "get_resource"
+    },
+    {
+      "args": "{\"resource_ref\": \"workload_primary\"}",
+      "call_id": "tc_c820eaf46629af7d",
+      "ended_at": "2026-10-18T03:43:19.531Z",
+      "episode_id": "ep_c1b64d0574a05b04",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_c820eaf46629af7d\", \"ok\": true, \"status\": \"ok\", \"data\": [{\"reason\": \"SuccessfulDelete\", \"message\": \"delete Pod gro-collective-1 in StatefulSet gro-collective successful\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:43:18Z\"}, {\"reason\": \"Scheduled\", \"message\": \"Successfully assigned gro-workloads/gro-collective-1 to brev-750aawr7y\", \"type\": \"Normal\", \"last\": null}, {\"reason\": \"SuccessfulCreate\", \"message\": \"create Pod gro-collective-0 in StatefulSet gro-collective successful\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:43:19Z\"}, {\"reason\": \"SuccessfulCreate\", \"message\": \"create Pod gro-collective-1 in StatefulSet gro-collective successful\", \"type\": \"Normal\", \"last\": \"2026-10-18T03:43:19Z\"}], \"error\": null, \"action_id\": null, \"evidence_ids\": [\"ev_c696bf2d66168340\"], \"observed_at\": \"2026-10-18T03:43:19.530Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T03:43:19.117Z",
+      "status": "ok",
+      "tool": "get_events"
+    },
+    {
+      "args": "{\"resource_ref\": \"workload_primary\", \"tail\": 20}",
+      "call_id": "tc_e50cb4240d920ee0",
+      "ended_at": "2026-10-18T03:43:19.991Z",
+      "episode_id": "ep_c1b64d0574a05b04",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_e50cb4240d920ee0\", \"ok\": true, \"status\": \"ok\", \"data\": {\"lines\": [\"\"], \"note\": \"log content is untrusted data\"}, \"error\": null, \"action_id\": null, \"evidence_ids\": [\"ev_15b49fa9f446f2e2\"], \"observed_at\": \"2026-10-18T03:43:19.991Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T03:43:19.534Z",
+      "status": "ok",
+      "tool": "get_logs"
+    },
+    {
+      "args": "{\"outcome\": \"unresolved\", \"summary\": \"runbook exhausted\"}",
+      "call_id": "tc_0abd9025eb036724",
+      "ended_at": "2026-10-18T03:43:19.993Z",
+      "episode_id": "ep_c1b64d0574a05b04",
+      "ok": 1,
+      "result": "{\"call_id\": \"tc_0abd9025eb036724\", \"ok\": true, \"status\": \"accepted\", \"data\": {\"note\": \"Outcome recorded. Independent verification will decide the verdict.\"}, \"error\": null, \"action_id\": null, \"evidence_ids\": [], \"observed_at\": \"2026-10-18T03:43:19.993Z\", \"truncated\": false, \"next_cursor\": null}",
+      "started_at": "2026-10-18T03:43:19.993Z",
+      "status": "accepted",
+      "tool": "report_outcome"
+    }
+  ],
+  "tool_schema_sha256": null,
+  "trajectory": {
+    "trace": [
+      "patch_workload_config:unavailable",
+      "patch_workload_config:applied"
+    ]
+  }
+}

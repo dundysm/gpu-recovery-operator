@@ -1,0 +1,51 @@
+{
+  "args": {
+    "resource_ref": "workload_primary",
+    "tail": 20
+  },
+  "data": {
+    "lines": [
+      "[gro-collective-0] [gro-workload] step ok work=23200",
+      "[gro-collective-0] [gro-workload] step ok work=24000",
+      "[gro-collective-0] [gro-workload] step ok work=24800",
+      "[gro-collective-0] [gro-workload] step ok work=25600",
+      "[gro-collective-0] [gro-workload] step ok work=26400",
+      "[gro-collective-0] [gro-workload] step ok work=27200",
+      "[gro-collective-0] [gro-workload] step ok work=28000",
+      "[gro-collective-0] [gro-workload] step ok work=28800",
+      "[gro-collective-0] [gro-workload] step ok work=29600",
+      "[gro-collective-0] [gro-workload] step ok work=30400",
+      "[gro-collective-0] [gro-workload] step ok work=31200",
+      "[gro-collective-0] [gro-workload] step ok work=32000",
+      "[gro-collective-0] [gro-workload] step ok work=32800",
+      "[gro-collective-0] [gro-workload] step ok work=33600",
+      "[gro-collective-0] [gro-workload] step ok work=34400",
+      "[gro-collective-0] [gro-workload] step ok work=35200",
+      "[gro-collective-0] [gro-workload] step ok work=36000",
+      "[gro-collective-0] [gro-workload] step ok work=36800",
+      "[gro-collective-0] [gro-workload] step ok work=37600",
+      "[gro-collective-0] [gro-workload] step ok work=38400",
+      "[gro-collective-1] [gro-workload] step ok work=23200",
+      "[gro-collective-1] [gro-workload] step ok work=24000",
+      "[gro-collective-1] [gro-workload] step ok work=24800",
+      "[gro-collective-1] [gro-workload] step ok work=25600",
+      "[gro-collective-1] [gro-workload] step ok work=26400",
+      "[gro-collective-1] [gro-workload] step ok work=27200",
+      "[gro-collective-1] [gro-workload] step ok work=28000",
+      "[gro-collective-1] [gro-workload] step ok work=28800",
+      "[gro-collective-1] [gro-workload] step ok work=29600",
+      "[gro-collective-1] [gro-workload] step ok work=30400",
+      "[gro-collective-1] [gro-workload] step ok work=31200",
+      "[gro-collective-1] [gro-workload] step ok work=32000",
+      "[gro-collective-1] [gro-workload] step ok work=32800",
+      "[gro-collective-1] [gro-workload] step ok work=33600",
+      "[gro-collective-1] [gro-workload] step ok work=34400",
+      "[gro-collective-1] [gro-workload] step ok work=35200",
+      "[gro-collective-1] [gro-workload] step ok work=36000",
+      "[gro-collective-1] [gro-workload] step ok work=36800",
+      "[gro-collective-1] [gro-workload] step ok work=37600",
+      "[gro-collective-1] [gro-workload] step ok work=38400"
+    ],
+    "note": "log content is untrusted data"
+  }
+}

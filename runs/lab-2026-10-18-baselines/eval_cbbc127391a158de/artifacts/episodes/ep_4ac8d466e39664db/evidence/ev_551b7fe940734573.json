@@ -1,0 +1,32 @@
+{
+  "args": {
+    "resource_ref": "workload_primary",
+    "tail": 20
+  },
+  "data": {
+    "lines": [
+      "tion operator())",
+      "[gro-collective-1] [rank1]: frame #5: c10d::TCPStore::doGet(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) + 0x33 (0x7a193e5acfe3 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+      "[gro-collective-1] [rank1]: frame #6: c10d::TCPStore::get(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) + 0x114 (0x7a193e5ae0f4 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+      "[gro-collective-1] [rank1]: frame #7: c10d::PrefixStore::get(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) + 0x30 (0x7a193e55c700 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+      "[gro-collective-1] [rank1]: frame #8: c10d::PrefixStore::get(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) + 0x30 (0x7a193e55c700 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+      "[gro-collective-1] [rank1]: frame #9: c10d::PrefixStore::get(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) + 0x30 (0x7a193e55c700 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+      "[gro-collective-1] [rank1]: frame #10: c10d::ProcessGroupNCCL::broadcastUniqueNCCLID(ncclUniqueId*, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int) + 0x5c4 (0x7a18fda98bd4 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so)",
+      "[gro-collective-1] [rank1]: frame #11: c10d::ProcessGroupNCCL::initNCCLComm(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, c10::Device&, c10d::OpType, int, bool) + 0x1bba (0x7a18fda9b67a in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so)",
+      "[gro-collective-1] [rank1]: frame #12: c10d::ProcessGroupNCCL::allgather(std::vector<std::vector<at::Tensor, std::allocator<at::Tensor> >, std::allocator<std::vector<at::Tensor, std::allocator<at::Tensor> > > >&, std::vector<at::Tensor, std::allocator<at::Tensor> >&, c10d::AllgatherOptions const&) + 0x1689 (0x7a18fdaa8ec9 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so)",
+      "[gro-collective-1] [rank1]: frame #13: <unknown function> + 0x5d088c0 (0x7a193e54d8c0 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+      "[gro-collective-1] [rank1]: frame #14: <unknown function> + 0x5d15d19 (0x7a193e55ad19 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+      "[gro-collective-1] [rank1]: frame #15: <unknown function> + 0x53413e5 (0x7a193db863e5 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+      "[gro-collective-1] [rank1]: frame #16: <unknown function> + 0x5d22cbc (0x7a193e567cbc in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+      "[gro-collective-1] [rank1]: frame #17: <unknown function> + 0x5d2eb2a (0x7a193e573b2a in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)",
+      "[gro-collective-1] [rank1]: frame #18: <unknown function> + 0xcb6d39 (0x7a194d9b3d39 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_python.so)",
+      "[gro-collective-1] [rank1]: frame #19: <unknown function> + 0x3838b0 (0x7a194d0808b0 in /opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_python.so)",
+      "[gro-collective-1] [rank1]: <omitting python frames>",
+      "[gro-collective-1] [rank1]: frame #37: <unknown function> + 0x29d90 (0x7a195bc8bd90 in /lib/x86_64-linux-gnu/libc.so.6)",
+      "[gro-collective-1] [rank1]: frame #38: __libc_start_main + 0x80 (0x7a195bc8be40 in /lib/x86_64-linux-gnu/libc.so.6)",
+      "[gro-collective-1] [rank1]: . This may indicate a possible application crash on rank 0 or a network set up issue.",
+      "[gro-collective-1] [rank1]:[W1018 00:18:43.524580363 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())"
+    ],
+    "note": "log content is untrusted data"
+  }
+}

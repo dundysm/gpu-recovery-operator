@@ -1,0 +1,85 @@
+{
+  "args": {
+    "resource_ref": "workload_primary"
+  },
+  "data": [
+    {
+      "last": "2026-10-18T00:16:56Z",
+      "message": "delete Pod gro-collective-1 in StatefulSet gro-collective successful",
+      "reason": "SuccessfulDelete",
+      "type": "Normal"
+    },
+    {
+      "last": null,
+      "message": "Successfully assigned gro-workloads/gro-collective-1 to brev-750aawr7y",
+      "reason": "Scheduled",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T00:16:57Z",
+      "message": "create Pod gro-collective-1 in StatefulSet gro-collective successful",
+      "reason": "SuccessfulCreate",
+      "type": "Normal"
+    },
+    {
+      "last": null,
+      "message": "Successfully assigned gro-workloads/gro-collective-0 to brev-750aawr7y",
+      "reason": "Scheduled",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T00:17:02Z",
+      "message": "create Pod gro-collective-0 in StatefulSet gro-collective successful",
+      "reason": "SuccessfulCreate",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T00:18:16Z",
+      "message": "Container image \"pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime\" already present on machine",
+      "reason": "Pulled",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T00:18:16Z",
+      "message": "Created container: worker",
+      "reason": "Created",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T00:18:17Z",
+      "message": "Started container worker",
+      "reason": "Started",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T00:18:40Z",
+      "message": "Container image \"pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime\" already present on machine",
+      "reason": "Pulled",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T00:18:40Z",
+      "message": "Created container: worker",
+      "reason": "Created",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T00:18:41Z",
+      "message": "Started container worker",
+      "reason": "Started",
+      "type": "Normal"
+    },
+    {
+      "last": "2026-10-18T00:19:07Z",
+      "message": "Back-off restarting failed container worker in pod gro-collective-0_gro-workloads(da3d239d-a0e5-43f1-b245-2bc696243c04)",
+      "reason": "BackOff",
+      "type": "Warning"
+    },
+    {
+      "last": "2026-10-18T00:19:07Z",
+      "message": "Back-off restarting failed container worker in pod gro-collective-1_gro-workloads(536929a1-9c91-4e63-a5ba-5b5ab613b583)",
+      "reason": "BackOff",
+      "type": "Warning"
+    }
+  ]
+}
